@@ -274,6 +274,42 @@ html.bp-run .bp-core.is-on{transform:none;
   margin-top:clamp(32px,3.4vw,52px);padding-top:clamp(24px,2.6vw,36px);
   border-top:1px solid var(--line-l)}
 
+/* ──────────────────────────────────────────────────────── NEW: 2-WAY COMPARISON & SHIFT */
+.compare-box{margin-top:clamp(40px,4vw,64px);padding-top:clamp(32px,3.5vw,48px);border-top:1px solid var(--line-l)}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,36px);margin-top:clamp(20px,2vw,28px)}
+.compare-card{display:flex;flex-direction:column;padding:clamp(24px,2.5vw,36px);background:#ffffff;border:1px solid var(--line-l);border-radius:4px;position:relative;box-shadow:0 4px 20px rgba(7,20,33,0.04)}
+.compare-card--old{border-left:4px solid #8c9ba5}
+.compare-card--new{border-left:4px solid var(--gold-deep);background:linear-gradient(180deg,rgba(201,179,126,0.07) 0%,#ffffff 100%)}
+.compare-tag{font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:8px}
+.compare-card--old .compare-tag{color:var(--on-light-3)}
+.compare-card--new .compare-tag{color:var(--gold-deep)}
+.compare-h{font-family:var(--serif);font-size:clamp(20px,2vw,26px);font-weight:600;line-height:1.25;color:var(--on-light);margin-bottom:12px}
+.compare-desc{font-size:14px;line-height:1.7;color:var(--on-light-2);margin-bottom:18px}
+.compare-flow{display:flex;flex-direction:column;gap:10px;padding:16px;background:rgba(7,20,33,0.03);border-radius:4px;margin-bottom:18px;font-size:13px;line-height:1.6}
+.compare-card--new .compare-flow{background:rgba(201,179,126,0.09);border:1px solid rgba(201,179,126,0.22)}
+.compare-flow-item{display:flex;gap:8px}
+.compare-flow-item strong{color:var(--on-light);flex:none}
+.compare-point{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.65;color:var(--on-light-2);margin-top:auto;padding-top:14px;border-top:1px dashed var(--line-l)}
+.compare-point strong{color:var(--on-light);font-weight:600}
+.compare-badge{font-size:10px;font-weight:700;letter-spacing:0.12em;padding:4px 9px;border-radius:3px;display:inline-block;margin-bottom:12px;width:fit-content;text-transform:uppercase}
+.badge-bottleneck{background:rgba(204,51,0,0.1);color:#c30}
+.badge-breakthrough{background:rgba(78,140,106,0.15);color:var(--emerald)}
+
+/* ──────────────────────────────────────────────────────── THE SHIFT (3 ROLES) */
+.shift-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px);margin-top:clamp(32px,3.5vw,48px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line-l)}
+.shift-item{display:flex;flex-direction:column;gap:8px;padding:18px;background:rgba(7,20,33,0.02);border:1px solid var(--line-l);border-radius:3px}
+.shift-role{font-size:10.5px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-deep)}
+.shift-from-to{font-size:13.5px;line-height:1.65;color:var(--on-light-2)}
+.shift-from-to em{display:block;color:var(--on-light-3);margin-bottom:4px;font-style:normal}
+.shift-from-to b{color:var(--on-light);display:block;font-weight:600}
+
+/* ──────────────────────────────────────────────────────── CEO STRATEGY CALLOUT */
+.ceo-quote-box{margin-top:clamp(36px,4vw,52px);padding:clamp(26px,3vw,40px);background:var(--navy-deep);color:var(--on-dark);border-left:4px solid var(--gold);border-radius:2px;position:relative;box-shadow:0 8px 30px rgba(0,0,0,0.25)}
+.ceo-quote-box .ceo-eyebrow{font-size:10px;font-weight:700;letter-spacing:0.22em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.ceo-quote-box blockquote{font-family:var(--serif);font-size:clamp(19px,2.2vw,28px);font-weight:500;line-height:1.4;color:var(--on-dark);letter-spacing:-0.015em;margin:0 0 16px 0}
+.ceo-quote-box blockquote em{color:var(--gold-soft);font-style:italic}
+.ceo-quote-box p.ceo-insight{font-size:14.5px;line-height:1.75;color:var(--on-dark-2);max-width:880px;margin:0}
+
 /* ───────────────────────────────────────────────────────── 9 · THE BUILD */
 .build{background:var(--deep);padding-bottom:var(--sp-scene)}
 .build-panels,.faq-head,.pc-main,.offline14-body,.register-head{min-width:0}
@@ -1091,6 +1127,10 @@ html.motion .rv.is-in{opacity:1;transform:none}
   .pl-item h3{font-size:18px}
   .pl-item p{font-size:14px}
   .thesis{font-size:19px;margin-top:26px;padding-top:20px}
+  .compare-grid{grid-template-columns:1fr;gap:18px}
+  .shift-trio{grid-template-columns:1fr;gap:16px}
+  .compare-card{padding:20px 16px}
+  .ceo-quote-box{padding:20px 16px}
 
   .sprint>summary{grid-template-columns:26px minmax(0,1fr) auto;gap:10px}
   .sprint-slot{font-size:9px;letter-spacing:.08em}
