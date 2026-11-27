@@ -342,7 +342,7 @@ window.SALAM_EN_SLIDES = [
   <div class="foot">
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
-      <span>Sources: Dossier 01 · CrescentRating · Hong Kong Tourism Board · Atourin Indonesia · Serunai Malaysia</span>
+      <span>Sources: CrescentRating · Cape Town Tourism · Hong Kong Tourism Board · Visit Singapore · Atourin · Serunai</span>
     </div>
     <div class="foot-pg mono">03 / 17</div>
   </div>
