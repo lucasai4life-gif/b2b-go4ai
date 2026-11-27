@@ -79,15 +79,16 @@ html,body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
-body.scroll-mode{overflow-y:auto;height:auto;padding:24px 0 92px}
+html.scroll-mode,body.scroll-mode{overflow-x:hidden;overflow-y:auto;height:auto}
+body.scroll-mode{padding:24px 0 92px}
 
 .mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
 
-#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;--s:1}
-body.scroll-mode #stage{position:static;display:flex;flex-direction:column;align-items:center;gap:24px}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;--s:1}
+body.scroll-mode #stage{position:static;display:flex;flex-direction:column;align-items:center;gap:24px;overflow-x:hidden}
 
-#deck{position:relative;width:1280px;height:720px;transform-origin:center center}
-body.scroll-mode #deck{width:1280px;height:auto;transform:none!important;display:flex;flex-direction:column;gap:24px}
+#deck{position:relative;flex:none;width:1280px;height:720px;min-width:1280px;min-height:720px;transform-origin:center center}
+body.scroll-mode #deck{width:100%;min-width:0;min-height:0;height:auto;transform:none!important;display:flex;flex-direction:column;align-items:center;gap:0;overflow:hidden}
 
 .slide{
   position:absolute;inset:0;width:1280px;height:720px;
@@ -1012,9 +1013,119 @@ body.hide #hud{opacity:0;pointer-events:none}
 #lightbox img{max-width:92vw;max-height:82vh;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 80px rgba(0,0,0,.7)}
 #lightbox .lb-cap{font-size:14px;font-weight:700;color:#F4F7F6;text-align:center}
 
+/* ---------- SHARED SITE HEADER (b2b.go4ai.org) ---------- */
+:root{--header-h:80px}
+.site-header{
+  position:fixed!important;top:0!important;left:0!important;right:0!important;
+  z-index:1000!important;
+  background:rgba(6,17,14,.94)!important;
+  backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
+  border-bottom:1px solid rgba(52,211,153,.15)!important;
+  transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease!important;
+}
+:fullscreen .site-header,:-webkit-full-screen .site-header{display:none!important}
+.site-header .padding-global{
+  width:100%;padding-left:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px);
+}
+.site-header .container{width:100%;max-width:1360px;margin:0 auto}
+.site-header .brand{
+  display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;
+}
+.site-header .brand__logo-img{
+  height:48px;max-height:48px;width:auto;object-fit:contain;display:block;
+  transition:transform .2s ease;
+}
+.site-header .brand:hover .brand__logo-img{transform:scale(1.03)}
+.header-cta--green{
+  background:#08906c!important;color:#ffffff!important;height:42px!important;padding:0 22px!important;
+  border-radius:8px!important;font-weight:600!important;font-size:14px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  text-decoration:none!important;white-space:nowrap!important;
+  border:1px solid rgba(52,211,153,.3)!important;box-shadow:0 4px 12px rgba(8,144,108,.2)!important;
+  transition:transform .25s ease,background-color .25s ease,box-shadow .25s ease!important;
+}
+.header-cta--green:hover{background:#0aa57c!important;transform:translateY(-1px)!important;box-shadow:0 6px 16px rgba(8,144,108,.35)!important}
+.header-cta--orange{
+  background:#c93b2b!important;color:#ffffff!important;height:42px!important;padding:0 22px!important;
+  border-radius:8px!important;font-weight:600!important;font-size:14px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  text-decoration:none!important;white-space:nowrap!important;
+  border:1px solid rgba(255,107,74,.35)!important;box-shadow:0 4px 12px rgba(201,59,43,.22)!important;
+  transition:transform .25s ease,background-color .25s ease,box-shadow .25s ease!important;
+}
+.header-cta--orange:hover{background:#d84534!important;transform:translateY(-1px)!important;box-shadow:0 6px 16px rgba(201,59,43,.38)!important}
+.mobile-nav{display:none!important}
+@media (min-width:992px){
+  .site-header__inner{
+    display:grid!important;grid-template-columns:1fr auto 1fr!important;
+    align-items:center!important;min-height:80px!important;gap:0!important;
+  }
+  .site-header .brand{justify-self:start!important}
+  .site-nav{
+    display:flex!important;justify-content:center!important;justify-self:center!important;
+    align-items:center!important;gap:clamp(24px,2.6vw,44px)!important;margin:0!important;
+  }
+  .site-nav__link{
+    font-size:15.5px!important;font-weight:500!important;color:rgba(232,245,240,.88)!important;
+    text-decoration:none!important;white-space:nowrap!important;position:relative!important;
+    padding:6px 0!important;transition:color .25s ease!important;line-height:1.4!important;
+  }
+  .site-nav__link::after{
+    content:''!important;position:absolute!important;bottom:0!important;left:0!important;
+    width:0!important;height:2px!important;background:#34d399!important;
+    transition:width .25s ease!important;border-radius:1px!important;
+  }
+  .site-nav__link:hover{color:#34d399!important}
+  .site-nav__link:hover::after{width:100%!important}
+  .site-header__actions{
+    display:flex!important;align-items:center!important;gap:12px!important;
+    justify-content:flex-end!important;justify-self:end!important;
+  }
+  .nav-toggle{display:none!important}
+  .mobile-nav,.mobile-nav.is--open{display:none!important}
+}
+@media (min-width:992px) and (max-width:1199px){
+  .site-header__inner{grid-template-columns:minmax(140px,1fr) auto minmax(140px,1fr)!important;min-height:72px!important}
+  .site-nav{gap:18px!important}
+  .site-nav__link{font-size:14px!important}
+  .header-cta--green,.header-cta--orange{padding:0 14px!important;font-size:13px!important;height:38px!important}
+}
+@media (max-width:991px){
+  :root{--header-h:64px}
+  .site-header__inner{
+    display:flex!important;justify-content:space-between!important;
+    align-items:center!important;min-height:64px!important;
+  }
+  .site-header .brand__logo-img{height:40px;max-height:40px}
+  .site-nav{display:none!important}
+  .site-header__actions .header-cta--green,.site-header__actions .header-cta--orange{display:none!important}
+  .nav-toggle{
+    display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+    border-radius:8px!important;border:1px solid rgba(52,211,153,.3)!important;
+    background:rgba(8,144,108,.12)!important;color:#e8f5f0!important;cursor:pointer!important;
+  }
+  .mobile-nav{
+    background:rgba(6,17,14,.98)!important;border-top:1px solid rgba(52,211,153,.2)!important;
+    padding:12px 0 20px;box-shadow:0 18px 40px rgba(0,0,0,.55);
+  }
+  .mobile-nav.is--open{display:block!important}
+  .mobile-nav__list{display:flex;flex-direction:column;gap:2px;list-style:none;margin:0;padding:0}
+  .mobile-nav__link{
+    color:#e8f5f0!important;font-size:16px!important;display:block;padding:12px 0;
+    text-decoration:none;border-bottom:1px solid rgba(52,211,153,.12);font-weight:500;
+  }
+  .mobile-nav__cta{
+    display:flex!important;flex-direction:column!important;gap:10px!important;
+    padding-top:14px!important;margin-top:12px;
+  }
+  .mobile-nav__cta .header-cta--green,.mobile-nav__cta .header-cta--orange{
+    display:inline-flex!important;width:100%!important;height:44px!important;
+  }
+}
+
 /* ---------- PROGRESS BAR, SLIDE PICKER & MOBILE UX ---------- */
 #progress-bar{
-  position:fixed;top:0;left:0;right:0;height:3px;z-index:100;
+  position:fixed;top:var(--header-h,80px);left:0;right:0;height:3px;z-index:990;
   background:rgba(255,255,255,.08);pointer-events:none;
 }
 #progress-fill{
@@ -1022,12 +1133,23 @@ body.hide #hud{opacity:0;pointer-events:none}
   transition:width .25s ease;
 }
 
+#stage{
+  position:fixed;top:var(--header-h,80px);left:0;right:0;bottom:0;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;--s:1;
+  padding-bottom:62px;
+}
+:fullscreen #stage,:-webkit-full-screen #stage{top:0!important;padding-bottom:0!important}
+#qa-drawer{top:calc(var(--header-h,80px) + 14px)}
+#lightbox{z-index:1200}
+
 #hud .hud-pg{
   cursor:pointer;border-radius:999px;height:30px;display:inline-flex;align-items:center;
   transition:background .15s ease;user-select:none;-webkit-tap-highlight-color:transparent;
+  white-space:nowrap;flex-shrink:0;
 }
 #hud .hud-pg:hover{background:rgba(255,255,255,.10)}
-#hud button{user-select:none;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+#hud button{user-select:none;-webkit-tap-highlight-color:transparent;white-space:nowrap;flex-shrink:0}
+#hud .lang-switch{flex-shrink:0}
 
 #slide-picker{
   position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
@@ -1057,59 +1179,91 @@ body.hide #hud{opacity:0;pointer-events:none}
 }
 .sp-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 
-#rotate-hint{
-  display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:92;
-  align-items:center;gap:8px;padding:7px 12px;border-radius:999px;
-  background:rgba(12,18,24,.90);border:1px solid rgba(16,185,129,.35);
-  color:#D1FAE5;font-size:11.5px;font-weight:600;white-space:nowrap;
-  backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.4);
+/* Mobile portrait readable companion card below the slide */
+#mobile-note{
+  display:none;
+  position:fixed;left:10px;right:10px;
+  top:calc(var(--header-h,64px) + (100vw - 16px) * 0.5625 + 22px);
+  bottom:calc(62px + env(safe-area-inset-bottom,0px));
+  z-index:40;
+  background:rgba(13,20,27,.95);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;
+  padding:12px 14px 10px;
+  color:#E6EFEC;
+  flex-direction:column;gap:7px;
+  overflow:hidden;
+  box-shadow:0 12px 36px rgba(0,0,0,.45);
 }
-#rotate-hint button{
-  background:none;border:none;color:#9BB3AD;font-size:13px;font-weight:700;
-  cursor:pointer;padding:0 2px;line-height:1;
+.mn-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;
+}
+.mn-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 9px;border-radius:999px;
+  background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.32);
+  color:#6EE7B7;font-size:10.5px;font-weight:800;letter-spacing:.04em;
+}
+.mn-swipe-tip{
+  font-size:10.5px;color:#8CA39D;font-weight:600;white-space:nowrap;
+}
+.mn-title{
+  font-size:14.5px;line-height:1.34;font-weight:800;color:#F8FAF9;letter-spacing:-.015em;flex-shrink:0;
+}
+.mn-sub{
+  font-size:11.8px;line-height:1.4;color:#9BB3AD;font-weight:500;flex-shrink:0;
+}
+.mn-body{
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  font-size:12.5px;line-height:1.56;color:#CFE2DC;
+  white-space:pre-line;padding-right:4px;
+  border-top:1px solid rgba(255,255,255,.08);padding-top:8px;
 }
 
 /* Responsive scroll-mode scaling (no horizontal overflow on mobile/tablet) */
 body.scroll-mode{
   overflow-x:hidden;overflow-y:auto;height:auto;
-  padding:16px 0 calc(92px + env(safe-area-inset-bottom,0px));
+  padding:calc(var(--header-h,80px) + 16px) 0 calc(86px + env(safe-area-inset-bottom,0px));
 }
 body.scroll-mode #stage{
-  position:static;width:100%;display:flex;flex-direction:column;align-items:center;gap:0;
+  position:static;top:auto;left:auto;right:auto;bottom:auto;height:auto;width:100%;
+  padding-bottom:0;
+  display:flex;flex-direction:column;align-items:center;gap:0;overflow-x:hidden;
 }
 body.scroll-mode #deck{
-  width:100%;height:auto;transform:none!important;
-  display:flex;flex-direction:column;align-items:center;gap:0;
+  width:100%;min-width:0;min-height:0;height:auto;transform:none!important;
+  display:flex;flex-direction:column;align-items:center;gap:0;overflow:hidden;
 }
 body.scroll-mode .slide{
-  position:relative;inset:auto;display:block;border-radius:12px;flex:none;
+  position:relative;inset:auto;display:block;border-radius:14px;flex:none;
   transform-origin:top center;
   transform:scale(var(--scroll-s,1));
-  margin-bottom:calc(720px * (var(--scroll-s,1) - 1) + 18px);
+  margin-bottom:calc(720px * (var(--scroll-s,1) - 1) + 14px);
+  box-shadow:0 12px 32px rgba(0,0,0,.45);
 }
 
 @media (max-width: 768px){
-  #stage{
-    height:100dvh;
-    padding-bottom:calc(62px + env(safe-area-inset-bottom,0px));
-  }
   #hud{
     bottom:calc(10px + env(safe-area-inset-bottom,0px));
-    max-width:calc(100vw - 16px);
-    padding:5px 7px;gap:4px;
+    max-width:calc(100vw - 14px);
+    padding:4px 6px;gap:3px;
+    flex-wrap:nowrap;
   }
   #hud button{
-    height:36px;padding:0 10px;font-size:12px;
+    height:36px;padding:0 9px;font-size:12px;
+  }
+  #hud #btn-prev,#hud #btn-next{
+    width:34px;padding:0;justify-content:center;font-size:18px;font-weight:700;
   }
   #hud .hud-pg{
-    height:36px;padding:0 8px;font-size:12px;
+    height:36px;padding:0 7px;font-size:11.5px;
   }
-  #hud button.lang-opt{height:30px;padding:0 8px;font-size:11px}
+  #hud button.lang-opt{height:28px;padding:0 7px;font-size:10.5px}
   #btn-fs{display:none!important}
   #qa-drawer{
     left:10px;right:10px;width:auto;top:auto;
-    bottom:calc(64px + env(safe-area-inset-bottom,0px));
-    max-height:72dvh;padding:16px;
+    bottom:calc(62px + env(safe-area-inset-bottom,0px));
+    max-height:calc(100dvh - var(--header-h,64px) - 80px);padding:16px;
   }
   #qa-drawer .qa-cur{max-height:36dvh}
   #qa-keys{display:none}
@@ -1118,21 +1272,81 @@ body.scroll-mode .slide{
 }
 
 @media (max-width: 768px) and (orientation: portrait){
-  body:not(.scroll-mode):not(.hint-dismissed) #rotate-hint{display:inline-flex}
+  body:not(.scroll-mode) #stage{
+    top:calc(var(--header-h,64px) + 12px);bottom:auto;left:0;right:0;
+    height:calc((100vw - 16px) * 0.5625);
+    padding-bottom:0;
+  }
+  body:not(.scroll-mode) .slide{
+    border-radius:28px;
+    box-shadow:0 16px 48px rgba(0,0,0,.55);
+  }
+  body:not(.scroll-mode) #mobile-note{
+    display:flex;
+  }
 }
 
-@media (max-height: 500px) and (orientation: landscape){
-  #stage{height:100dvh;padding-bottom:0}
+@media (max-height: 540px) and (orientation: landscape){
+  :root{--header-h:48px}
+  .site-header__inner{min-height:48px!important}
+  .site-header .brand__logo-img{height:32px;max-height:32px}
+  .nav-toggle{width:36px!important;height:36px!important}
+  #stage{top:var(--header-h,48px);bottom:0;padding-bottom:44px}
   #hud{
-    bottom:calc(8px + env(safe-area-inset-bottom,0px));
-    padding:4px 8px;gap:4px;opacity:.88;
+    bottom:calc(6px + env(safe-area-inset-bottom,0px));
+    padding:3px 7px;gap:4px;opacity:.9;
   }
-  #hud button{height:30px;padding:0 9px;font-size:11.5px}
-  #hud .hud-pg{height:30px;padding:0 8px;font-size:11.5px}
+  #hud button{height:28px;padding:0 8px;font-size:11px}
+  #hud .hud-pg{height:28px;padding:0 7px;font-size:11px}
 }
 </style>
 </head>
 <body>
+
+<!-- SHARED SITE HEADER (b2b.go4ai.org) -->
+<header class="site-header" id="site-header">
+  <div class="padding-global">
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="GO4AI LIFE — Trang chủ">
+        <img src="/assets/images/logos/logo-go4ai-life.png" alt="GO4AI LIFE" class="brand__logo-img" width="36" height="48">
+      </a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="site-nav__link" href="/">Trang chủ</a>
+        <a class="site-nav__link" href="/ung-dung-thuc-te">Ứng dụng thực tế</a>
+        <a class="site-nav__link" href="/doi-ngu-giang-vien">Đội ngũ</a>
+        <a class="site-nav__link" href="/tin-tuc-chia-se">Tin tức &amp; sự kiện</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="header-cta--green" href="/ung-dung-thuc-te">Xem case thực tế</a>
+        <a class="header-cta--orange" href="/#lien-he">Contact us</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="padding-global">
+      <div class="container">
+        <ul class="mobile-nav__list">
+          <li><a class="mobile-nav__link" href="/">Trang chủ</a></li>
+          <li><a class="mobile-nav__link" href="/ung-dung-thuc-te">Ứng dụng thực tế</a></li>
+          <li><a class="mobile-nav__link" href="/doi-ngu-giang-vien">Đội ngũ</a></li>
+          <li><a class="mobile-nav__link" href="/tin-tuc-chia-se">Tin tức &amp; sự kiện</a></li>
+        </ul>
+        <div class="mobile-nav__cta">
+          <a class="header-cta--green" href="/ung-dung-thuc-te">Xem case thực tế</a>
+          <a class="header-cta--orange" href="/#lien-he">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
 
 <!-- PHOSPHOR / LUCIDE STYLE MODERN VECTOR ICON SPRITE (ZERO EMOJIS, ZERO OLD AI ICONS) -->
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -3542,10 +3756,15 @@ body.scroll-mode .slide{
 <!-- TOP PROGRESS BAR -->
 <div id="progress-bar"><div id="progress-fill"></div></div>
 
-<!-- MOBILE PORTRAIT ROTATE HINT -->
-<div id="rotate-hint" role="status">
-  <span id="rotate-hint-text">Xoay ngang điện thoại hoặc chọn Cuộn để xem rõ hơn</span>
-  <button onclick="dismissRotateHint()" aria-label="Đóng">✕</button>
+<!-- MOBILE PORTRAIT COMPANION READING CARD -->
+<div id="mobile-note" aria-live="polite">
+  <div class="mn-top">
+    <span class="mn-badge mono" id="mn-badge">SLIDE 01 / 17</span>
+    <span class="mn-swipe-tip" id="mn-tip">← Vuốt để chuyển · Xoay ngang để phóng lớn →</span>
+  </div>
+  <div class="mn-title" id="mn-title"></div>
+  <div class="mn-sub" id="mn-sub"></div>
+  <div class="mn-body" id="mn-body"></div>
 </div>
 
 <!-- SLIDE JUMP PICKER -->
@@ -3630,6 +3849,12 @@ let curLang = 'vi';
 const progressFill = document.getElementById('progress-fill');
 const slidePicker = document.getElementById('slide-picker');
 const spList = document.getElementById('sp-list');
+const mobileNote = document.getElementById('mobile-note');
+const mnBadge = document.getElementById('mn-badge');
+const mnTip = document.getElementById('mn-tip');
+const mnTitle = document.getElementById('mn-title');
+const mnSub = document.getElementById('mn-sub');
+const mnBody = document.getElementById('mn-body');
 
 const UI_I18N = {
   vi: {
@@ -3655,7 +3880,7 @@ const UI_I18N = {
     qaLink3: 'Hồ sơ Tổng thể Dự án (31 trang)',
     qaKeys: 'Phím tắt: <strong>← / →</strong> chuyển trang · <strong>L</strong> đổi VI/EN · <strong>Q</strong> mở ghi chú · <strong>S</strong> cuộn · <strong>F</strong> toàn màn · <strong>Esc</strong> đóng',
     lbHint: 'Bấm bất kỳ đâu hoặc nhấn Esc để đóng',
-    rotateHint: 'Vuốt trái/phải để chuyển · Xoay ngang để xem lớn hơn',
+    rotateHint: 'Vuốt chuyển · Xoay ngang xem lớn',
     spHeading: 'Chọn nhanh slide',
   },
   en: {
@@ -3681,12 +3906,13 @@ const UI_I18N = {
     qaLink3: 'Master Project Dossier (31 pages)',
     qaKeys: 'Shortcuts: <strong>← / →</strong> navigate · <strong>L</strong> switch VI/EN · <strong>Q</strong> Q&amp;A notes · <strong>S</strong> scroll · <strong>F</strong> fullscreen · <strong>Esc</strong> close',
     lbHint: 'Click anywhere or press Esc to close',
-    rotateHint: 'Swipe left/right to navigate · Rotate for larger view',
+    rotateHint: 'Swipe · Rotate for full view',
     spHeading: 'Jump to slide',
   },
 };
 
 function isMobileView(){ return window.innerWidth <= 768; }
+function isMobilePortrait(){ return window.innerWidth <= 768 && window.innerHeight > window.innerWidth; }
 
 function applyUiLang(lang){
   const t = UI_I18N[lang] || UI_I18N.vi;
@@ -3711,20 +3937,31 @@ function applyUiLang(lang){
   document.getElementById('qa-link-3').textContent = t.qaLink3;
   document.getElementById('qa-keys').innerHTML = t.qaKeys;
   document.getElementById('lb-hint').textContent = t.lbHint;
-  document.getElementById('rotate-hint-text').textContent = t.rotateHint;
+  if (mnTip) mnTip.textContent = t.rotateHint;
   document.getElementById('sp-heading').textContent = t.spHeading;
   document.getElementById('lang-vi').classList.toggle('active', lang === 'vi');
   document.getElementById('lang-en').classList.toggle('active', lang === 'en');
   buildPicker();
+  updateSlideUI();
+}
+
+function getSlideMeta(slideEl, idx){
+  if (!slideEl) return { title: `Slide ${idx + 1}`, sub: '', qa: '' };
+  const h = slideEl.querySelector('h2.title, h1, .cover-title');
+  const sub = slideEl.querySelector('.title-sub, .cover-sub, .lead');
+  return {
+    title: h ? h.textContent.trim().replace(/\s+/g, ' ') : `Slide ${idx + 1}`,
+    sub: sub ? sub.textContent.trim().replace(/\s+/g, ' ') : '',
+    qa: (slideEl.dataset.qa || '').trim(),
+  };
 }
 
 function buildPicker(){
   if (!spList) return;
   spList.innerHTML = slides.map((s, idx) => {
-    const h = s.querySelector('h2.title, h1, .cover-title');
-    const label = h ? h.textContent.trim().replace(/\s+/g, ' ') : `Slide ${idx + 1}`;
+    const { title } = getSlideMeta(s, idx);
     const num = String(idx + 1).padStart(2, '0');
-    return `<button class="sp-item${idx === cur ? ' active' : ''}" onclick="jumpToSlide(${idx})"><span class="sp-num">${num}</span><span class="sp-title">${label}</span></button>`;
+    return `<button class="sp-item${idx === cur ? ' active' : ''}" onclick="jumpToSlide(${idx})"><span class="sp-num">${num}</span><span class="sp-title">${title}</span></button>`;
   }).join('');
 }
 
@@ -3745,8 +3982,6 @@ function jumpToSlide(idx){
   }
 }
 
-function dismissRotateHint(){ document.body.classList.add('hint-dismissed'); }
-
 function setLang(lang){
   const target = (lang === 'en' && Array.isArray(window.SALAM_EN_SLIDES) && window.SALAM_EN_SLIDES.length === VI_SLIDES.length) ? 'en' : 'vi';
   const prevIdx = cur;
@@ -3754,6 +3989,7 @@ function setLang(lang){
     deck.innerHTML = (target === 'en' ? window.SALAM_EN_SLIDES.map(hydrateSlideHtml) : VI_SLIDES).join('\n');
     slides = [...deck.querySelectorAll('.slide')];
     curLang = target;
+    observeSlides();
   }
   applyUiLang(curLang);
   show(prevIdx);
@@ -3762,34 +3998,89 @@ function setLang(lang){
 
 function toggleLang(){ setLang(curLang === 'vi' ? 'en' : 'vi'); }
 
+const siteHeader = document.getElementById('site-header');
+const navToggle = document.getElementById('nav-toggle');
+const mobileNav = document.getElementById('mobile-nav');
+if (navToggle && mobileNav) {
+  navToggle.addEventListener('click', e => {
+    e.stopPropagation();
+    const isOpen = mobileNav.classList.toggle('is--open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.addEventListener('click', e => {
+    if (mobileNav.classList.contains('is--open') && !siteHeader.contains(e.target)) {
+      mobileNav.classList.remove('is--open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
 function fit(){
   const vw = window.innerWidth;
   const vh = window.innerHeight;
+  const isFS = !!document.fullscreenElement;
+  const headerBar = siteHeader?.querySelector('.site-header__inner');
+  const headerH = isFS ? 0 : (headerBar ? Math.round(headerBar.getBoundingClientRect().height) + 1 : (vw <= 991 ? 64 : 80));
+  document.documentElement.style.setProperty('--header-h', `${headerH}px`);
   const scrollS = Math.min(1, (vw - (vw <= 768 ? 16 : 32)) / 1280);
   document.documentElement.style.setProperty('--scroll-s', scrollS);
   if (document.body.classList.contains('scroll-mode')) return;
-  const availH = (vw <= 768 && vh > 500) ? Math.max(200, vh - 68) : vh;
-  const s = Math.min(vw / 1280, availH / 720);
+  let s;
+  if (isMobilePortrait()) {
+    s = (vw - 16) / 1280;
+  } else {
+    const padX = isFS ? 0 : (vw <= 768 ? 12 : 32);
+    const padBottom = isFS ? 0 : (vh <= 540 ? 48 : 66);
+    const availH = Math.max(180, vh - headerH - padBottom - (isFS ? 0 : 12));
+    s = Math.min((vw - padX) / 1280, availH / 720);
+  }
   deck.style.transform = `scale(${s})`;
   stage.style.setProperty('--s', s);
 }
+document.addEventListener('fullscreenchange', fit);
+
+function updateSlideUI(){
+  const numStr = String(cur + 1).padStart(2, '0');
+  const totStr = String(slides.length).padStart(2, '0');
+  hudPg.textContent = isMobileView() ? `${numStr}/${totStr}` : `${numStr} / ${totStr}`;
+  const meta = getSlideMeta(slides[cur], cur);
+  qaText.textContent = meta.qa;
+  if (progressFill) progressFill.style.width = `${((cur + 1) / slides.length) * 100}%`;
+  spList?.querySelectorAll('.sp-item').forEach((el, k) => el.classList.toggle('active', k === cur));
+  if (mnBadge) mnBadge.textContent = `SLIDE ${numStr} / ${totStr}`;
+  if (mnTitle) mnTitle.textContent = meta.title;
+  if (mnSub) { mnSub.textContent = meta.sub; mnSub.style.display = meta.sub ? 'block' : 'none'; }
+  if (mnBody) { mnBody.textContent = meta.qa; mnBody.scrollTop = 0; }
+}
+
 function show(i){
   cur = Math.max(0, Math.min(slides.length - 1, i));
   slides.forEach((s, k) => s.classList.toggle('active', k === cur));
-  hudPg.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-  qaText.textContent = slides[cur]?.dataset.qa || '';
-  if (progressFill) progressFill.style.width = `${((cur + 1) / slides.length) * 100}%`;
-  spList?.querySelectorAll('.sp-item').forEach((el, k) => el.classList.toggle('active', k === cur));
+  updateSlideUI();
 }
-function next(){ show(cur + 1); }
-function prev(){ show(cur - 1); }
+function next(){
+  const target = Math.min(slides.length - 1, cur + 1);
+  show(target);
+  if (document.body.classList.contains('scroll-mode') && slides[target]) {
+    slides[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+function prev(){
+  const target = Math.max(0, cur - 1);
+  show(target);
+  if (document.body.classList.contains('scroll-mode') && slides[target]) {
+    slides[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
 function toggleScroll(){
-  document.body.classList.toggle('scroll-mode');
+  const entering = !document.body.classList.contains('scroll-mode');
+  document.body.classList.toggle('scroll-mode', entering);
+  document.documentElement.classList.toggle('scroll-mode', entering);
   const t = UI_I18N[curLang] || UI_I18N.vi;
-  document.getElementById('btn-scroll').textContent = document.body.classList.contains('scroll-mode') ? t.present : t.scroll;
+  document.getElementById('btn-scroll').textContent = entering ? t.present : t.scroll;
   fit();
-  if (document.body.classList.contains('scroll-mode') && slides[cur]) {
-    slides[cur].scrollIntoView({ behavior: 'auto', block: 'start' });
+  if (entering && slides[cur]) {
+    requestAnimationFrame(() => slides[cur].scrollIntoView({ behavior: 'auto', block: 'start' }));
   }
 }
 function toggleFS(){
@@ -3808,24 +4099,52 @@ if (!document.documentElement.requestFullscreen) {
   if (fsBtn) fsBtn.style.display = 'none';
 }
 
-/* Touch swipe navigation in presentation mode */
-let touchStartX = 0, touchStartY = 0, touchActive = false;
-stage.addEventListener('touchstart', e => {
-  if (document.body.classList.contains('scroll-mode') || e.touches.length !== 1) { touchActive = false; return; }
-  touchStartX = e.touches[0].clientX;
-  touchStartY = e.touches[0].clientY;
-  touchActive = true;
-}, { passive: true });
-stage.addEventListener('touchend', e => {
-  if (!touchActive || e.changedTouches.length !== 1) return;
-  touchActive = false;
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-    if (dx < 0) next();
-    else prev();
-  }
-}, { passive: true });
+/* Track active slide automatically while scrolling in Scroll Mode */
+let scrollObserver = null;
+function observeSlides(){
+  if (scrollObserver) scrollObserver.disconnect();
+  if (!('IntersectionObserver' in window)) return;
+  scrollObserver = new IntersectionObserver(entries => {
+    if (!document.body.classList.contains('scroll-mode')) return;
+    let best = null;
+    for (const e of entries) {
+      if (e.isIntersecting && (!best || e.intersectionRatio > best.intersectionRatio)) best = e;
+    }
+    if (best) {
+      const idx = slides.indexOf(best.target);
+      if (idx !== -1 && idx !== cur) {
+        cur = idx;
+        updateSlideUI();
+      }
+    }
+  }, { threshold: [0.35, 0.6] });
+  slides.forEach(s => scrollObserver.observe(s));
+}
+observeSlides();
+
+/* Touch swipe navigation in presentation mode (works on both slide and mobile note card) */
+function bindSwipe(el){
+  if (!el) return;
+  let sx = 0, sy = 0, active = false;
+  el.addEventListener('touchstart', e => {
+    if (document.body.classList.contains('scroll-mode') || e.touches.length !== 1) { active = false; return; }
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    active = true;
+  }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (!active || e.changedTouches.length !== 1) return;
+    active = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      if (dx < 0) next();
+      else prev();
+    }
+  }, { passive: true });
+}
+bindSwipe(stage);
+bindSwipe(mobileNote);
 
 /* Close popovers when clicking outside */
 document.addEventListener('click', e => {
