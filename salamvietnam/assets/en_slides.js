@@ -342,7 +342,7 @@ window.SALAM_EN_SLIDES = [
   <div class="foot">
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
-      <span>Sources: CrescentRating · Cape Town Tourism · Hong Kong Tourism Board · Visit Singapore · Atourin · Serunai</span>
+      <span>Sources: CrescentRating · City of Cape Town · Salaam Gateway · HKSAR Gov · JBHOST (Atourin) · NST (Serunai)</span>
     </div>
     <div class="foot-pg mono">03 / 17</div>
   </div>
