@@ -1179,45 +1179,23 @@ body.hide #hud{opacity:0;pointer-events:none}
 }
 .sp-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 
-/* Mobile portrait readable companion card below the slide */
-#mobile-note{
-  display:none;
-  position:fixed;left:10px;right:10px;
-  top:calc(var(--header-h,64px) + (100vw - 16px) * 0.5625 + 22px);
-  bottom:calc(62px + env(safe-area-inset-bottom,0px));
-  z-index:40;
-  background:rgba(13,20,27,.95);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:16px;
-  padding:12px 14px 10px;
-  color:#E6EFEC;
-  flex-direction:column;gap:7px;
-  overflow:hidden;
-  box-shadow:0 12px 36px rgba(0,0,0,.45);
-}
-.mn-top{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;
-}
-.mn-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:3px 9px;border-radius:999px;
-  background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.32);
-  color:#6EE7B7;font-size:10.5px;font-weight:800;letter-spacing:.04em;
-}
-.mn-swipe-tip{
-  font-size:10.5px;color:#8CA39D;font-weight:600;white-space:nowrap;
-}
-.mn-title{
-  font-size:14.5px;line-height:1.34;font-weight:800;color:#F8FAF9;letter-spacing:-.015em;flex-shrink:0;
-}
-.mn-sub{
-  font-size:11.8px;line-height:1.4;color:#9BB3AD;font-weight:500;flex-shrink:0;
-}
-.mn-body{
+/* Verifiable online sources list inside drawer */
+#qa-drawer{gap:10px;overflow:hidden}
+.ref-lead{font-size:12px;line-height:1.45;color:#9BB3AD}
+.ref-list{
   flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  font-size:12.5px;line-height:1.56;color:#CFE2DC;
-  white-space:pre-line;padding-right:4px;
-  border-top:1px solid rgba(255,255,255,.08);padding-top:8px;
+  display:flex;flex-direction:column;gap:8px;padding-right:2px;
+}
+#qa-drawer a.qa-open{
+  flex-direction:row;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:11px;
+}
+.ref-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.ref-name{font-size:12.4px;font-weight:700;color:#F4F7F6;line-height:1.32}
+.ref-desc{font-size:11.2px;font-weight:400;color:#9BB3AD;line-height:1.38}
+.ref-host{
+  display:inline-block;margin-top:2px;font-family:'JetBrains Mono',monospace;
+  font-size:10.2px;font-weight:600;color:#6EE7B7;
 }
 
 /* Responsive scroll-mode scaling (no horizontal overflow on mobile/tablet) */
@@ -1265,24 +1243,15 @@ body.scroll-mode .slide{
     bottom:calc(62px + env(safe-area-inset-bottom,0px));
     max-height:calc(100dvh - var(--header-h,64px) - 80px);padding:16px;
   }
-  #qa-drawer .qa-cur{max-height:36dvh}
   #qa-keys{display:none}
   #lightbox{padding:16px}
   #lightbox img{max-width:96vw;max-height:76dvh}
 }
 
 @media (max-width: 768px) and (orientation: portrait){
-  body:not(.scroll-mode) #stage{
-    top:calc(var(--header-h,64px) + 12px);bottom:auto;left:0;right:0;
-    height:calc((100vw - 16px) * 0.5625);
-    padding-bottom:0;
-  }
   body:not(.scroll-mode) .slide{
-    border-radius:28px;
+    border-radius:24px;
     box-shadow:0 16px 48px rgba(0,0,0,.55);
-  }
-  body:not(.scroll-mode) #mobile-note{
-    display:flex;
   }
 }
 
@@ -1475,9 +1444,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 01: MỞ BÀI — TỐI GIẢN ÍT CHỮ (ĐỒNG BỘ NGUỒN CHUẨN) -->
 <!-- ===================================================================== -->
-<section class="slide s01 active" data-qa="Mở bài &amp; Định vị tổng thể:
-• Thông điệp 1 câu: Salam Việt Nam tổ chức hệ sinh thái du lịch &amp; dữ liệu Halal từ Đà Nẵng ra toàn quốc theo lộ trình kiểm chứng thực tế: chuẩn hóa nguồn cung thật → vận hành đoàn khách thật → mở rộng dữ liệu &amp; xuất khẩu.
-• Đồng bộ hai tài liệu chuẩn: Số liệu tài chính, vốn 12 tỷ và sản lượng lấy theo SalamViet_MoHinhTaiChinh_12ty.xlsx; phân công tổ chức, 5 lãnh đạo và 9 quy trình AI lấy theo SalamViet – Vai trò và nhiệm vụ từng vị trí.docx.">
+<section class="slide s01 active">
   <div class="s01-grid">
     <!-- Cột trái: Nền kem ấm thoáng, ít chữ -->
     <div class="s01-left">
@@ -1542,7 +1509,7 @@ body.scroll-mode .slide{
         </div>
       </div>
       <div class="s01-foot-r">
-        <span>Bấm <b>Q</b> mở Hỏi đáp · <b>L</b> đổi VI/EN · <b>← / →</b> chuyển trang</span>
+        <span><b>L</b> đổi VI/EN · <b>← / →</b> chuyển trang</span>
         <span class="s01-page-num">01 / 17</span>
       </div>
     </div>
@@ -1552,10 +1519,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 02: 6 CON SỐ WOW — THỊ TRƯỜNG 310 TỶ USD & NGHỊCH LÝ ĐÀ NẴNG -->
 <!-- ===================================================================== -->
-<section class="slide" data-qa="[CHI TIẾT KIỂM CHỨNG & PHỤ LỤC SLIDE 02]
-• Lưu ý phạm vi thống kê: 800+ điểm ăn uống thân thiện (>500 hải sản, >100 chay, gần 40 quán Halal/Ấn Độ — Báo Nhân Dân) và >10 cơ sở có chứng nhận Halal là hai nhóm thống kê khác phạm vi, cần rà soát thống nhất cùng kỳ trước khi công bố rộng rãi.
-• Kịch bản 60–100 tỷ đồng/năm là GIẢ ĐỊNH MÔ HÌNH điểm đến (khai thác 3–5% lượng ghế chiều đến tuyến Emirates EK 370: ~74–75 nghìn ghế/năm, 4 chuyến/tuần T2/T4/T6/CN từ 02/06/2025, quá cảnh Bangkok ~1h45p; chi tiêu 2.500–4.500 USD/chuyến) — KHÔNG phải doanh thu đã đạt của SalamViet; cần rà soát thêm tỷ lệ lấp đầy & chi tiêu thực tế.
-• Chi tiết bổ sung khi chất vấn: JAKIM Malaysia (08/2026) công nhận 96 tổ chức tại 49 quốc gia (Việt Nam có 5 tổ chức tập trung ở Hà Nội, TP.HCM & Cần Thơ — bỏ trống Đà Nẵng); Nghị định 127/2026/NĐ-CP có hiệu lực 01/06/2026; hạ tầng khách sạn 4–5★ tại Đà Nẵng thuận lợi nhờ sẵn vòi xịt vệ sinh & biệt thự riêng tư.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">Thị trường 310 tỷ USD — Đà Nẵng đang bỏ lỡ cơ hội Halal ngay trước mắt</h2>
@@ -1675,8 +1639,7 @@ body.scroll-mode .slide{
   <div class="foot">
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
-      <span>Nguồn hồ sơ &amp; tham chiếu: CrescentRating · Báo Nhân Dân · Emirates (02/06/2025) · Chi tiết JAKIM &amp; Nghị định 127/2026 tại phím Q</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Nguồn &amp; Lưu ý kiểm chứng</span>
+      <span>Nguồn hồ sơ &amp; tham chiếu: CrescentRating · Báo Nhân Dân · Emirates (02/06/2025)</span>
     </div>
     <div class="foot-pg mono">02 / 17</div>
   </div>
@@ -1685,9 +1648,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 03: MA TRẬN 2x2 5 TIỀN LỆ QUỐC TẾ + 4 NGUỒN LỰC MR. GIA -->
 <!-- ===================================================================== -->
-<section class="slide" data-qa="[MA TRẬN 5 TIỀN LỆ QUỐC TẾ & 4 NGUỒN LỰC NỘI TẠI]
-• Lưu ý trình bày trung thực: Từng quốc gia/doanh nghiệp chỉ chứng minh được 1 mảnh ghép (tạo nguồn cung, chuẩn dịch vụ, điều phối hành trình hoặc tra cứu dữ liệu). SalamViet ghép tuần tự cả 5 mảnh vào 1 luồng — điểm phải tự chứng minh là khả năng phối hợp hiệu quả ngay tại Đà Nẵng.
-• Chi tiết số liệu 5 tiền lệ: (1) Cape Town: >1 triệu khách, CNN vinh danh 2018 nhưng làm thủ công dàn trải mất 2–3 năm; (2) Hồng Kông: 18 tháng tăng +120% lên hơn 220 quán, hạng #2 thế giới nhờ trợ cấp 50% phí; (3) Singapore: 10 năm hạng #1 (3,5 triệu khách/năm) nhưng phòng 5★ đắt 450–800 USD/đêm; (4) Atourin (Indonesia): 350+ điểm, bán vé làng ~120 nghìn đ nên tăng chậm; (5) Serunai (Malaysia): 200 nghìn+ thương hiệu, quét mã vạch lỗi 99,4% nhưng tìm theo tên khớp 83%.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">5 tiền lệ quốc tế giúp chọn đúng công thức — 4 nguồn lực Mr. Gia tạo lợi thế triển khai</h2>
@@ -1845,7 +1806,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Nguồn: Hồ sơ 01 · CrescentRating · Tổng cục Du lịch Hồng Kông · Atourin Indonesia · Serunai Malaysia</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Giới hạn 5 Tiền lệ</span>
     </div>
     <div class="foot-pg mono">03 / 17</div>
   </div>
@@ -1854,11 +1814,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 04: HALAL KHÔNG CHỈ LÀ THỰC PHẨM, MÀ LÀ CẢ HÀNH TRÌNH (RÚT GỌN) -->
 <!-- ===================================================================== -->
-<section class="slide" data-qa="[CÂU THUYẾT TRÌNH &amp; LƯU Ý PHÂN LOẠI CHUẨN MỰC SLIDE 04]
-• Nguyên tắc minh bạch bắt buộc:
-  1) Không đồng nhất cơ sở 'thân thiện Hồi giáo' (Muslim-friendly) với cơ sở 'đã có chứng nhận Halal' còn hiệu lực; giao diện và báo giá phải gắn nhãn phân biệt rõ hai nhóm.
-  2) Không kết luận phụ gia Halal/Haram chỉ dựa vào mã số (như E120, E471) mà thiếu chứng từ xác minh nguồn gốc động vật/thực vật/tổng hợp từ nhà sản xuất.
-• Chi tiết kỹ thuật giữ cho phần Hỏi đáp: Ranh giới Halal ↔ Haram ↔ Mashbooh (nghi ngờ = từ chối); quy trình giết mổ Zabihah; uế tạp Najis; bữa tháng Ramadan (Suhoor/Iftar).">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">Halal không chỉ là thực phẩm, mà là cả hành trình được kiểm chứng</h2>
@@ -1957,8 +1913,7 @@ body.scroll-mode .slide{
   <div class="foot">
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
-      <span>Khung nhu cầu CrescentRating &amp; Nghị định 127/2026 — chi tiết thuật ngữ &amp; lộ trình chuẩn hóa bếp tại phím Q</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Câu thuyết trình &amp; Chi tiết bếp</span>
+      <span>Khung nhu cầu CrescentRating &amp; Nghị định 127/2026</span>
     </div>
     <div class="foot-pg mono">04 / 17</div>
   </div>
@@ -1967,13 +1922,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 05: 4 MÔ ĐUN BẰNG ẢNH & TỪ KHÓA — ĐỒNG BỘ MÔ HÌNH 12 TỶ & TỔ CHỨC -->
 <!-- ===================================================================== -->
-<section class="slide" data-qa="[ĐỊNH NGHĨA NHÂN SỰ &amp; ĐỒNG BỘ 4 MÔ ĐUN — SLIDE 05]
-• Định nghĩa nhân sự thống nhất: Nhóm nòng cốt sản phẩm – kinh doanh trực tiếp phát triển sản phẩm, phát triển đối tác và chuyển đổi cơ hội thành doanh thu. Quy mô dự kiến tăng từ 02 → 04 → 06+ người theo giai đoạn. Nhóm được hỗ trợ bởi ban điều hành (5 lãnh đạo), vận hành dịch vụ, tài chính, hành chính – nhân sự và dịch vụ thuê ngoài. Tổng nhân sự toàn công ty cuối từng năm (21 → 38 → 52 → 61 → 67 người) và toàn bộ chi phí được tính đầy đủ trong mô hình tài chính.
-• Dòng thu theo Excel:
-  1) MĐ 1: Phí tư vấn chuyển đổi 26 tr/cơ sở + Hoa hồng giới thiệu chứng nhận 150 tr/cơ sở (độ trễ ~4 tháng, theo hợp đồng) + Thuê bao đối tác 0,5 tr/tháng (miễn 3T đầu) + Khóa học 1,2 tr/học viên. Cơ sở sẵn chứng nhận không mất phí tư vấn &amp; hoa hồng chứng nhận; phí dịch vụ khác tính theo sử dụng.
-  2) MĐ 2: Đoàn đại lý từ T4 (biên gộp 13%) + Ứng dụng thử nghiệm T6, ra mắt T7 (hoa hồng lưu trú 13%, tour/vé 20%, ăn uống 12%, xe 14%, bổ trợ 25%, SalamCare 5%).
-  3) MĐ 3: Mở rộng đa tỉnh (T16–T38); thuê bao dữ liệu GS1 &amp; phí kết nối xuất khẩu là định hướng chiến lược (chưa tính dòng thu riêng trong Excel).
-  4) MĐ 4: Quyền chọn tương lai ngoài dự phóng tài chính 5 năm hiện tại.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">4 Mô đun trên 1 lõi Salam OS: Vượt nghiệm thu mới mở bước tiếp theo</h2>
@@ -2163,8 +2112,7 @@ body.scroll-mode .slide{
   <div class="foot">
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
-      <span>02→04→06+ là nhóm nòng cốt sản phẩm – kinh doanh trực tiếp tạo doanh thu (không phải toàn bộ công ty) · Bấm Q xem định nghĩa đầy đủ</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Định nghĩa nhân sự &amp; Dòng thu</span>
+      <span>02→04→06+ là nhóm nòng cốt sản phẩm – kinh doanh trực tiếp tạo doanh thu (không phải toàn bộ công ty)</span>
     </div>
     <div class="foot-pg mono">05 / 17</div>
   </div>
@@ -2173,15 +2121,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 06: MÔ ĐUN 1 — KINH TẾ ĐƠN VỊ CƠ SỞ TƯ VẤN (ĐỒNG BỘ EXCEL 12 TỶ) -->
 <!-- ===================================================================== -->
-<section class="slide dark topo-grid" data-qa="[MÔ ĐUN 1 — KINH TẾ ĐƠN VỊ CƠ SỞ TƯ VẤN THEO EXCEL 12 TỶ]
-• Bảng kinh tế 1 cơ sở tư vấn chuyển đổi Halal (triệu đồng):
-  - Phí tư vấn chuyển đổi (Cơ sở → SalamViet): 26 triệu.
-  - Phí chứng nhận, giả định nội bộ (Cơ sở → Tổ chức chứng nhận): 300 triệu — KHÔNG phải doanh thu của SalamViet; cao hơn mặt bằng công khai phổ biến (50–200 triệu), không trình bày là giá phổ biến thị trường; quyết định cấp thuộc tổ chức chứng nhận độc lập.
-  - Hoa hồng giới thiệu chứng nhận (Tổ chức chứng nhận → SalamViet, độ trễ ~4 tháng, phụ thuộc hợp đồng &amp; rà soát pháp lý): 150 triệu.
-  - Chi phí trực tiếp tư vấn (SalamViet → bên thực hiện): 4 triệu.
-  - Tổng thu 1 lần của SalamViet (khi đủ điều kiện): 26 + 150 = 176 triệu → Lãi góp 1 lần trước chi phí chung: 172 triệu.
-• Cơ sở có chứng nhận sẵn tham gia nền tảng: Không phát sinh phí tư vấn 26 triệu và không phát sinh hoa hồng giới thiệu chứng nhận 150 triệu; phí dịch vụ khác tính theo sử dụng (không gọi là miễn mọi phí).
-• Dòng thu định kỳ &amp; đào tạo: Thuê bao đối tác 0,5 triệu/tháng (miễn 3 tháng đầu, giả định 35% cơ sở trả phí); khóa học phục vụ khách Hồi giáo 1,2 triệu/học viên (chi phí trực tiếp 30%).">
+<section class="slide dark topo-grid">
   <div class="head">
     <div>
       <h2 class="title">Mô đun 1: Kinh tế đơn vị cơ sở tư vấn &amp; kết nối chứng nhận Halal</h2>
@@ -2319,7 +2259,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><svg class="brand-mark-svg"><use href="#salam-mark"/></svg><span class="brand-word">Salam<span>Viet</span></span></div>
     <div class="foot-meta">
       <span>Nguồn chuẩn: SalamViet_MoHinhTaiChinh_12ty.xlsx · Phí chứng nhận 300 tr là giả định nội bộ, cao hơn mặt bằng công khai 50–200 tr</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Kinh tế đơn vị Mô đun 1</span>
     </div>
     <div class="foot-pg mono">06 / 17</div>
   </div>
@@ -2328,16 +2267,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 07: MÔ ĐUN 2 — ĐOÀN ĐẠI LÝ & ỨNG DỤNG (ĐỒNG BỘ EXCEL 12 TỶ) -->
 <!-- ===================================================================== -->
-<section class="slide dark topo-grid" data-qa="[MÔ ĐUN 2 — KINH TẾ ĐƠN VỊ ĐOÀN ĐẠI LÝ &amp; ĐƠN ỨNG DỤNG NĂM 1]
-• Đoàn kênh đại lý Năm 1 (bắt đầu từ T4, cả Năm 1 đạt 42 đoàn):
-  - Quy mô bình quân: 22 khách/đoàn × giá gói mặt đất 8,5 triệu/khách = Tổng giá trị đoàn 187 triệu (GMV — KHÔNG ghi là doanh thu thuần!).
-  - Biên gộp 13% đưa vào doanh thu thuần: 24,31 triệu/đoàn.
-  - Thưởng doanh số đại lý 1%: 1,87 triệu/đoàn → Lãi góp sau thưởng, trước chi phí chung: 22,44 triệu/đoàn.
-  - Công nợ: Bán chịu đại lý 30 ngày cho 40% doanh số (~74,8 triệu vốn lưu động giữ theo đoàn).
-• Giao dịch qua ứng dụng Năm 1 (thử nghiệm T6: 30 đoàn, ra mắt T7: 80 đoàn, cả Năm 1: 1.380 đoàn):
-  - Bình quân 3,2 khách/đoàn · Giá trị đặt (GMV): 9,5 triệu/đoàn → Doanh thu thuần: 1,5428 triệu/đoàn.
-  - Phí cổng thanh toán (2,5% GMV) + hoàn/đền bù (0,7% GMV) = 0,304 triệu → Lãi góp trước QC: 1,2388 triệu → Trừ CAC bình quân (0,9 tr × 65% đoàn trả phí) = Lãi góp sau CAC: 0,6538 triệu/đoàn.
-  - Hoa hồng theo nhóm dịch vụ: Lưu trú 13% (45% GMV) · Tour/vé 20% (22% GMV) · Ăn uống 12% (13% GMV) · Xe 14% (12% GMV) · Biên dịch vụ bổ trợ 25% (8% GMV) → Bình quân gia quyền 15,49%. Gói SalamCare: 5% giá trị đơn (15% GMV chọn).">
+<section class="slide dark topo-grid">
   <div class="head">
     <div>
       <h2 class="title">Mô đun 2 kết hợp kênh đại lý (từ T4) và ứng dụng đặt chỗ (thử nghiệm T6 · ra mắt T7)</h2>
@@ -2484,7 +2414,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><svg class="brand-mark-svg"><use href="#salam-mark"/></svg><span class="brand-word">Salam<span>Viet</span></span></div>
     <div class="foot-meta">
       <span>Nguồn: SalamViet_MoHinhTaiChinh_12ty.xlsx · Hoa hồng App BQ 15,49% · Quảng cáo hiển thị từ Năm 2</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Kinh tế đơn vị Đoàn &amp; App</span>
     </div>
     <div class="foot-pg mono">07 / 17</div>
   </div>
@@ -2493,17 +2422,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 08: MÔ ĐUN 3 — MỞ RỘNG ĐA TỈNH & ĐỊNH HƯỚNG GS1 / XUẤT KHẨU -->
 <!-- ===================================================================== -->
-<section class="slide dark topo-grid" data-qa="[MÔ ĐUN 3 — LỘ TRÌNH MỞ ĐIỂM ĐA TỈNH &amp; ĐỊNH HƯỚNG DỮ LIỆU GS1 / XUẤT KHẨU]
-• Lộ trình mở rộng địa bàn theo lịch tuyển dụng chuẩn (Excel &amp; Word):
-  - Đà Nẵng – Hội An: Trọng tâm Năm 1 (T1–T12).
-  - Nha Trang – Phú Quốc: Tuyển Trưởng điểm T16 (Năm 2).
-  - TP.HCM: Tuyển Trưởng điểm T20 (Năm 2).
-  - Hà Nội: Tuyển Trưởng điểm T26 (Năm 3).
-  - Miền Trung mở rộng: Tuyển Trưởng điểm T38 (Năm 4).
-• Lưu ý bắt buộc về phạm vi mô hình tài chính:
-  - Doanh thu mở rộng cơ sở tư vấn, thuê bao đối tác, đoàn đại lý và giao dịch ứng dụng tại các địa bàn đã nằm trong dự phóng 341.958 triệu (5 năm).
-  - Riêng phí thuê bao kho dữ liệu mã vạch GS1 và hoa hồng kết nối xuất khẩu hàng hóa hiện là ĐỊNH HƯỚNG CHIẾN LƯỢC, chưa tính dòng doanh thu riêng trong mô hình Excel — tuyệt đối không cộng thêm ngoài bảng tài chính.
-• Vốn hỗ trợ công: Mô hình vốn 12 tỷ có ghi khoản hỗ trợ nhà nước dự kiến 1 tỷ đồng tại T10 (chưa phê duyệt); riêng tính năng đo phát thải Du lịch Xanh chưa bố trí ngân sách riêng.">
+<section class="slide dark topo-grid">
   <div class="head">
     <div>
       <h2 class="title">Mô đun 3 nhân rộng đa tỉnh (T16–T38) và định hướng dữ liệu GS1 — xuất khẩu</h2>
@@ -2640,7 +2559,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><svg class="brand-mark-svg"><use href="#salam-mark"/></svg><span class="brand-word">Salam<span>Viet</span></span></div>
     <div class="foot-meta">
       <span>Đồng bộ lịch mở điểm trong SalamViet – Vai trò và nhiệm vụ từng vị trí.docx &amp; mô hình SalamViet_MoHinhTaiChinh_12ty.xlsx</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Lộ trình đa tỉnh &amp; GS1</span>
     </div>
     <div class="foot-pg mono">08 / 17</div>
   </div>
@@ -2649,13 +2567,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 09: BẢN MẪU GIAO DIỆN MÔ PHỎNG SALAM OS (ĐỒNG BỘ LỊCH T6–T7) -->
 <!-- ===================================================================== -->
-<section class="slide dark" data-qa="[BẢN MẪU GIAO DIỆN MÔ PHỎNG — HỒ SƠ SẢN PHẨM SALAM OS]
-• Lưu ý bắt buộc: 4 màn hình trên slide là BẢN MẪU MÔ PHỎNG thiết kế giao diện phục vụ lập trình; toàn bộ con số hiển thị bên trong ảnh chụp màn hình chỉ để minh họa giao diện, KHÔNG dùng làm kết quả tài chính hay chỉ tiêu cam kết.
-• Lộ trình phát triển sản phẩm theo Excel 12 tỷ &amp; Word tổ chức:
-  - Ngân sách ứng dụng &amp; nhận diện thương hiệu Năm 1: 3.220 triệu đồng (ghi thẳng vào chi phí theo mô hình).
-  - Tháng 5: Hoàn tất ca kiểm thử tự động &amp; kiểm thử lặp lại (Giám đốc kỹ thuật Võ Lê Vinh nghiệm thu mã nguồn thuê ngoài).
-  - Tháng 6: Thử nghiệm ứng dụng thực tế (kế hoạch 30 đoàn qua ứng dụng).
-  - Tháng 7: Chính thức ra mắt ứng dụng (kế hoạch 80 đoàn qua ứng dụng; tháng đầu EBITDA tháng không âm).">
+<section class="slide dark">
   <div class="head">
     <div>
       <h2 class="title">Bản mẫu mô phỏng giao diện Salam OS — Thử nghiệm T6, chính thức ra mắt T7</h2>
@@ -2715,7 +2627,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><svg class="brand-mark-svg"><use href="#salam-mark"/></svg><span class="brand-word">Salam<span>Viet</span></span></div>
     <div class="foot-meta">
       <span>Bản mẫu mô phỏng giao diện · Các con số hiển thị bên trong ảnh chỉ minh họa thiết kế, không dùng làm số liệu tài chính</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Lộ trình phát triển T1–T7</span>
     </div>
     <div class="foot-pg mono">09 / 17</div>
   </div>
@@ -2724,13 +2635,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 10: BẢN ĐỒ ĐỊNH VỊ 2x2 & 4 LỚP LỢI THẾ PHÒNG THỦ (ĐỒNG BỘ T60) -->
 <!-- ===================================================================== -->
-<section class="slide" data-qa="[ĐỊNH VỊ CẠNH TRANH &amp; CHỈ TIÊU CƠ SỞ CUỐI NĂM 5 (T60) THEO EXCEL]
-• Bộ lọc phần mềm Halal hoàn toàn có thể bị sao chép; rào cản phòng thủ thật đo bằng chi phí và thời gian xây dựng mạng lưới cơ sở thực địa, kiểm soát nhãn chứng nhận còn hạn và năng lực phục vụ đoàn thực tế.
-• Phân biệt chính xác con số lũy kế cuối Năm 5 (T60) trong kịch bản cơ sở Excel:
-  - Cơ sở ký hợp đồng tư vấn chuyển đổi lũy kế: 1.000 cơ sở.
-  - Trong đó hoàn tất chứng nhận qua tư vấn đến T60: 904 cơ sở (do các cơ sở ký ở T57–T60 hoàn tất sau T60 theo độ trễ 4 tháng).
-  - Cơ sở đã có chứng nhận sẵn tham gia nền tảng: 263 cơ sở.
-  - Tổng cơ sở hiện diện trên nền tảng tại T60: 1.263 cơ sở (tuyệt đối không gọi cả 1.000 hay 1.263 là toàn bộ đã được cấp chứng nhận mới!).">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">Lợi thế phòng thủ là mạng lưới cơ sở xác thực, dữ liệu sống và điều phối giao dịch thật</h2>
@@ -2854,7 +2759,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Đồng bộ T60 Excel: 96 cơ sở ký tư vấn giai đoạn T57–T60 hoàn tất chứng nhận sau T60 theo độ trễ 4 tháng</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Cơ cấu 1.263 cơ sở T60</span>
     </div>
     <div class="foot-pg mono">10 / 17</div>
   </div>
@@ -2863,19 +2767,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 11: 9 QUY TRÌNH AI & HỌC HỎI TRI THỨC TẠO LỢI THẾ CẠNH TRANH -->
 <!-- ===================================================================== -->
-<section class="slide" data-qa="[9 QUY TRÌNH AI, RANH GIỚI CẤM TỰ QUYẾT &amp; KPI MỤC TIÊU — SLIDE 11]
-• 9 quy trình AI do Giám đốc vận hành (Đặng Cường Thắng) xây dựng và duy trì (AI làm bản đầu, người phụ trách duyệt cuối):
-  1) Trả lời khách 4 ngôn ngữ 24/7 — Điều phối dịch vụ khách duyệt (xong T6).
-  2) Hồ sơ cơ sở &amp; nội dung đa ngôn ngữ — Chuyên viên đối tác Halal + bản ngữ duyệt mẫu (xong T4).
-  3) Hồ sơ tư vấn &amp; chứng nhận — Chuyên viên đối tác Halal duyệt (xong T3).
-  4) Báo giá đoàn — Kinh doanh kênh đại lý duyệt (xong T4).
-  5) Đối soát đơn, cổng thanh toán &amp; sao kê — Kế toán duyệt (xong T6).
-  6) Nội dung marketing 4 ngôn ngữ — Trưởng nhóm tăng trưởng duyệt (xong T6).
-  7) Sinh ca kiểm thử &amp; kiểm thử lặp lại — Quản lý sản phẩm duyệt (xong T5).
-  8) Báo cáo tuần &amp; dự báo dòng tiền — Giám đốc tài chính &amp; Giám đốc vận hành duyệt (xong T3).
-  9) Hành chính, sàng lọc tuyển dụng &amp; hợp đồng mẫu — Hành chính – nhân sự duyệt (xong T2).
-• 5 việc AI CẤM TỰ QUYẾT: Gắn/gỡ nhãn Halal; hoàn tiền/đền bù; chuyển tiền; ký/sửa hợp đồng; chốt giá. Cấm đưa hộ chiếu &amp; dữ liệu nhạy cảm khách lên AI công cộng (Luật BVDLCN 2025).
-• Ngân sách AI Năm 1 nằm trong 96 tr phần mềm + 150 tr dịch vụ bên thứ ba (chưa tách dòng riêng; COO lập dự toán trước T2).">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">Càng vận hành, 9 quy trình AI càng tích lũy tri thức Halal Việt Nam có kiểm duyệt</h2>
@@ -3043,7 +2935,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Nguồn chuẩn: SalamViet – Vai trò và nhiệm vụ từng vị trí.docx · Chi phí AI Năm 1 nằm trong 96tr phần mềm + 150tr dịch vụ bên thứ ba</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Đủ 9 Quy trình AI &amp; Cấm tự quyết</span>
     </div>
     <div class="foot-pg mono">11 / 17</div>
   </div>
@@ -3052,14 +2943,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 12: CEO & COO — 4 NĂNG LỰC LÃNH ĐẠO & THỰC THI (ĐỒNG BỘ WORD) -->
 <!-- ===================================================================== -->
-<section class="slide" data-qa="[BAN ĐIỀU HÀNH 5 LÃNH ĐẠO &amp; CƠ CHẾ LƯƠNG THEO TÀI LIỆU CHUẨN]
-• Phân công 5 lãnh đạo trong SalamViet – Vai trò và nhiệm vụ từng vị trí.docx:
-  1) Đặng Gia — Tổng giám đốc (CEO): 30 tr/tháng (Chiến lược, doanh thu, tiền mặt, cơ sở đầu tàu, tổ chức chứng nhận, nguồn vốn; toàn thời gian).
-  2) Đặng Cường Thắng — Giám đốc vận hành (COO): 35 tr/tháng (5 quy trình vận hành, chất lượng dịch vụ, KPI, nhân sự, 9 quy trình AI, điều phối nghiệp vụ ứng dụng; toàn thời gian).
-  3) Cao Xuân Hữu — Giám đốc đối ngoại: 20 tr/tháng (Đại lý, tăng trưởng, marketing, đối tác chiến lược; đề xuất tối thiểu 20 giờ/tuần — cần xác nhận cam kết).
-  4) Võ Lê Vinh — Giám đốc kỹ thuật: 20 tr/tháng (Kiến trúc, lập trình thuê ngoài, nghiệm thu, bảo mật, phát hành; đề xuất tối thiểu 20 giờ/tuần — cần xác nhận cam kết).
-  5) Phan Giang Châu — Giám đốc tài chính: 20 tr/tháng (Ngân sách, dòng tiền, thuế, đối soát, báo cáo, pháp chế cùng luật sư; đề xuất tối thiểu 20 giờ/tuần — cần xác nhận cam kết).
-• Tổng lương gộp 5 lãnh đạo: 125 triệu/tháng (hệ số chi phí công ty trong Excel: 1,23; tăng lương 8%/năm; nhân viên áp mức thấp hơn tham chiếu 20%). Tổng nhân sự công ty cuối từng năm: 21 → 38 → 52 → 61 → 67 người.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">Cặp điều hành CEO &amp; COO: 4 năng lực lõi chuyển chiến lược thành kết quả thực thi</h2>
@@ -3130,7 +3014,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Nguồn chuẩn: SalamViet – Vai trò và nhiệm vụ từng vị trí.docx · Tổng nhân sự công ty cuối từng năm: 21 → 38 → 52 → 61 → 67 người</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Ban điều hành 5 người</span>
     </div>
     <div class="foot-pg mono">12 / 17</div>
   </div>
@@ -3139,15 +3022,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 13: DỰ PHÓNG TÀI CHÍNH 5 NĂM — CHUẨN EXCEL 12 TỶ (TRIỆU ĐỒNG) -->
 <!-- ===================================================================== -->
-<section class="slide" data-qa="[DỰ PHÓNG TÀI CHÍNH 5 NĂM &amp; ĐỘ NHẠY — CHUẨN SALAMVIET_MOHINHTAICHINH_12TY.XLSX]
-• Đơn vị trình bày bắt buộc: triệu đồng (số hiển thị làm tròn như Excel; tổng tính từ số gốc trước khi làm tròn).
-• Kịch bản Cơ sở vs. Kịch bản Thận trọng:
-  - EBITDA Năm 1: Cơ sở 372 triệu | Thận trọng (5.394) triệu.
-  - Tháng đầu EBITDA tháng không âm: Cơ sở T7 | Thận trọng T11.
-  - Từ tháng EBITDA 3 tháng gộp luôn không âm: Cơ sở T8 | Thận trọng T12.
-  - Bù hết lỗ EBITDA lũy kế: Cơ sở T12 | Thận trọng T25 (lưu ý: bù hết lỗ EBITDA lũy kế KHÔNG đồng nghĩa nhà đầu tư đã thu hồi vốn góp!).
-• Độ nhạy hoa hồng giới thiệu chứng nhận: Trong kịch bản cơ sở, hoa hồng giới thiệu chứng nhận đóng góp 135.600 triệu trong 5 năm. Nếu loại khoản này (giữ nguyên giả định khác), EBITDA 5 năm còn 62.910 triệu.
-• Các khoản mô hình CHƯA TÍNH: Khấu hao (chi phí phát triển ứng dụng 3.220 tr ghi thẳng vào chi phí theo mô hình), lãi tiền gửi, cổ tức và tiền khách trả trước nằm chờ đối soát.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">Dự phóng 5 năm (Excel 12 tỷ): 341.958 tr doanh thu thuần · 198.510 tr EBITDA</h2>
@@ -3290,7 +3165,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Nguồn chuẩn: SalamViet_MoHinhTaiChinh_12ty.xlsx · *LNST ước tính chưa trừ khấu hao; bù lỗ EBITDA lũy kế khác hoàn vốn nhà đầu tư</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Độ nhạy &amp; Các khoản chưa tính</span>
     </div>
     <div class="foot-pg mono">13 / 17</div>
   </div>
@@ -3299,28 +3173,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 14: QUẢN TRỊ 5 RỦI RO — THẺ CHỐT CHẶN ĐỊNH LƯỢNG (PHƯƠNG ÁN B) -->
 <!-- ===================================================================== -->
-<section class="slide" data-qa="[PHÂN TÍCH ĐẦY ĐỦ 5 RỦI RO CHIẾN LƯỢC &amp; QUẢN TRỊ NỘI BỘ — ĐỒNG BỘ MÔ HÌNH 12 TỶ]
-[NHÓM A · 3 RỦI RO DỪNG ĐỘT NGỘT]
-1. Pháp lý chứng nhận &amp; Giấy phép lữ hành:
-• Nguy cơ: Hoa hồng giới thiệu chứng nhận 150 tr/cơ sở (135.600 tr / 5 năm, dựa trên giả định nội bộ phí chứng nhận 300 tr cao hơn mặt bằng công khai 50–200 tr) phụ thuộc hợp đồng &amp; quy tắc độc lập chứng nhận; bán đoàn trước khi có giấy phép lữ hành quốc tế.
-• Chốt chặn: Luật sư rà hợp đồng tổ chức chứng nhận, Luật TMĐT 2025 &amp; Luật BVDLCN 2025 trước T3; ký quỹ 250 tr (T2) lấy phép lữ hành T3; kể cả loại bỏ hoàn toàn hoa hồng chứng nhận, EBITDA 5 năm vẫn dương 62.910 tr.
-
-2. Khủng hoảng niềm tin Halal &amp; Sai sót vận hành AI:
-• Nguy cơ: Gắn nhầm “thân thiện” thành “đã chứng nhận”, chứng nhận hết hạn chưa gỡ hoặc AI tư vấn/báo giá sai chuẩn.
-• Chốt chặn: Phân hạng minh bạch theo hiệu lực chứng nhận; COO nắm quyền tạm ẩn ngay cơ sở có sự cố; con người duyệt cuối cả 9 quy trình AI (cấm AI tự quyết nhãn Halal, tiền, giá, hợp đồng); cấm đưa hộ chiếu lên AI công cộng.
-
-3. Đứt gãy dòng tiền giai đoạn khởi chạy:
-• Nguy cơ: Độ trễ thu hoa hồng chứng nhận ~4 tháng, bán chịu đại lý 30 ngày (40% DS), vốn giải ngân theo đợt (5 tỷ T1 · 3 tỷ T4 · 3 tỷ T7 · 1 tỷ hỗ trợ nhà nước dự kiến T10 chưa phê duyệt); đáy tiền mặt T3 ~2.333 tr.
-• Chốt chặn: Giữ ngưỡng quản trị đệm tiền mặt tối thiểu kế hoạch 1.500 tr + dự phòng 961,596 tr; kích hoạt cắt giảm 15% định phí nếu rơi vào kịch bản thận trọng.
-
-[NHÓM B · 2 RỦI RO BÀO MÒN DÀI HẠN]
-4. Phụ thuộc cá nhân chủ chốt (Mr. Gia), Giao dịch bên liên quan &amp; Tải tổ chức:
-• Nguy cơ: Phụ thuộc cá nhân chủ chốt khi mở đa tỉnh (T16–T38) và nghi ngại chuyển giá khi gọi vốn tổ chức; đồng thời đầu kỳ COO kiêm 4 mảng, 3 vị trí đơn, 3 giám đốc đề xuất ≥20h/tuần cần xác nhận và lương nhân viên thấp hơn tham chiếu 20%.
-• Chốt chặn: Đo tách doanh thu kênh tự nhiên vs kênh Mr. Gia; hoàn tất tài liệu quy trình &amp; bàn giao chéo (T3); 100% hợp đồng liên kết theo giá thị trường sẵn sàng kiểm toán; chốt văn bản giờ làm 3 giám đốc &amp; bổ sung thưởng KPI/ESOP.
-
-5. Cắt cầu trực tiếp, áp lực CAC &amp; Nền tảng đặt phòng lớn sao chép:
-• Nguy cơ: Khách/cơ sở giao dịch ngoài luồng, CAC vượt 0,9 tr/đoàn trả phí hoặc OTA lớn thêm bộ lọc Halal tự khai báo.
-• Chốt chặn: Hoa hồng hợp lý 12–20% + gói bảo vệ SalamCare 5%; giữ ≥35% đoàn từ kênh tự nhiên (QR tại quầy, đại lý); định hướng cung cấp lớp dữ liệu xác thực chuẩn GS1.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">5 chốt chặn cứng kiểm soát 3 rủi ro dừng ngay &amp; 2 rủi ro dài hạn</h2>
@@ -3392,8 +3245,7 @@ body.scroll-mode .slide{
   <div class="foot">
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
-      <span>Đồng bộ phân tích độ nhạy SalamViet_MoHinhTaiChinh_12ty.xlsx &amp; Hồ sơ Tổ chức (bấm phím Q xem báo cáo chi tiết)</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Báo cáo 5 rủi ro đầy đủ</span>
+      <span>Đồng bộ phân tích độ nhạy SalamViet_MoHinhTaiChinh_12ty.xlsx &amp; Hồ sơ Tổ chức</span>
     </div>
     <div class="foot-pg mono">14 / 17</div>
   </div>
@@ -3402,9 +3254,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 15: TẦM NHÌN DÀI HẠN MÔ ĐUN 4 (NGOÀI DỰ PHÓNG 5 NĂM HIỆN TẠI) -->
 <!-- ===================================================================== -->
-<section class="slide dark topo-grid" data-qa="[TẦM NHÌN MỞ RỘNG DÀI HẠN — MÔ ĐUN 4 (NĂM 4–5+)]
-• Ranh giới bắt buộc: Toàn bộ 5 nhánh hệ sinh thái tương lai trên slide này là TẦM NHÌN DÀI HẠN (Năm 4–5+), nằm NGOÀI dự phóng tài chính 5 năm hiện tại (341.958 triệu doanh thu thuần) và CHƯA bố trí ngân sách triển khai riêng trong gói vốn 12 tỷ.
-• Điều kiện xem xét trong tương lai: Chỉ nghiên cứu mở từng nhánh khi Mô đun 1–3 đã vận hành có lãi bền vững, có nhu cầu trả phí thực tế, có ngân sách riêng được duyệt và hợp tác 100% qua đối tác có giấy phép hợp pháp.">
+<section class="slide dark topo-grid">
   <div class="head">
     <div>
       <h2 class="title">Tầm nhìn Mô đun 4 (Năm 4–5+): 5 nhánh hệ sinh thái ngoài dự phóng</h2>
@@ -3549,7 +3399,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><svg class="brand-mark-svg"><use href="#salam-mark"/></svg><span class="brand-word">Salam<span>Viet</span></span></div>
     <div class="foot-meta">
       <span>Tầm nhìn dài hạn ngoài kế hoạch vốn 12 tỷ và ngoài bảng dự phóng tài chính 5 năm</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Điều kiện mở Mô đun 4</span>
     </div>
     <div class="foot-pg mono">15 / 17</div>
   </div>
@@ -3558,20 +3407,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 16: LỘ TRÌNH KHỞI CHẠY T1–T4, NGUỒN VỐN & PHÂN BỔ 12 TỶ ĐỒNG -->
 <!-- ===================================================================== -->
-<section class="slide" data-qa="[NGUỒN VỐN 12 TỶ, PHÂN BỔ NGÂN SÁCH 12.000 TRIỆU &amp; CÁC MỐC CHUẨN — SLIDE 16]
-• Nguồn vốn kế hoạch 12 tỷ đồng (12.000 triệu, giả định T1 = 01/2027):
-  - Mr. Gia: 5 tỷ đồng tại T1.
-  - Đơn vị tư vấn: 6 tỷ đồng gồm 3 tỷ tại T4 + 3 tỷ tại T7.
-  - Hỗ trợ nhà nước dự kiến: 1 tỷ đồng tại T10 (khoản DỰ KIẾN, chưa phê duyệt).
-  - Đệm tiền mặt tối thiểu theo mô hình: 1.500 triệu đồng.
-• Phân bổ ngân sách 12.000 triệu đồng (giữ nguyên số gốc Excel):
-  1) Ứng dụng &amp; nhận diện thương hiệu: 3.220 triệu.
-  2) Giấy phép &amp; tuân thủ: 850 triệu (gồm ký quỹ lữ hành quốc tế 250 triệu tại T2, thu hồi được).
-  3) Văn phòng, mặt bằng: 749,600 triệu (gồm đặt cọc văn phòng 93,6 triệu tại T3, thu hồi được).
-  4) Đội ngũ triển khai: 4.611,504 triệu (quỹ lương &amp; BH 12 tháng đầu: 4.335,504 tr + tuyển dụng/công tác 180 tr + phần mềm/NH 96 tr).
-  5) Marketing ban đầu: 1.607,300 triệu (ra mắt/hội chợ 800 tr + quảng cáo hiệu suất CAC 807,3 tr).
-  6) Dự phòng: 961,596 triệu.
-• Các mốc tiếp nối sau T4: T6 thử nghiệm ứng dụng (30 đoàn app, 4 cơ sở đầu tiên hoàn tất chứng nhận); T7 ra mắt ứng dụng (80 đoàn app, nhận 3 tỷ đợt 2, EBITDA tháng dương); cuối Năm 1 (T12): 80 ký tư vấn (43 xong chứng nhận) + 35 sẵn chứng nhận · 1.380 đoàn app · 42 đoàn đại lý · 21 nhân sự.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">Lộ trình khởi chạy T1–T4 tại Đà Nẵng &amp; Phân bổ kế hoạch vốn 12 tỷ đồng</h2>
@@ -3700,7 +3536,6 @@ body.scroll-mode .slide{
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Nguồn chuẩn: SalamViet_MoHinhTaiChinh_12ty.xlsx · Hợp đồng chứng nhận, lữ hành &amp; cam kết giờ làm 3 giám đốc cần rà soát trước triển khai</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Hỏi đáp → Chi tiết vốn &amp; Mốc T6–T12</span>
     </div>
     <div class="foot-pg mono">16 / 17</div>
   </div>
@@ -3709,10 +3544,7 @@ body.scroll-mode .slide{
 <!-- ===================================================================== -->
 <!-- SLIDE 17: KẾT LUẬN — ĐỒNG BỘ MÔ HÌNH 12 TỶ & CHUYỂN MẠCH CFO -->
 <!-- ===================================================================== -->
-<section class="slide s28" data-qa="Slide Kết luận &amp; Chuyển mạch Giám đốc tài chính:
-• Tổng hợp nhất quán toàn bộ dự phóng 5 năm theo kịch bản cơ sở Excel: 341.958 triệu doanh thu thuần · 198.510 triệu EBITDA · 158.808 triệu LNST ước tính (chưa trừ khấu hao) · bù lỗ EBITDA lũy kế tại T12 (thận trọng: T25).
-• Quy mô mạng lưới mục tiêu cuối Năm 5 (T60): 1.000 cơ sở ký tư vấn lũy kế (904 hoàn tất chứng nhận đến T60) + 263 cơ sở sẵn chứng nhận = 1.263 cơ sở trên nền tảng; tổng nhân sự công ty 67 người.
-• Tách bạch rõ: Kho dữ liệu GS1, kết nối xuất khẩu và hệ sinh thái Mô đun 4 là định hướng chiến lược mở rộng, không cộng khống vào dự phóng hiện tại.">
+<section class="slide s28">
   <img class="bgimg" src="assets/img/03-trust-qr-dining.jpg" alt="">
   <div class="shade"></div>
   <div class="inner">
@@ -3756,17 +3588,6 @@ body.scroll-mode .slide{
 <!-- TOP PROGRESS BAR -->
 <div id="progress-bar"><div id="progress-fill"></div></div>
 
-<!-- MOBILE PORTRAIT COMPANION READING CARD -->
-<div id="mobile-note" aria-live="polite">
-  <div class="mn-top">
-    <span class="mn-badge mono" id="mn-badge">SLIDE 01 / 17</span>
-    <span class="mn-swipe-tip" id="mn-tip">← Vuốt để chuyển · Xoay ngang để phóng lớn →</span>
-  </div>
-  <div class="mn-title" id="mn-title"></div>
-  <div class="mn-sub" id="mn-sub"></div>
-  <div class="mn-body" id="mn-body"></div>
-</div>
-
 <!-- SLIDE JUMP PICKER -->
 <div id="slide-picker" role="dialog" aria-label="Chọn slide">
   <div class="sp-head">
@@ -3787,28 +3608,19 @@ body.scroll-mode .slide{
   </div>
   <button onclick="toggleScroll()" id="btn-scroll" title="Chế độ cuộn (S)">Cuộn</button>
   <button id="btn-fs" onclick="toggleFS()" title="Toàn màn hình (F)">Toàn màn</button>
-  <button id="btn-qa" class="qa-btn" onclick="toggleQA()" title="Mở ghi chú &amp; hồ sơ chi tiết (Q)">Hồ sơ Hỏi đáp</button>
+  <button id="btn-qa" class="qa-btn" onclick="toggleQA()" title="Tài liệu tham khảo &amp; nguồn trực tuyến (Q)">Nguồn tham khảo</button>
 </div>
 
-<!-- PRESENTER Q&A DRILL-DOWN DRAWER -->
+<!-- VERIFIABLE ONLINE REFERENCES & SOURCES DRAWER -->
 <div id="qa-drawer">
   <div class="between">
-    <h3 id="qa-heading">Ghi chú Nguồn chuẩn &amp; Hồ sơ Hỏi đáp</h3>
+    <h3 id="qa-heading">Tài liệu tham khảo &amp; Nguồn kiểm chứng</h3>
     <button onclick="toggleQA()" style="background:none;border:none;color:#A8BCB7;cursor:pointer;font-size:16px;font-weight:700">✕</button>
   </div>
-  <div class="qa-cur" id="qa-text"></div>
-  <div id="qa-subhead" style="font-size:11.5px;font-weight:700;color:#9BB3AD;margin-top:2px">TÀI LIỆU THAM CHIẾU LIÊN QUAN</div>
-  <a class="qa-open" href="../salamviet-thi-truong-kinh-doanh/index.html" target="_blank">
-    <span id="qa-link-1">Hồ sơ Thị trường &amp; Kinh doanh (13 trang)</span><span class="mono" style="color:#6EE7B7">↗</span>
-  </a>
-  <a class="qa-open" href="../salamviet-san-pham-salam-os/index.html" target="_blank">
-    <span id="qa-link-2">Hồ sơ Sản phẩm Salam OS (17 trang)</span><span class="mono" style="color:#6EE7B7">↗</span>
-  </a>
-  <a class="qa-open" href="../salamviet-master/index.html" target="_blank">
-    <span id="qa-link-3">Hồ sơ Tổng thể Dự án (31 trang)</span><span class="mono" style="color:#F6D58E">↗</span>
-  </a>
+  <div class="ref-lead" id="qa-subhead">Các báo cáo, cổng thông tin chính thức và tiền lệ quốc tế được trích dẫn trong bản trình chiếu:</div>
+  <div class="ref-list" id="ref-list"></div>
   <div id="qa-keys" style="margin-top:auto;font-size:11px;color:#8CA39D;line-height:1.5">
-    Phím tắt: <strong>← / →</strong> chuyển trang · <strong>L</strong> đổi VI/EN · <strong>Q</strong> mở ghi chú · <strong>S</strong> cuộn · <strong>F</strong> toàn màn · <strong>Esc</strong> đóng
+    Phím tắt: <strong>← / →</strong> chuyển trang · <strong>L</strong> đổi VI/EN · <strong>Q</strong> nguồn tham khảo · <strong>S</strong> cuộn · <strong>F</strong> toàn màn · <strong>Esc</strong> đóng
   </div>
 </div>
 
@@ -3825,7 +3637,7 @@ const deck = document.getElementById('deck');
 const stage = document.getElementById('stage');
 const hudPg = document.getElementById('hud-pg');
 const qaDrawer = document.getElementById('qa-drawer');
-const qaText = document.getElementById('qa-text');
+const refList = document.getElementById('ref-list');
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lb-img');
 const lbCap = document.getElementById('lb-cap');
@@ -3849,12 +3661,121 @@ let curLang = 'vi';
 const progressFill = document.getElementById('progress-fill');
 const slidePicker = document.getElementById('slide-picker');
 const spList = document.getElementById('sp-list');
-const mobileNote = document.getElementById('mobile-note');
-const mnBadge = document.getElementById('mn-badge');
-const mnTip = document.getElementById('mn-tip');
-const mnTitle = document.getElementById('mn-title');
-const mnSub = document.getElementById('mn-sub');
-const mnBody = document.getElementById('mn-body');
+
+const ONLINE_SOURCES = {
+  vi: [
+    {
+      name: 'Mastercard–CrescentRating GMTI & Market Reports',
+      desc: 'Báo cáo chỉ số Du lịch Hồi giáo Toàn cầu (GMTI) và khung chuẩn xếp hạng điểm đến thân thiện Muslim.',
+      host: 'crescentrating.com',
+      url: 'https://crescentrating.com/insights/halal-muslim-travel-market-reports',
+    },
+    {
+      name: 'Emirates Media Centre — Đường bay Dubai – Đà Nẵng (02/06/2025)',
+      desc: 'Thông cáo chính thức khai trương tuyến bay EK370/EK371 kết nối Dubai – Bangkok – Đà Nẵng 4 chuyến/tuần.',
+      host: 'emirates.com',
+      url: 'https://www.emirates.com/media-centre/',
+    },
+    {
+      name: 'Quyết định 10/QĐ-TTg — Đề án Phát triển Ngành Halal Việt Nam đến 2030',
+      desc: 'Cổng Thông tin Chính phủ & hệ thống văn bản pháp quy về chiến lược phát triển hệ sinh thái Halal quốc gia.',
+      host: 'vanban.chinhphu.vn',
+      url: 'https://vanban.chinhphu.vn/',
+    },
+    {
+      name: 'Báo Nhân Dân — Kinh tế & Du lịch Halal Việt Nam',
+      desc: 'Nguồn tin báo chí chính thống cập nhật chính sách, thị trường và hoạt động phát triển ngành Halal tại Việt Nam.',
+      host: 'nhandan.vn',
+      url: 'https://nhandan.vn/',
+    },
+    {
+      name: 'JAKIM Malaysia — Cổng Chứng nhận Halal Chính thức',
+      desc: 'Cơ quan Phát triển Hồi giáo Malaysia (JAKIM) — hệ thống chuẩn mực và tra cứu chứng nhận Halal quốc tế.',
+      host: 'halal.gov.my',
+      url: 'https://www.halal.gov.my/',
+    },
+    {
+      name: 'Hong Kong Tourism Board — Muslim-Friendly Travel',
+      desc: 'Tiền lệ điểm đến phi-Hồi giáo triển khai chuẩn hóa khách sạn, nhà hàng và hướng dẫn du lịch thân thiện Muslim.',
+      host: 'discoverhongkong.com',
+      url: 'https://www.discoverhongkong.com/',
+    },
+    {
+      name: 'Atourin Indonesia — Nền tảng Du lịch & Điểm đến Số',
+      desc: 'Tiền lệ nền tảng kết nối lữ hành, hướng dẫn viên và quản trị dịch vụ điểm đến tại Đông Nam Á.',
+      host: 'atourin.com',
+      url: 'https://atourin.com/',
+    },
+    {
+      name: 'Serunai Commerce Malaysia — Verify Halal',
+      desc: 'Tiền lệ hạ tầng số xác thực chuỗi cung ứng và chứng nhận Halal xuyên biên giới.',
+      host: 'serunai.com',
+      url: 'https://serunai.com/',
+    },
+    {
+      name: 'GS1 Global — Chuẩn Mã định danh & Truy xuất Nguồn gốc',
+      desc: 'Tiêu chuẩn quốc tế về mã số mã vạch và truy xuất chuỗi cung ứng sản phẩm xuất khẩu.',
+      host: 'gs1.org',
+      url: 'https://www.gs1.org/',
+    },
+  ],
+  en: [
+    {
+      name: 'Mastercard–CrescentRating GMTI & Market Reports',
+      desc: 'Global Muslim Travel Index (GMTI) reports and Muslim-friendly destination rating frameworks.',
+      host: 'crescentrating.com',
+      url: 'https://crescentrating.com/insights/halal-muslim-travel-market-reports',
+    },
+    {
+      name: 'Emirates Media Centre — Dubai–Da Nang Launch (02 Jun 2025)',
+      desc: 'Official press portal covering Emirates flights EK370/EK371 linking Dubai, Bangkok and Da Nang 4x weekly.',
+      host: 'emirates.com',
+      url: 'https://www.emirates.com/media-centre/',
+    },
+    {
+      name: 'Decision 10/QD-TTg — Vietnam National Halal Strategy to 2030',
+      desc: 'Official Government Portal for Vietnam’s national Halal industry development scheme and regulatory documents.',
+      host: 'vanban.chinhphu.vn',
+      url: 'https://vanban.chinhphu.vn/',
+    },
+    {
+      name: 'Nhan Dan Newspaper — Vietnam Halal Market Coverage',
+      desc: 'Official press reporting on Vietnam’s Halal tourism, exports and national ecosystem initiatives.',
+      host: 'nhandan.vn',
+      url: 'https://nhandan.vn/',
+    },
+    {
+      name: 'JAKIM Malaysia — Official Halal Certification Portal',
+      desc: 'Department of Islamic Development Malaysia (JAKIM) international Halal standards and verification directory.',
+      host: 'halal.gov.my',
+      url: 'https://www.halal.gov.my/',
+    },
+    {
+      name: 'Hong Kong Tourism Board — Muslim-Friendly Travel',
+      desc: 'International precedent for non-OIC destinations accrediting Halal dining, hotels and Muslim travel guides.',
+      host: 'discoverhongkong.com',
+      url: 'https://www.discoverhongkong.com/',
+    },
+    {
+      name: 'Atourin Indonesia — Destination & Travel Tech Precedent',
+      desc: 'Southeast Asian travel-tech precedent digitizing destination operators, itineraries and local guides.',
+      host: 'atourin.com',
+      url: 'https://atourin.com/',
+    },
+    {
+      name: 'Serunai Commerce Malaysia — Verify Halal',
+      desc: 'Digital Halal verification and cross-border compliance platform precedent.',
+      host: 'serunai.com',
+      url: 'https://serunai.com/',
+    },
+    {
+      name: 'GS1 Global — Supply Chain Identification Standards',
+      desc: 'Global barcode, traceability and product identification standards for Halal exports.',
+      host: 'gs1.org',
+      url: 'https://www.gs1.org/',
+    },
+  ],
+};
 
 const UI_I18N = {
   vi: {
@@ -3870,17 +3791,13 @@ const UI_I18N = {
     scrollTitle: 'Chế độ cuộn (S)',
     fs: 'Toàn màn',
     fsTitle: 'Toàn màn hình (F)',
-    qa: 'Hồ sơ Hỏi đáp',
-    qaShort: 'Q&A',
-    qaTitle: 'Mở ghi chú & hồ sơ chi tiết (Q)',
-    qaHeading: 'Ghi chú Nguồn chuẩn & Hồ sơ Hỏi đáp',
-    qaSubhead: 'TÀI LIỆU THAM CHIẾU LIÊN QUAN',
-    qaLink1: 'Hồ sơ Thị trường & Kinh doanh (13 trang)',
-    qaLink2: 'Hồ sơ Sản phẩm Salam OS (17 trang)',
-    qaLink3: 'Hồ sơ Tổng thể Dự án (31 trang)',
-    qaKeys: 'Phím tắt: <strong>← / →</strong> chuyển trang · <strong>L</strong> đổi VI/EN · <strong>Q</strong> mở ghi chú · <strong>S</strong> cuộn · <strong>F</strong> toàn màn · <strong>Esc</strong> đóng',
+    qa: 'Nguồn tham khảo',
+    qaShort: 'Nguồn',
+    qaTitle: 'Tài liệu tham khảo & nguồn kiểm chứng trực tuyến (Q)',
+    qaHeading: 'Tài liệu tham khảo & Nguồn kiểm chứng',
+    qaSubhead: 'Các báo cáo, cổng thông tin chính thức và tiền lệ quốc tế có thể kiểm chứng trực tuyến:',
+    qaKeys: 'Phím tắt: <strong>← / →</strong> chuyển trang · <strong>L</strong> đổi VI/EN · <strong>Q</strong> nguồn tham khảo · <strong>S</strong> cuộn · <strong>F</strong> toàn màn · <strong>Esc</strong> đóng',
     lbHint: 'Bấm bất kỳ đâu hoặc nhấn Esc để đóng',
-    rotateHint: 'Vuốt chuyển · Xoay ngang xem lớn',
     spHeading: 'Chọn nhanh slide',
   },
   en: {
@@ -3896,23 +3813,34 @@ const UI_I18N = {
     scrollTitle: 'Toggle scroll mode (S)',
     fs: 'Fullscreen',
     fsTitle: 'Toggle fullscreen (F)',
-    qa: 'Q&A Notes',
-    qaShort: 'Q&A',
-    qaTitle: 'Open presenter notes & dossier (Q)',
-    qaHeading: 'Verified Source Notes & Q&A Dossier',
-    qaSubhead: 'RELATED REFERENCE DOSSIERS',
-    qaLink1: 'Market & Business Dossier (13 pages)',
-    qaLink2: 'Salam OS Product Dossier (17 pages)',
-    qaLink3: 'Master Project Dossier (31 pages)',
-    qaKeys: 'Shortcuts: <strong>← / →</strong> navigate · <strong>L</strong> switch VI/EN · <strong>Q</strong> Q&amp;A notes · <strong>S</strong> scroll · <strong>F</strong> fullscreen · <strong>Esc</strong> close',
+    qa: 'Sources',
+    qaShort: 'Sources',
+    qaTitle: 'References & verifiable online sources (Q)',
+    qaHeading: 'References & Verifiable Online Sources',
+    qaSubhead: 'Public reports, official government portals and international precedents cited in this deck:',
+    qaKeys: 'Shortcuts: <strong>← / →</strong> navigate · <strong>L</strong> switch VI/EN · <strong>Q</strong> sources · <strong>S</strong> scroll · <strong>F</strong> fullscreen · <strong>Esc</strong> close',
     lbHint: 'Click anywhere or press Esc to close',
-    rotateHint: 'Swipe · Rotate for full view',
     spHeading: 'Jump to slide',
   },
 };
 
 function isMobileView(){ return window.innerWidth <= 768; }
 function isMobilePortrait(){ return window.innerWidth <= 768 && window.innerHeight > window.innerWidth; }
+
+function renderSources(lang){
+  if (!refList) return;
+  const items = ONLINE_SOURCES[lang] || ONLINE_SOURCES.vi;
+  refList.innerHTML = items.map(it =>
+    `<a class="qa-open" href="${it.url}" target="_blank" rel="noopener noreferrer">` +
+      `<div class="ref-info">` +
+        `<span class="ref-name">${it.name}</span>` +
+        `<span class="ref-desc">${it.desc}</span>` +
+        `<span class="ref-host">${it.host}</span>` +
+      `</div>` +
+      `<span class="mono" style="color:#6EE7B7;flex-shrink:0">↗</span>` +
+    `</a>`
+  ).join('');
+}
 
 function applyUiLang(lang){
   const t = UI_I18N[lang] || UI_I18N.vi;
@@ -3932,27 +3860,21 @@ function applyUiLang(lang){
   btnQa.textContent = compact ? t.qaShort : t.qa; btnQa.title = t.qaTitle;
   document.getElementById('qa-heading').textContent = t.qaHeading;
   document.getElementById('qa-subhead').textContent = t.qaSubhead;
-  document.getElementById('qa-link-1').textContent = t.qaLink1;
-  document.getElementById('qa-link-2').textContent = t.qaLink2;
-  document.getElementById('qa-link-3').textContent = t.qaLink3;
   document.getElementById('qa-keys').innerHTML = t.qaKeys;
   document.getElementById('lb-hint').textContent = t.lbHint;
-  if (mnTip) mnTip.textContent = t.rotateHint;
   document.getElementById('sp-heading').textContent = t.spHeading;
   document.getElementById('lang-vi').classList.toggle('active', lang === 'vi');
   document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+  renderSources(lang);
   buildPicker();
   updateSlideUI();
 }
 
 function getSlideMeta(slideEl, idx){
-  if (!slideEl) return { title: `Slide ${idx + 1}`, sub: '', qa: '' };
+  if (!slideEl) return { title: `Slide ${idx + 1}` };
   const h = slideEl.querySelector('h2.title, h1, .cover-title');
-  const sub = slideEl.querySelector('.title-sub, .cover-sub, .lead');
   return {
     title: h ? h.textContent.trim().replace(/\s+/g, ' ') : `Slide ${idx + 1}`,
-    sub: sub ? sub.textContent.trim().replace(/\s+/g, ' ') : '',
-    qa: (slideEl.dataset.qa || '').trim(),
   };
 }
 
@@ -4025,15 +3947,10 @@ function fit(){
   const scrollS = Math.min(1, (vw - (vw <= 768 ? 16 : 32)) / 1280);
   document.documentElement.style.setProperty('--scroll-s', scrollS);
   if (document.body.classList.contains('scroll-mode')) return;
-  let s;
-  if (isMobilePortrait()) {
-    s = (vw - 16) / 1280;
-  } else {
-    const padX = isFS ? 0 : (vw <= 768 ? 12 : 32);
-    const padBottom = isFS ? 0 : (vh <= 540 ? 48 : 66);
-    const availH = Math.max(180, vh - headerH - padBottom - (isFS ? 0 : 12));
-    s = Math.min((vw - padX) / 1280, availH / 720);
-  }
+  const padX = isFS ? 0 : (vw <= 768 ? 16 : 32);
+  const padBottom = isFS ? 0 : (vh <= 540 ? 48 : 66);
+  const availH = Math.max(180, vh - headerH - padBottom - (isFS ? 0 : 12));
+  const s = Math.min((vw - padX) / 1280, availH / 720);
   deck.style.transform = `scale(${s})`;
   stage.style.setProperty('--s', s);
 }
@@ -4043,14 +3960,8 @@ function updateSlideUI(){
   const numStr = String(cur + 1).padStart(2, '0');
   const totStr = String(slides.length).padStart(2, '0');
   hudPg.textContent = isMobileView() ? `${numStr}/${totStr}` : `${numStr} / ${totStr}`;
-  const meta = getSlideMeta(slides[cur], cur);
-  qaText.textContent = meta.qa;
   if (progressFill) progressFill.style.width = `${((cur + 1) / slides.length) * 100}%`;
   spList?.querySelectorAll('.sp-item').forEach((el, k) => el.classList.toggle('active', k === cur));
-  if (mnBadge) mnBadge.textContent = `SLIDE ${numStr} / ${totStr}`;
-  if (mnTitle) mnTitle.textContent = meta.title;
-  if (mnSub) { mnSub.textContent = meta.sub; mnSub.style.display = meta.sub ? 'block' : 'none'; }
-  if (mnBody) { mnBody.textContent = meta.qa; mnBody.scrollTop = 0; }
 }
 
 function show(i){
@@ -4072,8 +3983,7 @@ function prev(){
     slides[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
-function toggleScroll(){
-  const entering = !document.body.classList.contains('scroll-mode');
+function setScrollMode(entering){
   document.body.classList.toggle('scroll-mode', entering);
   document.documentElement.classList.toggle('scroll-mode', entering);
   const t = UI_I18N[curLang] || UI_I18N.vi;
@@ -4083,6 +3993,7 @@ function toggleScroll(){
     requestAnimationFrame(() => slides[cur].scrollIntoView({ behavior: 'auto', block: 'start' }));
   }
 }
+function toggleScroll(){ setScrollMode(!document.body.classList.contains('scroll-mode')); }
 function toggleFS(){
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
   else document.exitFullscreen?.();
@@ -4122,7 +4033,7 @@ function observeSlides(){
 }
 observeSlides();
 
-/* Touch swipe navigation in presentation mode (works on both slide and mobile note card) */
+/* Touch swipe navigation in presentation mode */
 function bindSwipe(el){
   if (!el) return;
   let sx = 0, sy = 0, active = false;
@@ -4144,7 +4055,6 @@ function bindSwipe(el){
   }, { passive: true });
 }
 bindSwipe(stage);
-bindSwipe(mobileNote);
 
 /* Close popovers when clicking outside */
 document.addEventListener('click', e => {
@@ -4168,13 +4078,21 @@ window.addEventListener('keydown', e => {
   else if (e.key === 's' || e.key === 'S') toggleScroll();
   else if (e.key === 'q' || e.key === 'Q') toggleQA();
   else if (e.key === 'l' || e.key === 'L') toggleLang();
-  else if (e.key === 'Escape') { qaDrawer.classList.remove('open'); togglePicker(false); }
+  else if (e.key === 'Escape') {
+    qaDrawer.classList.remove('open');
+    togglePicker(false);
+    if (mobileNav?.classList.contains('is--open')) {
+      mobileNav.classList.remove('is--open');
+      navToggle?.setAttribute('aria-expanded', 'false');
+    }
+  }
 });
 
 const urlLang = new URLSearchParams(window.location.search).get('lang');
 const initLang = (urlLang === 'en' || urlLang === 'vi') ? urlLang : (window.SALAM_DEFAULT_LANG === 'en' ? 'en' : 'vi');
 if (initLang === 'en') setLang('en');
 else { applyUiLang('vi'); show(0); fit(); }
+if (isMobilePortrait()) setScrollMode(true);
 </script>
 </body>
 </html>

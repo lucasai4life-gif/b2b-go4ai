@@ -2,9 +2,7 @@
 // Synchronized 1:1 with Vietnamese Master (12B Financial Model & Org Dossier)
 window.SALAM_EN_SLIDES = [
 `<!-- SLIDE 01 EN -->
-<section class="slide s01 active" data-qa="Opening &amp; Strategic Positioning:
-• One-line thesis: Salam Vietnam organizes Vietnam’s Halal tourism and data ecosystem from Da Nang nationwide through field-verified milestones: standardize real supply → operate real tour groups → accumulate verified data &amp; scale by stage-gates.
-• Dual-source synchronization: All financial figures, the VND 12B capital plan, and volumes follow SalamViet_MoHinhTaiChinh_12ty.xlsx; org structure, 5 executives, and 9 AI workflows follow SalamViet – Roles &amp; Responsibilities.docx.">
+<section class="slide s01 active">
   <div class="s01-grid">
     <div class="s01-left">
       <div class="s01-top">
@@ -74,10 +72,7 @@ window.SALAM_EN_SLIDES = [
 </section>`,
 
 `<!-- SLIDE 02 EN -->
-<section class="slide" data-qa="[VERIFICATION NOTES &amp; APPENDIX — SLIDE 02]
-• Statistical scope note: 800+ Muslim-friendly eateries (&gt;500 seafood, &gt;100 vegetarian, ~40 Halal/Indian — Nhan Dan Newspaper) and &gt;10 Halal-certified venues belong to two different statistical scopes and require same-period reconciliation before public release.
-• The VND 60–100B/yr figure is a DESTINATION MODEL ASSUMPTION (capturing 3–5% of inbound seats on Emirates EK 370: ~74–75K seats/yr, 4 flights/wk Mon/Wed/Fri/Sun since Jun 2, 2025, ~1h45m Bangkok transit; USD 2,500–4,500 spend/trip) — NOT SalamViet’s achieved or projected revenue; load factor &amp; actual spend require further review.
-• Additional Q&amp;A details: JAKIM Malaysia (Aug 2026) recognizes 96 bodies across 49 countries (5 in Vietnam concentrated in Hanoi, HCMC &amp; Can Tho — leaving Da Nang unserved); Decree 127/2026/ND-CP effective Jun 1, 2026; 4–5★ Da Nang hotels already feature Wudu bidet sprays &amp; private villas.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">A USD 310B market — Da Nang is missing a Halal opportunity right in front of it</h2>
@@ -193,16 +188,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Sources: CrescentRating · Nhan Dan Newspaper · Emirates (Jun 2, 2025) · JAKIM &amp; Decree 127/2026 details via key Q</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Sources &amp; Scope Notes</span>
     </div>
     <div class="foot-pg mono">02 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 03 EN -->
-<section class="slide" data-qa="[5 GLOBAL PRECEDENTS MATRIX &amp; 4 INTERNAL SPONSOR RESOURCES]
-• Honest framing: Each country/company only proved one piece (supply cluster, service baseline, journey orchestration, or data lookup). SalamViet sequences all 5 into one flow — what we must prove ourselves is effective execution right in Da Nang.
-• Precedent figures: (1) Cape Town: &gt;1M visitors, CNN 2018 honoree but manual spread took 2–3 yrs; (2) Hong Kong: +120% in 18 mos to &gt;220 eateries, #2 globally via 50% fee subsidy; (3) Singapore: #1 for 10 yrs (3.5M visitors/yr) but 5★ rooms cost USD 450–800/night; (4) Atourin (Indonesia): 350+ sites, slow scale on ~VND 120K village tickets; (5) Serunai (Malaysia): 200K+ brands, 99.4% barcode scan error vs 83% text-name match.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">5 global precedents shape the formula — 4 Mr. Gia assets create our execution edge</h2>
@@ -351,18 +343,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Sources: Dossier 01 · CrescentRating · Hong Kong Tourism Board · Atourin Indonesia · Serunai Malaysia</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Limits of 5 Precedents</span>
     </div>
     <div class="foot-pg mono">03 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 04 EN -->
-<section class="slide" data-qa="[SPEAKER NOTES &amp; MANDATORY CLASSIFICATION RULES — SLIDE 04]
-• Mandatory transparency rules:
-  1) Never equate 'Muslim-friendly' venues with 'validly Halal-certified' venues; UI and quotes must clearly distinguish both tiers.
-  2) Never classify additives as Halal/Haram solely by E-number (such as E120, E471) without manufacturer source certificates verifying animal/plant/synthetic origin.
-• Technical Q&amp;A details: Halal ↔ Haram ↔ Mashbooh (doubt = rejection) boundary; Zabihah slaughter protocol; Najis impurity; Ramadan meals (Suhoor/Iftar).">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">Halal is not just food — it is an end-to-end verified journey</h2>
@@ -459,20 +446,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>CrescentRating Needs Framework &amp; Decree 127/2026 — terminology &amp; kitchen SOP details via key Q</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Notes &amp; Kitchen SOP</span>
     </div>
     <div class="foot-pg mono">04 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 05 EN -->
-<section class="slide" data-qa="[HEADCOUNT DEFINITION &amp; 4-MODULE ALIGNMENT — SLIDE 05]
-• Standardized headcount definition: The Product–Business (P&amp;B) core team directly builds products, acquires partners, and converts commercial revenue. Planned P&amp;B core scales 02 → 04 → 06+ by stage, backed by 5 executives, service operations, finance, HR–admin, and outsourced engineering. Total company headcount at each year-end (21 → 38 → 52 → 61 → 67 staff) and all payroll costs are fully budgeted in the financial model.
-• Revenue streams per Excel:
-  1) M1: Conversion advisory VND 26M/venue + Cert referral commission VND 150M/venue (~4-mo lag, per contract) + Partner SaaS VND 0.5M/mo (first 3 mos free) + Training VND 1.2M/trainee. Pre-certified venues pay 0 advisory &amp; 0 cert referral fees; other services are usage-based.
-  2) M2: B2B agency groups from M4 (13% gross margin) + App pilot M6, launch M7 (commissions: stays 13%, tours/tickets 20%, dining 12%, transport 14%, add-ons 25%, SalamCare 5%).
-  3) M3: Multi-province rollout (M16–M38); GS1 data subscriptions &amp; export matching fees are strategic directions (not separately modeled in Excel).
-  4) M4: Future option outside the current 5-year financial forecast.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">4 Modules on 1 Salam OS Core: Pass field gate before unlocking the next stage</h2>
@@ -656,23 +636,14 @@ window.SALAM_EN_SLIDES = [
   <div class="foot">
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
-      <span>02→04→06+ is the revenue-facing Product–Business core (not total headcount) · Press Q for full definition</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Headcount &amp; Revenue Streams</span>
+      <span>02→04→06+ is the revenue-facing Product–Business core (not total headcount)</span>
     </div>
     <div class="foot-pg mono">05 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 06 EN -->
-<section class="slide dark topo-grid" data-qa="[MODULE 1 — VENUE ADVISORY UNIT ECONOMICS PER 12B EXCEL]
-• Unit economics for 1 Halal conversion advisory venue (VND million):
-  - Conversion advisory fee (Venue → SalamViet): VND 26M.
-  - Certification fee, internal assumption (Venue → Certifier): VND 300M — NOT SalamViet revenue; higher than public market range (50–200M), not presented as market standard; issuance decision belongs solely to the independent certifier.
-  - Certification referral commission (Certifier → SalamViet, ~4-mo lag, subject to contract &amp; legal review): VND 150M.
-  - Direct advisory cost (SalamViet → field delivery): VND 4M.
-  - SalamViet one-time revenue (when eligible): 26 + 150 = VND 176M → One-time contribution margin before overhead: VND 172M.
-• Pre-certified venues joining platform: No VND 26M advisory fee and no VND 150M cert referral commission; other platform services charged by usage (not 'free of all fees').
-• Recurring &amp; training streams: Partner subscription VND 0.5M/mo (first 3 mos free, 35% paid adoption assumed); Muslim hospitality course VND 1.2M/trainee (30% direct cost).">
+<section class="slide dark topo-grid">
   <div class="head">
     <div>
       <h2 class="title">Module 1: Unit economics of venue advisory &amp; certification referral</h2>
@@ -810,23 +781,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><svg class="brand-mark-svg"><use href="#salam-mark"/></svg><span class="brand-word">Salam<span>Viet</span></span></div>
     <div class="foot-meta">
       <span>Source: SalamViet_MoHinhTaiChinh_12ty.xlsx · 300M cert fee is an internal assumption above public 50–200M range</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Module 1 Unit Economics</span>
     </div>
     <div class="foot-pg mono">06 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 07 EN -->
-<section class="slide dark topo-grid" data-qa="[MODULE 2 — YEAR-1 B2B GROUP &amp; BOOKING APP UNIT ECONOMICS]
-• B2B Agency Groups Y1 (starting M4, 42 groups full Y1):
-  - Avg size: 22 pax/group × VND 8.5M land package = VND 187M GMV (NEVER booked as net revenue!).
-  - 13% gross margin recognized as net revenue: VND 24.31M/group.
-  - 1% agency volume rebate: VND 1.87M/group → Contribution margin after rebate, pre-overhead: VND 22.44M/group.
-  - Receivables: 30-day B2B credit on 40% of sales (~VND 74.8M working capital per group).
-• App Transactions Y1 (M6 pilot: 30 groups, M7 launch: 80 groups, full Y1: 1,380 groups):
-  - Avg 3.2 pax/group · Booking GMV: VND 9.5M/group → Net revenue: VND 1.5428M/group.
-  - Payment gateway (2.5% GMV) + refunds/comp (0.7% GMV) = 0.304M → Contribution pre-CAC: 1.2388M → Less avg CAC (0.9M × 65% paid share) = Post-CAC contribution: VND 0.6538M/group.
-  - Commission by category: Stays 13% (45% GMV) · Tours/tickets 20% (22%) · Dining 12% (13%) · Transport 14% (12%) · Add-ons 25% (8%) → Weighted avg 15.49%. SalamCare: 5% of order value (15% attach).">
+<section class="slide dark topo-grid">
   <div class="head">
     <div>
       <h2 class="title">Module 2 combines B2B agencies (from M4) and booking app (pilot M6 · launch M7)</h2>
@@ -973,24 +934,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><svg class="brand-mark-svg"><use href="#salam-mark"/></svg><span class="brand-word">Salam<span>Viet</span></span></div>
     <div class="foot-meta">
       <span>Source: SalamViet_MoHinhTaiChinh_12ty.xlsx · Avg App commission 15.49% · Display ads from Year 2</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Group &amp; App Unit Economics</span>
     </div>
     <div class="foot-pg mono">07 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 08 EN -->
-<section class="slide dark topo-grid" data-qa="[MODULE 3 — MULTI-PROVINCE ROLLOUT &amp; GS1 / EXPORT DIRECTION]
-• Destination expansion schedule per hiring plan (Excel &amp; Org Word):
-  - Da Nang – Hoi An: Year 1 core focus (M1–M12).
-  - Nha Trang – Phu Quoc: Hire Hub Lead at M16 (Year 2).
-  - Ho Chi Minh City: Hire Hub Lead at M20 (Year 2).
-  - Hanoi: Hire Hub Lead at M26 (Year 3).
-  - Extended Central Vietnam: Hire Hub Lead at M38 (Year 4).
-• Mandatory financial model boundary:
-  - Revenue from venue advisory, partner subscriptions, B2B groups, and App orders across expanded hubs is INCLUDED in the VND 341,958M 5-year forecast.
-  - GS1 barcode data subscriptions and export matching commissions are STRATEGIC DIRECTIONS, NOT modeled as separate revenue lines in Excel — never add them on top of the forecast.
-• Public grant note: The VND 12B capital plan includes a VND 1B projected state grant at M10 (not yet approved); Green Tourism emissions tracking has no separate budget.">
+<section class="slide dark topo-grid">
   <div class="head">
     <div>
       <h2 class="title">Module 3 scales multi-province (M16–M38) with GS1 data &amp; export direction</h2>
@@ -1127,20 +1077,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><svg class="brand-mark-svg"><use href="#salam-mark"/></svg><span class="brand-word">Salam<span>Viet</span></span></div>
     <div class="foot-meta">
       <span>Synced with hub schedule in Roles &amp; Responsibilities.docx &amp; SalamViet_MoHinhTaiChinh_12ty.xlsx</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Multi-Province &amp; GS1</span>
     </div>
     <div class="foot-pg mono">08 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 09 EN -->
-<section class="slide dark" data-qa="[SIMULATED UI PROTOTYPES — SALAM OS PRODUCT DOSSIER]
-• Mandatory disclaimer: All 4 screens shown are UI DESIGN PROTOTYPES for software development; every number visible inside the screenshots is purely illustrative for UI design and must NEVER be cited as financial results or committed KPIs.
-• Product build schedule per 12B Excel &amp; Org Word:
-  - Year-1 App &amp; Brand Identity budget: VND 3,220M (expensed directly in the model).
-  - Month 5: Complete automated &amp; regression test cases (CTO Vo Le Vinh signs off outsourced codebase).
-  - Month 6: Live App pilot (plan: 30 App groups).
-  - Month 7: Official App launch (plan: 80 App groups; first month with non-negative monthly EBITDA).">
+<section class="slide dark">
   <div class="head">
     <div>
       <h2 class="title">Salam OS UI Prototypes — Pilot in Month 6, official launch in Month 7</h2>
@@ -1200,20 +1143,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><svg class="brand-mark-svg"><use href="#salam-mark"/></svg><span class="brand-word">Salam<span>Viet</span></span></div>
     <div class="foot-meta">
       <span>Simulated UI prototypes · Numbers shown inside screenshots are illustrative design mockups, not financial results</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Build Schedule M1–M7</span>
     </div>
     <div class="foot-pg mono">09 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 10 EN -->
-<section class="slide" data-qa="[COMPETITIVE POSITIONING &amp; YEAR-5 (M60) VENUE TARGETS PER EXCEL]
-• A software Halal filter can easily be copied; true defensibility is measured by the cost and time to build a field-verified venue network, enforce valid-certificate labeling, and orchestrate real tour operations.
-• Exact cumulative Year-5 (M60) base-case breakdown per Excel:
-  - Cumulative venues signed for conversion advisory: 1,000 venues.
-  - Of which completed certification via advisory by M60: 904 venues (96 signed in M57–M60 finish post-M60 due to the 4-month lag).
-  - Pre-certified venues joining platform directly: 263 venues.
-  - Total venues active on platform at M60: 1,263 venues (never describe all 1,000 or 1,263 as newly certified!).">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">Defensibility rests on field-verified venues, live status data, and real group orchestration</h2>
@@ -1329,26 +1265,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Synced with M60 Excel: 96 venues signed in M57–M60 complete certification post-M60 due to the 4-month lag</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → 1,263-Venue M60 Breakdown</span>
     </div>
     <div class="foot-pg mono">10 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 11 EN -->
-<section class="slide" data-qa="[9 AI WORKFLOWS, HARD NO-AUTONOMY RULES &amp; TARGET KPIS — SLIDE 11]
-• 9 AI workflows built and maintained by COO (Dang Cuong Thang) — AI produces first draft, designated owner signs off:
-  1) 24/7 4-language traveler CS — Customer Ops Coordinator approves (ready M6).
-  2) Venue profiles &amp; multilingual copy — Halal Partner Specialist + native reviewer sample check (ready M4).
-  3) Conversion &amp; certification dossiers — Halal Partner Specialist approves (ready M3).
-  4) B2B group quoting — B2B Agency Sales approves (ready M4).
-  5) Order, payment gateway &amp; bank reconciliation — Accountant approves (ready M6).
-  6) 4-language marketing content — Growth Lead approves (ready M6).
-  7) Automated &amp; regression test generation — Product Manager approves (ready M5).
-  8) Weekly reports &amp; cashflow forecasting — CFO &amp; COO approve (ready M3).
-  9) Admin, hiring screening &amp; contract templates — HR–Admin approves (ready M2).
-• 5 decisions AI IS BANNED FROM MAKING: Granting/revoking Halal badges; refunds/compensation; fund transfers; signing/editing contracts; finalizing prices. Passports &amp; sensitive guest data strictly banned from public AI (PDP Law 2025).
-• Y1 AI cost is inside VND 96M software + VND 150M 3rd-party services (no separate line yet; COO finalizes budget pre-M2).">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">9 AI workflows compound vetted Vietnam Halal intelligence as we scale</h2>
@@ -1507,21 +1430,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Source: Roles &amp; Responsibilities.docx · Y1 AI budget inside 96M software + 150M 3rd-party services</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → All 9 AI Workflows &amp; Guardrails</span>
     </div>
     <div class="foot-pg mono">11 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 12 EN -->
-<section class="slide" data-qa="[5-MEMBER EXECUTIVE TEAM &amp; COMPENSATION PER SOURCE DOCUMENTS]
-• 5 executive roles defined in SalamViet – Roles &amp; Responsibilities.docx:
-  1) Dang Gia — Chief Executive Officer (CEO): VND 30M/mo (Strategy, revenue, cash, flagship venues, certifiers, fundraising; full-time).
-  2) Dang Cuong Thang — Chief Operating Officer (COO): VND 35M/mo (5 core SOPs, service quality, KPIs, HR, 9 AI workflows, app business ops; full-time).
-  3) Cao Xuan Huu — Chief External / Growth Officer: VND 20M/mo (B2B agencies, growth, marketing, strategic partners; proposed ≥20 hrs/wk — commitment to be confirmed).
-  4) Vo Le Vinh — Chief Technology Officer (CTO): VND 20M/mo (Architecture, outsourced dev management, acceptance, security, releases; proposed ≥20 hrs/wk — commitment to be confirmed).
-  5) Phan Giang Chau — Chief Financial Officer (CFO): VND 20M/mo (Budget, cashflow, tax, reconciliation, reporting, legal with counsel; proposed ≥20 hrs/wk — commitment to be confirmed).
-• Total 5-exec gross payroll: VND 125M/mo (Excel employer burden 1.23×; 8%/yr raise; staff pay modeled 20% below benchmark). Year-end total headcount: 21 → 38 → 52 → 61 → 67 staff.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">CEO &amp; COO Executive Pair: 4 core capabilities turning strategy into execution</h2>
@@ -1592,22 +1507,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Source: Roles &amp; Responsibilities.docx · Total year-end company headcount: 21 → 38 → 52 → 61 → 67 staff</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → 5-Member Executive Team</span>
     </div>
     <div class="foot-pg mono">12 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 13 EN -->
-<section class="slide" data-qa="[5-YEAR FINANCIAL FORECAST &amp; SENSITIVITY — PER SALAMVIET_MOHINHTAICHINH_12TY.XLSX]
-• Mandatory unit: VND million (displayed figures rounded as in Excel; totals calculated from unrounded source values).
-• Base Case vs. Conservative Case:
-  - Year-1 EBITDA: Base +372M | Conservative (5,394)M.
-  - First non-negative monthly EBITDA: Base M7 | Conservative M11.
-  - Rolling 3-month EBITDA permanently ≥0: Base M8 | Conservative M12.
-  - Cumulative EBITDA loss recovered: Base M12 | Conservative M25 (Note: cumulative EBITDA breakeven does NOT mean investors have recouped contributed equity!).
-• Certification referral commission sensitivity: Contributes VND 135,600M over 5 years in Base Case. Even if fully excluded (holding other assumptions constant), 5-year EBITDA remains +VND 62,910M.
-• Items EXCLUDED from model: Depreciation (VND 3,220M app build expensed directly), interest income, dividends, and unsettled customer prepayments.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">5-Year Forecast (12B Excel): VND 341,958M net revenue · VND 198,510M EBITDA</h2>
@@ -1745,35 +1651,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Source: SalamViet_MoHinhTaiChinh_12ty.xlsx · *Est. Net Income pre-depreciation; EBITDA breakeven ≠ equity payback</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Sensitivity &amp; Exclusions</span>
     </div>
     <div class="foot-pg mono">13 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 14 EN -->
-<section class="slide" data-qa="[FULL ANALYSIS OF 5 STRATEGIC RISKS &amp; INTERNAL GOVERNANCE — SYNCED WITH 12B MODEL]
-[GROUP A · 3 IMMEDIATE-STOP RISKS]
-1. Certification Legal Compliance &amp; Travel License:
-• Risk: Cert referral commission of VND 150M/venue (135,600M over 5Y, assuming 300M cert fee above public 50–200M range) depends on contracts &amp; certifier independence rules; operating groups before securing intl travel license.
-• Guardrail: Legal counsel clears certifier contracts, E-Commerce Law 2025 &amp; PDP Law 2025 before M3; 250M bond (M2) for M3 travel license; even excluding all cert referrals, 5Y EBITDA remains +62,910M.
-
-2. Halal Trust Crisis &amp; AI Operational Errors:
-• Risk: Mislabeling 'friendly' as 'certified', failing to delist expired certs, or flawed AI quoting/advice.
-• Guardrail: Strict tiered badges tied to live validity; COO holds instant delisting authority; humans approve all 9 AI workflows (AI banned from deciding Halal labels, money, pricing, contracts); no passports on public AI.
-
-3. Launch-Phase Cashflow Crunch:
-• Risk: ~4-mo lag on cert referrals, 30-day B2B AR (40% sales), staged tranches (5B M1 · 3B M4 · 3B M7 · 1B unapproved M10 state grant); M3 cash trough ~2,333M.
-• Guardrail: Maintain VND 1,500M minimum cash buffer + 961.596M contingency; trigger 15% fixed-cost reduction in conservative case.
-
-[GROUP B · 2 LONG-TERM EROSION RISKS]
-4. Key-Person Dependency (Mr. Gia), Related-Party Deals &amp; Org Load:
-• Risk: Sponsor reliance during multi-city scale (M16–M38) and transfer-pricing scrutiny; early COO wearing 4 hats, 3 single-point roles, 3 directors' ≥20h/wk commitment unconfirmed, and staff pay 20% below benchmark.
-• Guardrail: Track organic vs. Mr. Gia revenue separately; complete SOP docs &amp; cross-handover (M3); 100% arm's-length market contracts; lock written hours for 3 directors &amp; add KPI/ESOP incentives.
-
-5. Disintermediation, CAC Pressure &amp; Large OTA Copycats:
-• Risk: Off-platform bypass, CAC exceeding 0.9M/paid group, or global OTAs adding self-declared Halal filters.
-• Guardrail: Fair 12–20% commission + 5% SalamCare protection; keep ≥35% bookings organic (counter QR, agencies); build GS1-compatible verified data layer.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">5 hard guardrails governing 3 immediate-stop risks &amp; 2 long-term erosion risks</h2>
@@ -1845,17 +1729,14 @@ window.SALAM_EN_SLIDES = [
   <div class="foot">
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
-      <span>Synced with sensitivity analysis in SalamViet_MoHinhTaiChinh_12ty.xlsx &amp; Org Dossier (press Q for full report)</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Full 5-Risk Governance Report</span>
+      <span>Synced with sensitivity analysis in SalamViet_MoHinhTaiChinh_12ty.xlsx &amp; Org Dossier</span>
     </div>
     <div class="foot-pg mono">14 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 15 EN -->
-<section class="slide dark topo-grid" data-qa="[LONG-TERM EXPANSION VISION — MODULE 4 (YEARS 4–5+)]
-• Mandatory boundary: All 5 future ecosystem branches on this slide are LONG-TERM VISION (Years 4–5+), completely OUTSIDE the current 5-year financial forecast (VND 341,958M net revenue) and UNBUDGETED within the VND 12B capital plan.
-• Future unlock conditions: Only evaluated branch-by-branch once Modules 1–3 generate sustainable profit, verified paid demand exists, separate board budget is approved, and execution runs 100% through licensed partners.">
+<section class="slide dark topo-grid">
   <div class="head">
     <div>
       <h2 class="title">Module 4 Vision (Y4–5+): 5 ecosystem branches outside forecast</h2>
@@ -2000,27 +1881,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><svg class="brand-mark-svg"><use href="#salam-mark"/></svg><span class="brand-word">Salam<span>Viet</span></span></div>
     <div class="foot-meta">
       <span>Long-term vision outside the VND 12B capital plan and outside the 5-year financial forecast</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Module 4 Unlock Conditions</span>
     </div>
     <div class="foot-pg mono">15 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 16 EN -->
-<section class="slide" data-qa="[VND 12B CAPITAL PLAN, 12,000M ALLOCATION &amp; LAUNCH MILESTONES — SLIDE 16]
-• Planned VND 12B funding sources (12,000M, assuming M1 = Jan 2027):
-  - Mr. Gia: VND 5B at M1.
-  - Advisory Partner: VND 6B in two tranches (3B at M4 + 3B at M7).
-  - Projected State Grant: VND 1B at M10 (PROJECTED only, not yet approved).
-  - Model minimum cash buffer: VND 1,500M.
-• Year-1 Budget Allocation of VND 12,000M (exact Excel figures):
-  1) App &amp; Brand Identity: 3,220M.
-  2) Licensing &amp; Compliance: 850M (incl. 250M refundable intl travel bond at M2).
-  3) Office &amp; Space: 749.600M (incl. 93.6M refundable office deposit at M3).
-  4) Launch Team: 4,611.504M (12-mo payroll &amp; benefits 4,335.504M + hiring/travel 180M + software/bank 96M).
-  5) Initial Marketing: 1,607.300M (launch/fairs 800M + performance CAC 807.3M).
-  6) Contingency Reserve: 961.596M.
-• Post-M4 milestones: M6 App pilot (30 App groups, first 4 venues certified); M7 App launch (80 App groups, 3B Tranche 2, positive monthly EBITDA); Y1 end (M12): 80 advisory signed (43 certified) + 35 pre-certified · 1,380 App groups · 42 B2B groups · 21 staff.">
+<section class="slide">
   <div class="head">
     <div>
       <h2 class="title">M1–M4 Launch Roadmap in Da Nang &amp; VND 12B Capital Allocation Plan</h2>
@@ -2146,17 +2013,13 @@ window.SALAM_EN_SLIDES = [
     <div class="brand-lockup"><img class="logo-light" src="assets/logo/SalamViet_logo_chinh.png" alt="SalamViet"></div>
     <div class="foot-meta">
       <span>Source: SalamViet_MoHinhTaiChinh_12ty.xlsx · Certifier, travel &amp; 3-director hour commitments to be finalized pre-launch</span>
-      <span class="drill-chip mono" onclick="toggleQA()">Q&amp;A → Capital &amp; M6–M12 Milestones</span>
     </div>
     <div class="foot-pg mono">16 / 17</div>
   </div>
 </section>`,
 
 `<!-- SLIDE 17 EN -->
-<section class="slide s28" data-qa="Closing Slide &amp; Handover to CFO:
-• Consistent 5-year Base Case summary per Excel: VND 341,958M net revenue · VND 198,510M EBITDA · VND 158,808M est. net income (pre-depreciation) · cumulative EBITDA breakeven at M12 (Conservative: M25).
-• Target Year-5 (M60) network scale: 1,000 cumulative advisory venues (904 certified by M60) + 263 pre-certified venues = 1,263 platform venues; 67 total company staff.
-• Strict separation: GS1 data bank, export matching, and Module 4 ecosystem are strategic expansion directions, NOT inflated into the current 5-year financial forecast.">
+<section class="slide s28">
   <img class="bgimg" src="assets/img/03-trust-qr-dining.jpg" alt="">
   <div class="shade"></div>
   <div class="inner">
