@@ -3988,6 +3988,7 @@ function setScrollMode(entering){
   document.documentElement.classList.toggle('scroll-mode', entering);
   const t = UI_I18N[curLang] || UI_I18N.vi;
   document.getElementById('btn-scroll').textContent = entering ? t.present : t.scroll;
+  if (!entering) show(cur);
   fit();
   if (entering && slides[cur]) {
     requestAnimationFrame(() => slides[cur].scrollIntoView({ behavior: 'auto', block: 'start' }));
