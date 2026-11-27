@@ -1010,7 +1010,126 @@ body.hide #hud{opacity:0;pointer-events:none}
 }
 #lightbox.open{display:flex}
 #lightbox img{max-width:92vw;max-height:82vh;border-radius:14px;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 80px rgba(0,0,0,.7)}
-#lightbox .lb-cap{font-size:14px;font-weight:700;color:#F4F7F6}
+#lightbox .lb-cap{font-size:14px;font-weight:700;color:#F4F7F6;text-align:center}
+
+/* ---------- PROGRESS BAR, SLIDE PICKER & MOBILE UX ---------- */
+#progress-bar{
+  position:fixed;top:0;left:0;right:0;height:3px;z-index:100;
+  background:rgba(255,255,255,.08);pointer-events:none;
+}
+#progress-fill{
+  height:100%;width:0%;background:linear-gradient(90deg,#10B981,#34D399);
+  transition:width .25s ease;
+}
+
+#hud .hud-pg{
+  cursor:pointer;border-radius:999px;height:30px;display:inline-flex;align-items:center;
+  transition:background .15s ease;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+#hud .hud-pg:hover{background:rgba(255,255,255,.10)}
+#hud button{user-select:none;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+
+#slide-picker{
+  position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  width:min(420px,calc(100vw - 24px));max-height:min(60dvh,440px);z-index:96;
+  background:rgba(12,18,24,.97);border:1px solid rgba(255,255,255,.16);border-radius:16px;
+  backdrop-filter:blur(18px);padding:12px;color:#F4F7F6;
+  display:none;flex-direction:column;gap:6px;overflow-y:auto;
+  box-shadow:0 24px 72px rgba(0,0,0,.65);
+}
+#slide-picker.open{display:flex}
+.sp-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:4px 6px 8px;border-bottom:1px solid rgba(255,255,255,.10);
+  font-size:12px;font-weight:800;color:#9BB3AD;letter-spacing:.04em;text-transform:uppercase;
+}
+.sp-item{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:9px 10px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:#DCE7E4;font-family:inherit;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:background .15s ease,border-color .15s ease;
+}
+.sp-item:hover{background:rgba(255,255,255,.07);color:#FFFFFF}
+.sp-item.active{background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.35);color:#6EE7B7}
+.sp-num{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+  color:#6EE7B7;flex-shrink:0;width:24px;
+}
+.sp-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+
+#rotate-hint{
+  display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:92;
+  align-items:center;gap:8px;padding:7px 12px;border-radius:999px;
+  background:rgba(12,18,24,.90);border:1px solid rgba(16,185,129,.35);
+  color:#D1FAE5;font-size:11.5px;font-weight:600;white-space:nowrap;
+  backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+#rotate-hint button{
+  background:none;border:none;color:#9BB3AD;font-size:13px;font-weight:700;
+  cursor:pointer;padding:0 2px;line-height:1;
+}
+
+/* Responsive scroll-mode scaling (no horizontal overflow on mobile/tablet) */
+body.scroll-mode{
+  overflow-x:hidden;overflow-y:auto;height:auto;
+  padding:16px 0 calc(92px + env(safe-area-inset-bottom,0px));
+}
+body.scroll-mode #stage{
+  position:static;width:100%;display:flex;flex-direction:column;align-items:center;gap:0;
+}
+body.scroll-mode #deck{
+  width:100%;height:auto;transform:none!important;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+}
+body.scroll-mode .slide{
+  position:relative;inset:auto;display:block;border-radius:12px;flex:none;
+  transform-origin:top center;
+  transform:scale(var(--scroll-s,1));
+  margin-bottom:calc(720px * (var(--scroll-s,1) - 1) + 18px);
+}
+
+@media (max-width: 768px){
+  #stage{
+    height:100dvh;
+    padding-bottom:calc(62px + env(safe-area-inset-bottom,0px));
+  }
+  #hud{
+    bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    max-width:calc(100vw - 16px);
+    padding:5px 7px;gap:4px;
+  }
+  #hud button{
+    height:36px;padding:0 10px;font-size:12px;
+  }
+  #hud .hud-pg{
+    height:36px;padding:0 8px;font-size:12px;
+  }
+  #hud button.lang-opt{height:30px;padding:0 8px;font-size:11px}
+  #btn-fs{display:none!important}
+  #qa-drawer{
+    left:10px;right:10px;width:auto;top:auto;
+    bottom:calc(64px + env(safe-area-inset-bottom,0px));
+    max-height:72dvh;padding:16px;
+  }
+  #qa-drawer .qa-cur{max-height:36dvh}
+  #qa-keys{display:none}
+  #lightbox{padding:16px}
+  #lightbox img{max-width:96vw;max-height:76dvh}
+}
+
+@media (max-width: 768px) and (orientation: portrait){
+  body:not(.scroll-mode):not(.hint-dismissed) #rotate-hint{display:inline-flex}
+}
+
+@media (max-height: 500px) and (orientation: landscape){
+  #stage{height:100dvh;padding-bottom:0}
+  #hud{
+    bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    padding:4px 8px;gap:4px;opacity:.88;
+  }
+  #hud button{height:30px;padding:0 9px;font-size:11.5px}
+  #hud .hud-pg{height:30px;padding:0 8px;font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -3420,10 +3539,28 @@ body.hide #hud{opacity:0;pointer-events:none}
 </div>
 </div>
 
+<!-- TOP PROGRESS BAR -->
+<div id="progress-bar"><div id="progress-fill"></div></div>
+
+<!-- MOBILE PORTRAIT ROTATE HINT -->
+<div id="rotate-hint" role="status">
+  <span id="rotate-hint-text">Xoay ngang điện thoại hoặc chọn Cuộn để xem rõ hơn</span>
+  <button onclick="dismissRotateHint()" aria-label="Đóng">✕</button>
+</div>
+
+<!-- SLIDE JUMP PICKER -->
+<div id="slide-picker" role="dialog" aria-label="Chọn slide">
+  <div class="sp-head">
+    <span id="sp-heading">Chọn nhanh slide</span>
+    <button onclick="togglePicker(false)" style="background:none;border:none;color:#A8BCB7;cursor:pointer;font-size:15px;font-weight:700">✕</button>
+  </div>
+  <div id="sp-list"></div>
+</div>
+
 <!-- PRESENTER HUD (BILINGUAL VI / EN) -->
 <div id="hud">
   <button id="btn-prev" onclick="prev()" title="Trang trước (←)">← Trước</button>
-  <span class="hud-pg mono" id="hud-pg">01 / 17</span>
+  <span class="hud-pg mono" id="hud-pg" onclick="togglePicker()" title="Chọn nhanh slide">01 / 17</span>
   <button id="btn-next" onclick="next()" title="Trang sau (→)">Sau →</button>
   <div class="lang-switch" role="group" aria-label="Ngôn ngữ / Language">
     <button id="lang-vi" class="lang-opt active" onclick="setLang('vi')" title="Tiếng Việt (L)">VI</button>
@@ -3490,19 +3627,26 @@ let slides = [...deck.querySelectorAll('.slide')];
 let cur = 0;
 let curLang = 'vi';
 
+const progressFill = document.getElementById('progress-fill');
+const slidePicker = document.getElementById('slide-picker');
+const spList = document.getElementById('sp-list');
+
 const UI_I18N = {
   vi: {
-    title: 'Salam Việt Nam (Salam OS) — Bản Trình Chiếu Chiến Lược (17 Slide · Đồng bộ Mô hình 12 Tỷ)',
+    title: 'Salam Việt Nam (Salam OS) — Bản Trình Chiếu Chiến Lược | Nền Tảng Du Lịch & Hệ Sinh Thái Halal Việt Nam',
     prev: '← Trước',
+    prevShort: '‹',
     prevTitle: 'Trang trước (←)',
     next: 'Sau →',
+    nextShort: '›',
     nextTitle: 'Trang sau (→)',
     scroll: 'Cuộn',
-    present: 'Trình chiếu',
+    present: 'Slide',
     scrollTitle: 'Chế độ cuộn (S)',
     fs: 'Toàn màn',
     fsTitle: 'Toàn màn hình (F)',
     qa: 'Hồ sơ Hỏi đáp',
+    qaShort: 'Q&A',
     qaTitle: 'Mở ghi chú & hồ sơ chi tiết (Q)',
     qaHeading: 'Ghi chú Nguồn chuẩn & Hồ sơ Hỏi đáp',
     qaSubhead: 'TÀI LIỆU THAM CHIẾU LIÊN QUAN',
@@ -3511,12 +3655,16 @@ const UI_I18N = {
     qaLink3: 'Hồ sơ Tổng thể Dự án (31 trang)',
     qaKeys: 'Phím tắt: <strong>← / →</strong> chuyển trang · <strong>L</strong> đổi VI/EN · <strong>Q</strong> mở ghi chú · <strong>S</strong> cuộn · <strong>F</strong> toàn màn · <strong>Esc</strong> đóng',
     lbHint: 'Bấm bất kỳ đâu hoặc nhấn Esc để đóng',
+    rotateHint: 'Vuốt trái/phải để chuyển · Xoay ngang để xem lớn hơn',
+    spHeading: 'Chọn nhanh slide',
   },
   en: {
     title: 'Salam Vietnam (Salam OS) — Executive Pitch Deck (17 Slides · Synced with VND 12B Model)',
     prev: '← Prev',
+    prevShort: '‹',
     prevTitle: 'Previous slide (←)',
     next: 'Next →',
+    nextShort: '›',
     nextTitle: 'Next slide (→)',
     scroll: 'Scroll',
     present: 'Slides',
@@ -3524,6 +3672,7 @@ const UI_I18N = {
     fs: 'Fullscreen',
     fsTitle: 'Toggle fullscreen (F)',
     qa: 'Q&A Notes',
+    qaShort: 'Q&A',
     qaTitle: 'Open presenter notes & dossier (Q)',
     qaHeading: 'Verified Source Notes & Q&A Dossier',
     qaSubhead: 'RELATED REFERENCE DOSSIERS',
@@ -3532,11 +3681,16 @@ const UI_I18N = {
     qaLink3: 'Master Project Dossier (31 pages)',
     qaKeys: 'Shortcuts: <strong>← / →</strong> navigate · <strong>L</strong> switch VI/EN · <strong>Q</strong> Q&amp;A notes · <strong>S</strong> scroll · <strong>F</strong> fullscreen · <strong>Esc</strong> close',
     lbHint: 'Click anywhere or press Esc to close',
+    rotateHint: 'Swipe left/right to navigate · Rotate for larger view',
+    spHeading: 'Jump to slide',
   },
 };
 
+function isMobileView(){ return window.innerWidth <= 768; }
+
 function applyUiLang(lang){
   const t = UI_I18N[lang] || UI_I18N.vi;
+  const compact = isMobileView();
   document.documentElement.lang = lang;
   document.title = t.title;
   const btnPrev = document.getElementById('btn-prev');
@@ -3544,12 +3698,12 @@ function applyUiLang(lang){
   const btnScroll = document.getElementById('btn-scroll');
   const btnFs = document.getElementById('btn-fs');
   const btnQa = document.getElementById('btn-qa');
-  btnPrev.textContent = t.prev; btnPrev.title = t.prevTitle;
-  btnNext.textContent = t.next; btnNext.title = t.nextTitle;
+  btnPrev.textContent = compact ? t.prevShort : t.prev; btnPrev.title = t.prevTitle;
+  btnNext.textContent = compact ? t.nextShort : t.next; btnNext.title = t.nextTitle;
   btnScroll.textContent = document.body.classList.contains('scroll-mode') ? t.present : t.scroll;
   btnScroll.title = t.scrollTitle;
   btnFs.textContent = t.fs; btnFs.title = t.fsTitle;
-  btnQa.textContent = t.qa; btnQa.title = t.qaTitle;
+  btnQa.textContent = compact ? t.qaShort : t.qa; btnQa.title = t.qaTitle;
   document.getElementById('qa-heading').textContent = t.qaHeading;
   document.getElementById('qa-subhead').textContent = t.qaSubhead;
   document.getElementById('qa-link-1').textContent = t.qaLink1;
@@ -3557,9 +3711,41 @@ function applyUiLang(lang){
   document.getElementById('qa-link-3').textContent = t.qaLink3;
   document.getElementById('qa-keys').innerHTML = t.qaKeys;
   document.getElementById('lb-hint').textContent = t.lbHint;
+  document.getElementById('rotate-hint-text').textContent = t.rotateHint;
+  document.getElementById('sp-heading').textContent = t.spHeading;
   document.getElementById('lang-vi').classList.toggle('active', lang === 'vi');
   document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+  buildPicker();
 }
+
+function buildPicker(){
+  if (!spList) return;
+  spList.innerHTML = slides.map((s, idx) => {
+    const h = s.querySelector('h2.title, h1, .cover-title');
+    const label = h ? h.textContent.trim().replace(/\s+/g, ' ') : `Slide ${idx + 1}`;
+    const num = String(idx + 1).padStart(2, '0');
+    return `<button class="sp-item${idx === cur ? ' active' : ''}" onclick="jumpToSlide(${idx})"><span class="sp-num">${num}</span><span class="sp-title">${label}</span></button>`;
+  }).join('');
+}
+
+function togglePicker(force){
+  const willOpen = typeof force === 'boolean' ? force : !slidePicker.classList.contains('open');
+  if (willOpen) {
+    qaDrawer.classList.remove('open');
+    buildPicker();
+  }
+  slidePicker.classList.toggle('open', willOpen);
+}
+
+function jumpToSlide(idx){
+  togglePicker(false);
+  show(idx);
+  if (document.body.classList.contains('scroll-mode') && slides[idx]) {
+    slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function dismissRotateHint(){ document.body.classList.add('hint-dismissed'); }
 
 function setLang(lang){
   const target = (lang === 'en' && Array.isArray(window.SALAM_EN_SLIDES) && window.SALAM_EN_SLIDES.length === VI_SLIDES.length) ? 'en' : 'vi';
@@ -3577,8 +3763,13 @@ function setLang(lang){
 function toggleLang(){ setLang(curLang === 'vi' ? 'en' : 'vi'); }
 
 function fit(){
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const scrollS = Math.min(1, (vw - (vw <= 768 ? 16 : 32)) / 1280);
+  document.documentElement.style.setProperty('--scroll-s', scrollS);
   if (document.body.classList.contains('scroll-mode')) return;
-  const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  const availH = (vw <= 768 && vh > 500) ? Math.max(200, vh - 68) : vh;
+  const s = Math.min(vw / 1280, availH / 720);
   deck.style.transform = `scale(${s})`;
   stage.style.setProperty('--s', s);
 }
@@ -3587,6 +3778,8 @@ function show(i){
   slides.forEach((s, k) => s.classList.toggle('active', k === cur));
   hudPg.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
   qaText.textContent = slides[cur]?.dataset.qa || '';
+  if (progressFill) progressFill.style.width = `${((cur + 1) / slides.length) * 100}%`;
+  spList?.querySelectorAll('.sp-item').forEach((el, k) => el.classList.toggle('active', k === cur));
 }
 function next(){ show(cur + 1); }
 function prev(){ show(cur - 1); }
@@ -3594,17 +3787,60 @@ function toggleScroll(){
   document.body.classList.toggle('scroll-mode');
   const t = UI_I18N[curLang] || UI_I18N.vi;
   document.getElementById('btn-scroll').textContent = document.body.classList.contains('scroll-mode') ? t.present : t.scroll;
-  if (!document.body.classList.contains('scroll-mode')) fit();
+  fit();
+  if (document.body.classList.contains('scroll-mode') && slides[cur]) {
+    slides[cur].scrollIntoView({ behavior: 'auto', block: 'start' });
+  }
 }
 function toggleFS(){
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
   else document.exitFullscreen?.();
 }
-function toggleQA(){ qaDrawer.classList.toggle('open'); }
+function toggleQA(){
+  slidePicker.classList.remove('open');
+  qaDrawer.classList.toggle('open');
+}
 function openLightbox(src, cap){ lbImg.src = src; lbCap.textContent = cap; lightbox.classList.add('open'); }
 function closeLightbox(){ lightbox.classList.remove('open'); }
 
-window.addEventListener('resize', fit);
+if (!document.documentElement.requestFullscreen) {
+  const fsBtn = document.getElementById('btn-fs');
+  if (fsBtn) fsBtn.style.display = 'none';
+}
+
+/* Touch swipe navigation in presentation mode */
+let touchStartX = 0, touchStartY = 0, touchActive = false;
+stage.addEventListener('touchstart', e => {
+  if (document.body.classList.contains('scroll-mode') || e.touches.length !== 1) { touchActive = false; return; }
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+  touchActive = true;
+}, { passive: true });
+stage.addEventListener('touchend', e => {
+  if (!touchActive || e.changedTouches.length !== 1) return;
+  touchActive = false;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+    if (dx < 0) next();
+    else prev();
+  }
+}, { passive: true });
+
+/* Close popovers when clicking outside */
+document.addEventListener('click', e => {
+  if (slidePicker.classList.contains('open') && !slidePicker.contains(e.target) && e.target !== hudPg) {
+    togglePicker(false);
+  }
+});
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+  fit();
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => applyUiLang(curLang), 120);
+});
+window.addEventListener('orientationchange', () => setTimeout(() => { fit(); applyUiLang(curLang); }, 150));
 window.addEventListener('keydown', e => {
   if (lightbox.classList.contains('open')) { if (e.key === 'Escape') closeLightbox(); return; }
   if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
@@ -3613,7 +3849,7 @@ window.addEventListener('keydown', e => {
   else if (e.key === 's' || e.key === 'S') toggleScroll();
   else if (e.key === 'q' || e.key === 'Q') toggleQA();
   else if (e.key === 'l' || e.key === 'L') toggleLang();
-  else if (e.key === 'Escape') qaDrawer.classList.remove('open');
+  else if (e.key === 'Escape') { qaDrawer.classList.remove('open'); togglePicker(false); }
 });
 
 const urlLang = new URLSearchParams(window.location.search).get('lang');
