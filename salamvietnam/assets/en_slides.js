@@ -64,7 +64,7 @@ window.SALAM_EN_SLIDES = [
         </div>
       </div>
       <div class="s01-foot-r">
-        <span>Press <b>Q</b> for Q&amp;A notes · <b>L</b> switch VI/EN · <b>← / →</b> navigate</span>
+        <span>Press <b>Q</b> for Sources · <b>L</b> switch VI/EN · <b>← / →</b> navigate</span>
         <span class="s01-page-num">01 / 17</span>
       </div>
     </div>
