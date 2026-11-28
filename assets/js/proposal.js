@@ -7,8 +7,11 @@
 (function () {
   'use strict';
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function safeMatch(q) {
+    try { return !!(window.matchMedia && window.matchMedia(q).matches); } catch (e) { return false; }
+  }
+  var reduce = safeMatch('(prefers-reduced-motion: reduce)');
+  var canHover = safeMatch('(hover: hover) and (pointer: fine)');
   // NOTE: the .has-js class is added by a tiny inline script in <head> (before the
   // stylesheet) so reveal targets never flash visible-then-hidden on first paint.
 
@@ -40,7 +43,8 @@
   /* ------------------------------------------------------- 2. STICKY HEADER */
   function initHeader() {
     var header = document.querySelector('.site-header');
-    if (!header) return;
+    if (!header || header.dataset.stickyBound === '1') return;
+    header.dataset.stickyBound = '1';
     var onScroll = function () {
       header.classList.toggle('is--stuck', window.scrollY > 40);
     };
@@ -52,12 +56,58 @@
   function initMobileNav() {
     var toggle = document.querySelector('.nav-toggle');
     var nav = document.getElementById('mobile-nav');
-    if (!toggle || !nav) return;
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is--open');
+    if (!toggle || !nav || toggle.dataset.navBound === '1') return;
+    toggle.dataset.navBound = '1';
+
+    var header = toggle.closest ? toggle.closest('.site-header') : document.querySelector('.site-header');
+    var iconPath = toggle.querySelector('svg path');
+    var BARS_D = 'M3 6h18M3 12h18M3 18h18';
+    var CLOSE_D = 'M6 6l12 12M18 6L6 18';
+
+    function setOpen(nextOpen) {
+      var open = !!nextOpen;
+      nav.classList.toggle('is--open', open);
+      if (header) header.classList.toggle('is--menu-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+      if (iconPath) iconPath.setAttribute('d', open ? CLOSE_D : BARS_D);
+    }
+
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!nav.classList.contains('is--open'));
     });
+
+    nav.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+      if (target.closest('a[href], [data-consultation-open]')) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('is--open')) return;
+      if (header && header.contains(e.target)) return;
+      if (nav.contains(e.target) || toggle.contains(e.target)) return;
+      setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is--open')) {
+        setOpen(false);
+        try { toggle.focus(); } catch (err) {}
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 992 && nav.classList.contains('is--open')) {
+        setOpen(false);
+      }
+    }, { passive: true });
+
+    window.__go4aiMobileNavReady = true;
+    window.__go4aiCloseMobileNav = function () { setOpen(false); };
   }
 
   /* ------------------------------------------------------------ 4. SCROLL BAR */

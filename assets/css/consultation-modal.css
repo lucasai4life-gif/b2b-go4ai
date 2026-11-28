@@ -521,6 +521,12 @@
   .consult-desc {
     font-size: 0.875rem;
   }
+  /* >= 16px prevents iOS Safari forced viewport zoom & horizontal offset on focus */
+  .consult-input,
+  .consult-select,
+  .consult-textarea {
+    font-size: 16px;
+  }
   .consult-submit {
     height: 48px;
     font-size: 0.9375rem;
@@ -534,6 +540,7 @@
   }
   .consult-dialog {
     border-radius: 16px 16px 0 0;
+    max-height: 92vh;
     max-height: 92dvh;
   }
 }

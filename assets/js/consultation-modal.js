@@ -438,6 +438,11 @@
     overlay.dataset.sourceCta  = sourceCta  || (openerEl ? (openerEl.textContent || '').trim() : '');
     overlay.dataset.sourcePage = sourcePage;
 
+    /* Close mobile nav if open so header menu never stays stuck behind modal */
+    if (typeof window.__go4aiCloseMobileNav === 'function') {
+      try { window.__go4aiCloseMobileNav(); } catch (e) {}
+    }
+
     document.body.classList.add('consult-open');
     overlay.classList.add(OPEN_CLASS);
 
@@ -822,8 +827,80 @@
     return keywords.some(function (k) { return text.indexOf(k) !== -1; });
   }
 
+  /* ── Fallback Shared Header & Mobile Nav Binding ───────────────────────
+     Ensures .site-header sticky state and #nav-toggle / #mobile-nav always work
+     on every page that loads consultation-modal.js (which is uncached in _headers),
+     even if proposal.js is omitted or cached. Coordinated via data-nav-bound. */
+  function ensureSharedHeaderNav() {
+    var header = document.querySelector('.site-header');
+    if (header && header.dataset.stickyBound !== '1') {
+      header.dataset.stickyBound = '1';
+      var onScroll = function () {
+        header.classList.toggle('is--stuck', window.scrollY > 40);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('mobile-nav');
+    if (!toggle || !nav || toggle.dataset.navBound === '1') return;
+    toggle.dataset.navBound = '1';
+
+    var iconPath = toggle.querySelector('svg path');
+    var BARS_D = 'M3 6h18M3 12h18M3 18h18';
+    var CLOSE_D = 'M6 6l12 12M18 6L6 18';
+
+    function setOpen(nextOpen) {
+      var open = !!nextOpen;
+      nav.classList.toggle('is--open', open);
+      if (header) header.classList.toggle('is--menu-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+      if (iconPath) iconPath.setAttribute('d', open ? CLOSE_D : BARS_D);
+    }
+
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!nav.classList.contains('is--open'));
+    });
+
+    nav.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+      if (target.closest('a[href], [data-consultation-open]')) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('is--open')) return;
+      if (header && header.contains(e.target)) return;
+      if (nav.contains(e.target) || toggle.contains(e.target)) return;
+      setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is--open')) {
+        setOpen(false);
+        try { toggle.focus(); } catch (err) {}
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 992 && nav.classList.contains('is--open')) {
+        setOpen(false);
+      }
+    }, { passive: true });
+
+    window.__go4aiMobileNavReady = true;
+    window.__go4aiCloseMobileNav = function () { setOpen(false); };
+  }
+
   /* ── Event Delegation on document ───────────────────────────────────── */
   function init() {
+    ensureSharedHeaderNav();
+
     document.addEventListener('click', function (e) {
       /* Walk up to find matching element */
       var el = e.target;

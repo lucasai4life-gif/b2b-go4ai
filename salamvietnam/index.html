@@ -1277,6 +1277,15 @@ body.scroll-mode .slide{
   #lightbox img{max-width:96vw;max-height:76dvh}
 }
 
+@media (max-width: 400px){
+  #hud{max-width:calc(100vw - 8px);padding:3px 4px;gap:2px}
+  #hud button{height:32px;padding:0 6px;font-size:10.5px}
+  #hud #btn-prev,#hud #btn-next{width:28px;font-size:16px}
+  #hud .hud-pg{height:32px;padding:0 4px;font-size:10.5px}
+  #hud button.lang-opt{height:24px;padding:0 5px;font-size:9.5px}
+  #hud .hud-sep{display:none}
+}
+
 @media (max-width: 768px) and (orientation: portrait){
   body:not(.scroll-mode) .slide{
     border-radius:24px;
@@ -4004,16 +4013,27 @@ const siteHeader = document.getElementById('site-header');
 const navToggle = document.getElementById('nav-toggle');
 const mobileNav = document.getElementById('mobile-nav');
 if (navToggle && mobileNav) {
+  const navIconPath = navToggle.querySelector('svg path');
+  const setMobileNav = (open) => {
+    mobileNav.classList.toggle('is--open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+    if (navIconPath) navIconPath.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M3 6h18M3 12h18M3 18h18');
+  };
   navToggle.addEventListener('click', e => {
     e.stopPropagation();
-    const isOpen = mobileNav.classList.toggle('is--open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
+    setMobileNav(!mobileNav.classList.contains('is--open'));
+  });
+  mobileNav.addEventListener('click', e => {
+    if (e.target && e.target.closest && e.target.closest('a[href]')) setMobileNav(false);
   });
   document.addEventListener('click', e => {
     if (mobileNav.classList.contains('is--open') && !siteHeader.contains(e.target)) {
-      mobileNav.classList.remove('is--open');
-      navToggle.setAttribute('aria-expanded', 'false');
+      setMobileNav(false);
     }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mobileNav.classList.contains('is--open')) setMobileNav(false);
   });
 }
 

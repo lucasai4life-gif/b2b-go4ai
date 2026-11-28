@@ -106,7 +106,12 @@
 /* ------------------------------------------------------- 2. RESET / BASE */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+}
 
 body {
   margin: 0;
@@ -118,7 +123,8 @@ body {
   letter-spacing: -0.03em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 img, svg { display: block; max-width: 100%; }
@@ -602,6 +608,20 @@ dl, dd, dt { margin: 0; }
     border: 1px solid rgba(52, 211, 153, 0.3) !important;
     background: rgba(8, 144, 108, 0.12) !important;
     color: #e8f5f0 !important;
+    cursor: pointer !important;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+  }
+  .nav-toggle svg {
+    pointer-events: none;
+  }
+  .nav-toggle[aria-expanded="true"] {
+    background: rgba(8, 144, 108, 0.28) !important;
+    border-color: rgba(52, 211, 153, 0.65) !important;
+    color: #ffffff !important;
   }
   .mobile-nav {
     display: none;
@@ -611,6 +631,11 @@ dl, dd, dt { margin: 0; }
   }
   .mobile-nav.is--open {
     display: block !important;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
   .mobile-nav__list {
     display: flex;

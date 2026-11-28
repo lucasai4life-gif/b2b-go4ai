@@ -22,14 +22,14 @@
 <meta name="twitter:description" content="Theo dõi hoạt động, hội thảo, case study và góc nhìn ứng dụng AI trong công việc từ GO4AI.">
 <meta name="twitter:image" content="https://b2b.go4ai.org/assets/images/activities/SK4.jpg">
 <meta name="theme-color" content="#03100c" data-page-node-id="E3HHxQ8hjHuqt1jAdYF6kQ">
-<link rel="icon" href="assets/images/logos/logo-go4ai-life.png" type="image/png">
+<link rel="icon" href="/assets/images/logos/logo-go4ai-life.png" type="image/png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com" data-page-node-id="VlHgsduamtGBYaBjP6pxKb">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-page-node-id="xeSBctWQDxRIXLtBSJDVJf">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Azeret+Mono:wght@400;500;600;700&display=swap" data-page-node-id="cClfki5TSNveNJUuPr0ktA">
 <script>document.documentElement.classList.add("has-js");</script>
-<link rel="stylesheet" href="assets/css/go4ai.css" data-page-node-id="enguhfNxk4djVQKRR7XWsg">
-<link rel="stylesheet" href="assets/css/consultation-modal.css" data-page-node-id="insRHXbRNKwVIpqLWcufFg">
+<link rel="stylesheet" href="/assets/css/go4ai.css?v=20261128" data-page-node-id="enguhfNxk4djVQKRR7XWsg">
+<link rel="stylesheet" href="/assets/css/consultation-modal.css?v=20261128" data-page-node-id="insRHXbRNKwVIpqLWcufFg">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
 <style>
@@ -636,7 +636,8 @@ html.motion-on .ev-mask__i {
   overflow-y: hidden;
   padding: 6px 0 18px;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
   -webkit-user-select: none;
   user-select: none;
   scrollbar-width: none;
@@ -1021,7 +1022,8 @@ html.motion-on .ev-mask__i {
   overflow-y: hidden;
   padding: 6px 0 20px;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
   -webkit-user-select: none;
   user-select: none;
   scrollbar-width: none;
@@ -1585,6 +1587,11 @@ html.motion-scroll .ev-scroll.is--on {
   .ev-cta { padding: 32px 20px; }
   .ev-cta__tags { gap: 6px; }
   .ev-cta__tag { padding: 4px 9px; font-size: 0.625rem; }
+
+  .activity-modal-overlay { padding: 12px; }
+  .activity-modal-card { max-height: 88vh; max-height: 88dvh; }
+  .activity-modal-media { height: 185px; }
+  .activity-modal-body { padding: 18px 18px 20px; }
 }
 
 @media (max-width: 400px) {
@@ -1620,8 +1627,8 @@ html.motion-scroll .ev-scroll.is--on {
   .featured-insight-card { transition: none; }
 }
 </style>
-<script src="/assets/js/claude-promo.js"></script>
-<link rel="stylesheet" href="/assets/css/claude-promo.css">
+<script src="/assets/js/claude-promo.js?v=20261128"></script>
+<link rel="stylesheet" href="/assets/css/claude-promo.css?v=20261128">
 </head>
 
 <body data-page-node-id="jaMsOQx043YBe3c9qYFGIK">
@@ -1642,7 +1649,7 @@ html.motion-scroll .ev-scroll.is--on {
     <div class="container site-header__inner" data-page-node-id="FTeWuSthxq0iGgUxljrQIC">
 
       <a class="brand" href="/" aria-label="GO4AI LIFE — Trang chủ" data-page-node-id="ZwWEhI8kSNliqDfrUioRQC">
-        <img src="assets/images/logos/logo-go4ai-life.png" alt="GO4AI LIFE" class="brand__logo-img" width="36" height="48" data-page-node-id="CkHJCNizHvqoq82WMqTOOE">
+        <img src="/assets/images/logos/logo-go4ai-life.png" alt="GO4AI LIFE" class="brand__logo-img" width="36" height="48" data-page-node-id="CkHJCNizHvqoq82WMqTOOE">
       </a>
 
       <nav class="site-nav" aria-label="Điều hướng chính" data-page-node-id="Z7hHLO8sHDWL2uaABvEAn5">
@@ -1781,7 +1788,7 @@ html.motion-scroll .ev-scroll.is--on {
                   <span class="ev-poster__tick ev-poster__tick--br" aria-hidden="true" data-page-node-id="s4G3dHyPxhHurv1UQfFtCc"></span>
 
                   <img class="ev-poster__img ev-poster__img--portrait"
-                       src="assets/images/lucas-dang.jpg"
+                       src="/assets/images/lucas-dang.jpg"
                        alt="Lucas Đặng — diễn giả hội thảo Claude, 30/10/2026"
                        width="850" height="1024" decoding="async" data-page-node-id="iAFRF0fEXq2P0UUX1acxZK">
 
@@ -1864,7 +1871,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true">01</span>
               <div class="ev-card__media">
                 <span class="ev-card__status">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/news/go4ai-1-nam-card.jpg" alt="GO4AI – Hành trình 1 năm kiến tạo giá trị AI và kết nối quốc tế" width="836" height="522" loading="lazy" decoding="async">
+                <img class="ev-card__img" src="/assets/images/news/go4ai-1-nam-card.jpg" alt="GO4AI – Hành trình 1 năm kiến tạo giá trị AI và kết nối quốc tế" width="836" height="522" loading="lazy" decoding="async">
               </div>
               <div class="ev-card__body">
                 <div class="ev-card__meta">
@@ -1892,7 +1899,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="cdqoGJkHIWrBCQE5F4WF8P">02</span>
               <div class="ev-card__media" data-page-node-id="GAbRdkVGl1GBij6Fc7KxZu">
                 <span class="ev-card__status" data-page-node-id="B24zkS3hblD1PTHEqa57oa">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK-thinksmart.jpg" alt="GO4AI ký kết hợp tác cùng ThinkSmart" width="1280" height="1066" loading="lazy" decoding="async" data-page-node-id="NNRN00lM9lOVQlePNLpUHB">
+                <img class="ev-card__img" src="/assets/images/activities/SK-thinksmart.jpg" alt="GO4AI ký kết hợp tác cùng ThinkSmart" width="1280" height="1066" loading="lazy" decoding="async" data-page-node-id="NNRN00lM9lOVQlePNLpUHB">
               </div>
               <div class="ev-card__body" data-page-node-id="rJE5d9FMAMvspnPqinQx7B">
                 <div class="ev-card__meta" data-page-node-id="nWgYpDSWrQFPxnqQ0qbbuq">
@@ -1920,7 +1927,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="EcvmEIrm1AsKPsMe8M6E7D">03</span>
               <div class="ev-card__media" data-page-node-id="WCX077EtmbWusmDCUOzAIs">
                 <span class="ev-card__status" data-page-node-id="GKNGcNz2caG0I6sp5pqJsJ">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK2.jpg" alt="Workshop Trường Đại học FPT — Tiếng Trung thời AI" width="2560" height="1402" loading="lazy" decoding="async" data-page-node-id="rz9ChRzNndZetNsnGujmXR">
+                <img class="ev-card__img" src="/assets/images/activities/SK2.jpg" alt="Workshop Trường Đại học FPT — Tiếng Trung thời AI" width="2560" height="1402" loading="lazy" decoding="async" data-page-node-id="rz9ChRzNndZetNsnGujmXR">
               </div>
               <div class="ev-card__body" data-page-node-id="4wBZGRWoYTCWZKRExDBvm6">
                 <div class="ev-card__meta" data-page-node-id="O2tYcQkonjZUaRHtWnUt8w">
@@ -1948,7 +1955,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="zuZyPU5vDbs75pBwNqrinn">04</span>
               <div class="ev-card__media" data-page-node-id="Dw4Ai7ym7s3EDOQWV6jcOD">
                 <span class="ev-card__status" data-page-node-id="vir8zUrX5LuXnpuRgcPxG0">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK3.jpg" alt="GO4AI ký kết hợp tác cùng FPT Polytechnic" width="2558" height="1942" loading="lazy" decoding="async" data-page-node-id="BQlGgRz2vI023oBjOPoRZq">
+                <img class="ev-card__img" src="/assets/images/activities/SK3.jpg" alt="GO4AI ký kết hợp tác cùng FPT Polytechnic" width="2558" height="1942" loading="lazy" decoding="async" data-page-node-id="BQlGgRz2vI023oBjOPoRZq">
               </div>
               <div class="ev-card__body" data-page-node-id="zrE3mtJ4XWNZVR1XT0PK4V">
                 <div class="ev-card__meta" data-page-node-id="XSVpzrw9kuVsGRqfPwH3yk">
@@ -1976,7 +1983,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="KXPHa1U1GMD6gojFEfFmcz">05</span>
               <div class="ev-card__media" data-page-node-id="vXWYH7R2vTDfgy62weGUxQ">
                 <span class="ev-card__status" data-page-node-id="MJZWlubEMxCvocZLL0FiWH">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK1.jpg" alt="Workshop Cao đẳng FPT Polytechnic — Ngôn ngữ Trung thời AI" width="2560" height="1706" loading="lazy" decoding="async" data-page-node-id="N1qvRaewi38cphewuKXB9k">
+                <img class="ev-card__img" src="/assets/images/activities/SK1.jpg" alt="Workshop Cao đẳng FPT Polytechnic — Ngôn ngữ Trung thời AI" width="2560" height="1706" loading="lazy" decoding="async" data-page-node-id="N1qvRaewi38cphewuKXB9k">
               </div>
               <div class="ev-card__body" data-page-node-id="Gh7qRy8qwwvyQKg95HT4fM">
                 <div class="ev-card__meta" data-page-node-id="Ns2yYZPDCnrtgIkFx9hEl9">
@@ -2004,7 +2011,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="q9o7oLTg61WPlfO5Cv3x9z">06</span>
               <div class="ev-card__media" data-page-node-id="b7xHbPy9cOiYKZS3vPs1fN">
                 <span class="ev-card__status" data-page-node-id="18x4gSXgK9GE9nuoKOnhNb">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK4.jpg" alt="GO4AI ký kết hợp tác cùng Trường Đại học Hoa Sen" width="2560" height="1440" loading="lazy" decoding="async" data-page-node-id="Bf2hnB453Kw82zHk6fZtbt">
+                <img class="ev-card__img" src="/assets/images/activities/SK4.jpg" alt="GO4AI ký kết hợp tác cùng Trường Đại học Hoa Sen" width="2560" height="1440" loading="lazy" decoding="async" data-page-node-id="Bf2hnB453Kw82zHk6fZtbt">
               </div>
               <div class="ev-card__body" data-page-node-id="in58GuRgourLfqyMTZFlrQ">
                 <div class="ev-card__meta" data-page-node-id="46ImHC1sRpu3nD9ErDmDgr">
@@ -2032,7 +2039,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="e1j7voZXkooLLkm9JZQIFz">07</span>
               <div class="ev-card__media" data-page-node-id="gaBG0xnwFxHQwxvz9Qbr7f">
                 <span class="ev-card__status" data-page-node-id="DM6corl0eBpeEmJG7PilB9">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK5.jpg" alt="GO4AI ký kết hợp tác cùng Cao đẳng CTIM" width="2560" height="2050" loading="lazy" decoding="async" data-page-node-id="A0YR6FLHXgPn08uGXGbToK">
+                <img class="ev-card__img" src="/assets/images/activities/SK5.jpg" alt="GO4AI ký kết hợp tác cùng Cao đẳng CTIM" width="2560" height="2050" loading="lazy" decoding="async" data-page-node-id="A0YR6FLHXgPn08uGXGbToK">
               </div>
               <div class="ev-card__body" data-page-node-id="jOEqAmIh7YPyhCEkE9wxQ6">
                 <div class="ev-card__meta" data-page-node-id="4MOWHMnu0WJn1HBXyWocLA">
@@ -2060,7 +2067,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="Jy66n9y6MjDV3pv4NP632K">08</span>
               <div class="ev-card__media" data-page-node-id="EkTglBSRaklIuP4pNRq8mZ">
                 <span class="ev-card__status" data-page-node-id="HpBsia9MkmO3jkTD1tOZOz">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK6.jpg" alt="Workshop Cao đẳng CTIM — Định hướng nghề nghiệp thời AI" width="2560" height="1920" loading="lazy" decoding="async" data-page-node-id="74Xu3dKzBTNA35Qr62KjJh">
+                <img class="ev-card__img" src="/assets/images/activities/SK6.jpg" alt="Workshop Cao đẳng CTIM — Định hướng nghề nghiệp thời AI" width="2560" height="1920" loading="lazy" decoding="async" data-page-node-id="74Xu3dKzBTNA35Qr62KjJh">
               </div>
               <div class="ev-card__body" data-page-node-id="gjCjv1x98oCc8gjAAoOzJx">
                 <div class="ev-card__meta" data-page-node-id="jotpUIXlsVzLnIIcFP3EWe">
@@ -2088,7 +2095,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="JsUZrHg5qgGZPfyf3IQ2ww">09</span>
               <div class="ev-card__media" data-page-node-id="KUPvKzna6sBb6FkWpyPq1q">
                 <span class="ev-card__status" data-page-node-id="QXA9mKzXOWc2Eli5Ia5KCn">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK13.jpg" alt="GO4AI đồng hành CTIM Career Tour – THPT Đa Phước" width="2560" height="2108" loading="lazy" decoding="async" data-page-node-id="gf98FBMAMNRT6KKvN04u2d">
+                <img class="ev-card__img" src="/assets/images/activities/SK13.jpg" alt="GO4AI đồng hành CTIM Career Tour – THPT Đa Phước" width="2560" height="2108" loading="lazy" decoding="async" data-page-node-id="gf98FBMAMNRT6KKvN04u2d">
               </div>
               <div class="ev-card__body" data-page-node-id="BBPcrm6urg2BZCBf5vCLbG">
                 <div class="ev-card__meta" data-page-node-id="Yb5m7vIqMfdnCIjMsFvLnM">
@@ -2116,7 +2123,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="Gl01ao81EpkUU1iMvaVHDE">10</span>
               <div class="ev-card__media" data-page-node-id="jvnxY8DFAkEmSEeDP23YCc">
                 <span class="ev-card__status" data-page-node-id="xkTibcopgKD358G992t7ro">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK7.jpg" alt="Workshop Cao đẳng Bến Tre — CV &amp; Năng lực cá nhân thời AI" width="2560" height="1540" loading="lazy" decoding="async" data-page-node-id="B9cAZ2AxBrxpTy62lL8mvH">
+                <img class="ev-card__img" src="/assets/images/activities/SK7.jpg" alt="Workshop Cao đẳng Bến Tre — CV &amp; Năng lực cá nhân thời AI" width="2560" height="1540" loading="lazy" decoding="async" data-page-node-id="B9cAZ2AxBrxpTy62lL8mvH">
               </div>
               <div class="ev-card__body" data-page-node-id="5qlgO3FnvPvqbMi17E433G">
                 <div class="ev-card__meta" data-page-node-id="4o2jk7U2xMr0nXiWa33SAk">
@@ -2144,7 +2151,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="waacFOTIqFqTub4nD0iUK4">11</span>
               <div class="ev-card__media" data-page-node-id="VPofCDphbwRPjiKCezafnN">
                 <span class="ev-card__status" data-page-node-id="oBbggbomgJcsNtXwBOKo9d">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK8.jpg" alt="Workshop Cao đẳng Đồng Khởi — Sinh viên AI-ready" width="2560" height="1920" loading="lazy" decoding="async" data-page-node-id="Q5gd0dDxzXi8CPmLIiyF4P">
+                <img class="ev-card__img" src="/assets/images/activities/SK8.jpg" alt="Workshop Cao đẳng Đồng Khởi — Sinh viên AI-ready" width="2560" height="1920" loading="lazy" decoding="async" data-page-node-id="Q5gd0dDxzXi8CPmLIiyF4P">
               </div>
               <div class="ev-card__body" data-page-node-id="tyfG9MIFoLH1AtcPFI92hX">
                 <div class="ev-card__meta" data-page-node-id="OwDupJol8kbAwntzGGoSED">
@@ -2172,7 +2179,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="TnAzSUr99XUp2gn7BsfGZh">12</span>
               <div class="ev-card__media" data-page-node-id="8jRAuq2Gf7SpApsDUNVaBv">
                 <span class="ev-card__status" data-page-node-id="273IcAhZwJwEVCDANVOqvF">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK9.jpg" alt="Workshop THPT Tán Kế — Chọn nghề thông minh thời AI" width="2560" height="1920" loading="lazy" decoding="async" data-page-node-id="jv8Cv82kuZiQTWtLDpG08P">
+                <img class="ev-card__img" src="/assets/images/activities/SK9.jpg" alt="Workshop THPT Tán Kế — Chọn nghề thông minh thời AI" width="2560" height="1920" loading="lazy" decoding="async" data-page-node-id="jv8Cv82kuZiQTWtLDpG08P">
               </div>
               <div class="ev-card__body" data-page-node-id="4ZxPYlr7rAJiBhDFSbeXcy">
                 <div class="ev-card__meta" data-page-node-id="rWDIAWsnEgYXXavnFegptp">
@@ -2200,7 +2207,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="H3lG6OA9aDo9ExMA0z4QRL">13</span>
               <div class="ev-card__media" data-page-node-id="lOqplbYMhYZjS4mgE894av">
                 <span class="ev-card__status" data-page-node-id="62f4p9zEgPcePrQPVH0mlv">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/workshop-thpt-su-nguyet-anh.jpg" alt="Workshop THPT Sư Nguyệt Anh — Hiểu mình, chọn nghề thông minh thời AI" width="1024" height="768" loading="lazy" decoding="async" data-page-node-id="KRrRike4RzgYDGskmlh8yH">
+                <img class="ev-card__img" src="/assets/images/activities/workshop-thpt-su-nguyet-anh.jpg" alt="Workshop THPT Sư Nguyệt Anh — Hiểu mình, chọn nghề thông minh thời AI" width="1024" height="768" loading="lazy" decoding="async" data-page-node-id="KRrRike4RzgYDGskmlh8yH">
               </div>
               <div class="ev-card__body" data-page-node-id="MBKmGEm2sdXYKbymbrJ2aW">
                 <div class="ev-card__meta" data-page-node-id="aNUFNHeX8Il7zFfyaek7EE">
@@ -2228,7 +2235,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="UBHLBhhbXAmbehnVftqT9G">14</span>
               <div class="ev-card__media" data-page-node-id="2vXDsf0EnY0UjlffbZ6P3Y">
                 <span class="ev-card__status" data-page-node-id="atkr0vAKqEWR1LlMaY5Itx">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK11.jpg" alt="Workshop THPT Phan Ngọc Tòng — Bản đồ nghề nghiệp thời AI 4.0" width="2560" height="1920" loading="lazy" decoding="async" data-page-node-id="5gnohfoBDoFLLToV5jWgXQ">
+                <img class="ev-card__img" src="/assets/images/activities/SK11.jpg" alt="Workshop THPT Phan Ngọc Tòng — Bản đồ nghề nghiệp thời AI 4.0" width="2560" height="1920" loading="lazy" decoding="async" data-page-node-id="5gnohfoBDoFLLToV5jWgXQ">
               </div>
               <div class="ev-card__body" data-page-node-id="7mBmzw9TIA51p3B0NRT2gr">
                 <div class="ev-card__meta" data-page-node-id="mcoMl9r3K7VIQ3tovpHPNh">
@@ -2256,7 +2263,7 @@ html.motion-scroll .ev-scroll.is--on {
               <span class="ev-card__index" aria-hidden="true" data-page-node-id="EVZNF8WdhuyIPEJAnHRqlp">15</span>
               <div class="ev-card__media" data-page-node-id="dBvXTGJvtxwWfJkfE6fIQc">
                 <span class="ev-card__status" data-page-node-id="tArqkqMlc7Hc6KF0RNhC2y">Đã diễn ra</span>
-                <img class="ev-card__img" src="assets/images/activities/SK12.jpg" alt="Workshop THPT Phan Liêm — Chọn ngành chọn trường thông minh thời AI" width="2560" height="1920" loading="lazy" decoding="async" data-page-node-id="52jFpCwKAye7B3HaWxVcER">
+                <img class="ev-card__img" src="/assets/images/activities/SK12.jpg" alt="Workshop THPT Phan Liêm — Chọn ngành chọn trường thông minh thời AI" width="2560" height="1920" loading="lazy" decoding="async" data-page-node-id="52jFpCwKAye7B3HaWxVcER">
               </div>
               <div class="ev-card__body" data-page-node-id="ivx1YOQHT9ZPQ2uNJddfRl">
                 <div class="ev-card__meta" data-page-node-id="SjGn7bg4KqF4soLVYqK9bF">
@@ -2314,7 +2321,7 @@ html.motion-scroll .ev-scroll.is--on {
             <div class="featured-insight-card__media" data-page-node-id="2M6xuzBQfIRZMmW0jqxKoV">
               <span class="featured-insight-card__badge" data-page-node-id="VzV3caWycduQjSNm0GIdRI">Featured Insight</span>
               <img class="featured-insight-card__img"
-                   src="assets/images/insights/featured-khi-nao-nen-xay-agent.jpg"
+                   src="/assets/images/insights/featured-khi-nao-nen-xay-agent.jpg"
                    alt="Khi nào nên xây Agent? 4 tiêu chí để quyết định đúng"
                    width="1600" height="1000" loading="lazy" decoding="async"
                    data-page-node-id="tTA1UGwy0Hxp2TtJIHUplV">
@@ -2523,7 +2530,7 @@ html.motion-scroll .ev-scroll.is--on {
       <!-- CỘT 1 — GO4AI -->
       <div class="go4ai-footer-col--brand" data-page-node-id="Y0wlOCW98XuOUqHIPpjOGS">
         <a href="/" class="go4ai-footer-logo-link" aria-label="GO4AI LIFE — Trang chủ" data-page-node-id="xsaTxloO8qf4VMHE2UDqji">
-          <img src="assets/images/logos/logo-go4ai-life.png" alt="GO4AI LIFE" class="go4ai-footer-logo-img" width="78" height="104" data-page-node-id="ES01BNzMC3H7Jo6RNURIEW">
+          <img src="/assets/images/logos/logo-go4ai-life.png" alt="GO4AI LIFE" class="go4ai-footer-logo-img" width="78" height="104" data-page-node-id="ES01BNzMC3H7Jo6RNURIEW">
         </a>
         <p class="go4ai-footer-tagline" data-page-node-id="8MnCaNUtvo4uUTX1XgdB5t">Tư vấn, triển khai và đào tạo AI<br data-page-node-id="Az2qJKhW7KdgkQdUuu8Vg2">cho doanh nghiệp và tổ chức.</p>
         <ul class="go4ai-footer-social" aria-label="Mạng xã hội" data-page-node-id="b3AO4LzV1Q6hBy1CtGeEtp">
@@ -2629,8 +2636,8 @@ html.motion-scroll .ev-scroll.is--on {
   </div>
 </footer>
 
-<script src="assets/js/proposal.js"></script>
-<script src="assets/js/consultation-modal.js?v=20260926-leads2"></script>
+<script src="/assets/js/proposal.js?v=20261128"></script>
+<script src="/assets/js/consultation-modal.js?v=20261128"></script>
 <script>
 /* ============================================================================
    TIN TỨC & SỰ KIỆN — page interaction layer
@@ -2851,7 +2858,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Hợp tác • Chuẩn hóa năng lực AI",
       title: "GO4AI ký kết hợp tác cùng ThinkSmart — Chuẩn hóa năng lực AI cho doanh nghiệp công nghệ",
       desc: "Ngày 20/03/2026, GO4AI chính thức ký kết thỏa thuận hợp tác chiến lược cùng ThinkSmart – doanh nghiệp công nghệ hoạt động trong lĩnh vực ô tô và chế tạo, với thế mạnh về thiết kế, mô phỏng và chế tạo mẫu. Thỏa thuận mở ra hành trình đồng hành giữa hai bên trong việc chuẩn hóa năng lực AI và thúc đẩy ứng dụng AI vào vận hành doanh nghiệp một cách bài bản, thực tiễn.\n\nTrong khuôn khổ hợp tác, GO4AI sẽ đồng hành cùng ThinkSmart triển khai AI vào các hoạt động nghiên cứu, phân tích và kỹ thuật, hướng tới xây dựng văn hóa AI-First trong toàn doanh nghiệp. Đồng thời, hệ thống AI Passport sẽ được áp dụng nhằm chuẩn hóa khung năng lực nhân sự, hỗ trợ xây dựng lộ trình đào tạo phù hợp và tạo ra ngôn ngữ chung về AI giữa các phòng ban. Bên cạnh đó, hai bên cũng phối hợp phát triển kênh tuyển dụng ưu tiên dành cho các ứng viên sở hữu chứng chỉ AI Passport, góp phần xây dựng nguồn nhân lực có năng lực thực chiến và sẵn sàng thích ứng ngay với môi trường làm việc.\n\nLễ ký kết đánh dấu cam kết hợp tác chiến lược giữa GO4AI và ThinkSmart trong việc triển khai các giải pháp AI có tính ứng dụng cao, đo lường được bằng hiệu quả thực tế, đồng thời góp phần tạo ra mô hình chuyển đổi AI tiêu biểu cho doanh nghiệp Việt Nam trong kỷ nguyên số.",
-      img: "assets/images/activities/SK-thinksmart.jpg",
+      img: "/assets/images/activities/SK-thinksmart.jpg",
       alt: "GO4AI ký kết hợp tác cùng ThinkSmart"
     },
     "WS-DH-FPT": {
@@ -2859,7 +2866,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Đồng tổ chức • Tiếng Trung thời AI",
       title: "Workshop Trường Đại học FPT — Tiếng Trung thời AI: Học nhanh, định hướng đúng",
       desc: "GO4AI đồng hành cùng Trường Đại học FPT trong workshop “Tiếng Trung thời AI - Học nhanh, định hướng đúng”.\n\nChương trình tập trung làm rõ việc ứng dụng AI đúng cách trong học tập, giúp sinh viên học đúng mục tiêu và nâng cao khả năng sử dụng tiếng Trung trong thực tế.\n\nThông qua các công cụ AI hỗ trợ học ngoại ngữ, sinh viên được định hướng phương pháp học hiệu quả và phù hợp với năng lực cá nhân.\n\nBên cạnh đó, GO4AI chia sẻ góc nhìn về việc kết hợp ngoại ngữ và kỹ năng AI nhằm mở rộng cơ hội học tập và nghề nghiệp trong tương lai.\n\nGO4AI trân trọng cảm ơn Trường Đại học FPT đã đồng hành và hỗ trợ để chương trình diễn ra thành công tốt đẹp.",
-      img: "assets/images/activities/SK2.jpg",
+      img: "/assets/images/activities/SK2.jpg",
       alt: "Workshop Trường Đại học FPT"
     },
     "MOU-CD-FPT": {
@@ -2867,7 +2874,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Hợp tác • Work Based Learning",
       title: "GO4AI ký kết hợp tác cùng FPT Polytechnic — Work Based Learning: Học từ công việc thực tế",
       desc: "Sáng 12/12, GO4AI chính thức ký kết thoả thuận hợp tác cùng Cao đẳng FPT Polytechnic.\n\nThoả thuận mở ra hành trình đồng hành sinh viên theo mô hình Work Based Learning – học từ công việc thực tế, phát triển từ dự án thật và được hướng dẫn bởi mentor doanh nghiệp.\n\nTrong khuôn khổ hợp tác, GO4AI triển khai đào tạo AI ứng dụng thực chiến, giúp sinh viên hiểu đúng, làm được và sẵn sàng áp dụng vào công việc.\n\nBên cạnh đó, sinh viên có năng lực sẽ được kết nối cơ hội thực tập và tuyển dụng, từng bước tiếp cận môi trường làm việc chuyên nghiệp.\n\nLễ ký kết đánh dấu cam kết hợp tác dài hạn nhằm tạo ra giá trị thực chất cho sinh viên trong kỷ nguyên AI.",
-      img: "assets/images/activities/SK3.jpg",
+      img: "/assets/images/activities/SK3.jpg",
       alt: "GO4AI ký kết hợp tác cùng FPT Polytechnic"
     },
     "WS-CD-FPT": {
@@ -2875,7 +2882,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Đồng tổ chức • Ngôn ngữ Trung",
       title: "Workshop Cao đẳng FPT Polytechnic — Ngôn ngữ Trung: Tấm hộ chiếu nghề nghiệp thế hệ mới",
       desc: "GO4AI đồng hành cùng Cao đẳng FPT Polytechnic tổ chức workshop “Ngôn ngữ Trung – Tấm hộ chiếu nghề nghiệp của thế hệ toàn cầu mới”.\n\nChương trình tập trung hướng dẫn sinh viên ứng dụng AI vào học tiếng Trung, giúp cải thiện phát âm, ghi nhớ từ vựng và nâng cao kỹ năng giao tiếp.\n\nThông qua các công cụ AI thông minh, sinh viên được cá nhân hoá lộ trình học, rút ngắn thời gian tiếp cận ngoại ngữ.\n\nBên cạnh đó, GO4AI giới thiệu các giải pháp AI trong học tập, khởi nghiệp và trải nghiệm du lịch thông minh.\n\nGO4AI trân trọng cảm ơn Cao Đẳng FPT Polytechnic đã đồng hành và hỗ trợ để chương trình diễn ra thành công tốt đẹp.",
-      img: "assets/images/activities/SK1.jpg",
+      img: "/assets/images/activities/SK1.jpg",
       alt: "Workshop Cao đẳng FPT Polytechnic"
     },
     "MOU-HSU": {
@@ -2883,7 +2890,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Hợp tác • AI & Chuyển đổi số",
       title: "GO4AI ký kết hợp tác cùng Trường Đại học Hoa Sen — AI & Chuyển đổi số",
       desc: "Sáng 29/01, GO4AI chính thức ký kết thỏa thuận hợp tác cùng Trường Đại học Hoa Sen, đánh dấu bước tiến trong việc kết nối giáo dục đại học với thực tiễn doanh nghiệp trong lĩnh vực AI và chuyển đổi số.\n\nThông qua hợp tác, hai bên cùng xây dựng và triển khai các chương trình đào tạo, tư vấn và ứng dụng AI bám sát nhu cầu thực tế của doanh nghiệp.\n\nChuỗi workshop, seminar và talkshow chuyên sâu về AI, dữ liệu và xu hướng công nghệ mới được tổ chức nhằm nâng cao kiến thức và tư duy công nghệ cho sinh viên.\n\nBên cạnh đó, sinh viên có cơ hội kết nối doanh nghiệp, tham gia thực tập và trải nghiệm thực tế, từ đó định hướng nghề nghiệp sớm và rõ ràng hơn.\n\nGO4AI kỳ vọng cùng Trường Đại học Hoa Sen góp phần đào tạo thế hệ sinh viên tự tin, linh hoạt và sẵn sàng thích ứng trong kỷ nguyên công nghệ số.",
-      img: "assets/images/activities/SK4.jpg",
+      img: "/assets/images/activities/SK4.jpg",
       alt: "GO4AI ký kết hợp tác cùng Trường Đại học Hoa Sen"
     },
     "MOU-CTIM": {
@@ -2891,7 +2898,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Hợp tác • Đào tạo AI & Công nghệ số",
       title: "GO4AI ký kết hợp tác cùng Cao đẳng CTIM — Đào tạo AI & Công nghệ số",
       desc: "Sáng 08/01, GO4AI chính thức ký kết thỏa thuận hợp tác cùng Trường Cao đẳng CTIM, mở ra giai đoạn hợp tác chiến lược trong đào tạo AI và công nghệ số.\n\nHợp tác hướng tới việc triển khai các chương trình đào tạo, tư vấn và chuyển giao công nghệ AI gắn liền với nhu cầu thực tế của doanh nghiệp.\n\nSong song đó, hai bên phối hợp tổ chức workshop, seminar và hội thảo chuyên đề về AI, dữ liệu và chuyển đổi số cho sinh viên.\n\nSinh viên Cao đẳng CTIM có cơ hội kết nối doanh nghiệp, tham gia thực tập thực tế và được định hướng nghề nghiệp sớm.\n\nGO4AI kỳ vọng cùng Cao đẳng CTIM trang bị cho sinh viên tư duy số, năng lực công nghệ và khả năng cạnh tranh, sẵn sàng bước vào thị trường lao động trong kỷ nguyên AI.",
-      img: "assets/images/activities/SK5.jpg",
+      img: "/assets/images/activities/SK5.jpg",
       alt: "GO4AI ký kết hợp tác cùng Cao đẳng CTIM"
     },
     "WS-CTIM": {
@@ -2899,7 +2906,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Đồng tổ chức • Định hướng nghề nghiệp thời AI",
       title: "Workshop Cao đẳng CTIM — Định hướng nghề nghiệp thời AI",
       desc: "GO4AI phối hợp cùng Trường Cao đẳng CTIM tổ chức workshop “Định hướng nghề nghiệp thời AI” dành cho sinh viên đang theo học tại trường.\n\nChương trình mang đến góc nhìn tổng quan và thực tế về sự thay đổi của thị trường lao động trong bối cảnh trí tuệ nhân tạo phát triển mạnh mẽ.\n\nThông qua chia sẻ từ chuyên gia, sinh viên hiểu rõ hơn vai trò của AI trong học tập và công việc, đồng thời nhận diện các cơ hội và thách thức nghề nghiệp trong tương lai.\n\nTừ đó, sinh viên từng bước hình thành tư duy nghề nghiệp phù hợp với xu thế công nghệ mới.\n\nGO4AI tin rằng AI không thay thế con người, mà là công cụ giúp những ai chuẩn bị sớm tạo ra lợi thế cạnh tranh bền vững.",
-      img: "assets/images/activities/SK6.jpg",
+      img: "/assets/images/activities/SK6.jpg",
       alt: "Workshop Cao đẳng CTIM"
     },
     "CTIM-CAREER-TOUR": {
@@ -2907,7 +2914,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Hướng nghiệp • Doanh nghiệp cần gì ở người trẻ?",
       title: "GO4AI đồng hành CTIM Career Tour tại THPT Đa Phước — \"Doanh nghiệp cần gì ở người trẻ?\"",
       desc: "GO4AI vinh dự tham gia chương trình CTIM Career Tour với chủ đề “Doanh nghiệp cần gì ở người trẻ?” tại Trường THPT Đa Phước.\n\nChương trình kết nối trực tiếp giữa doanh nghiệp và học sinh THPT, mang đến góc nhìn thực tế về vai trò của AI và công nghệ trong thị trường lao động hiện nay.\n\nTại sự kiện, đại diện GO4AI chia sẻ về nhu cầu nhân lực trong kỷ nguyên AI, những kỹ năng công nghệ và tư duy số mà doanh nghiệp đang tìm kiếm ở người trẻ.\n\nThông qua chương trình, học sinh được định hướng lựa chọn ngành nghề phù hợp với năng lực, đồng thời chuẩn bị sớm kỹ năng để thích ứng với sự phát triển của AI.\n\nGO4AI trân trọng cảm ơn Trường Cao đẳng CTIM, Trường THPT Đa Phước và Ban Tổ chức đã đồng hành tạo nên một chương trình hướng nghiệp ý nghĩa và thiết thực.",
-      img: "assets/images/activities/SK13.jpg",
+      img: "/assets/images/activities/SK13.jpg",
       alt: "GO4AI đồng hành CTIM Career Tour – THPT Đa Phước"
     },
     "WS-CD-BT": {
@@ -2915,7 +2922,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Đồng tổ chức • CV & Năng lực cá nhân thời AI",
       title: "Workshop Cao đẳng Bến Tre — Xây dựng CV & Năng lực cá nhân cho sinh viên thời AI",
       desc: "GO4AI phối hợp cùng trường Cao Đẳng Bến Tre tổ chức workshop “Xây dựng CV và năng lực cá nhân cho sinh viên thời AI”, dành cho sinh viên đang chuẩn bị bước vào thị trường lao động.\n\nChương trình tập trung hướng dẫn sinh viên xây dựng CV hiệu quả, thể hiện rõ năng lực cá nhân và khả năng ứng dụng AI trong học tập, công việc.\n\nThông qua các chia sẻ thực tiễn, sinh viên được định hướng cách phát triển kỹ năng, tư duy nghề nghiệp phù hợp với yêu cầu của doanh nghiệp trong thời đại AI.\n\nBên cạnh đó, GO4AI giới thiệu cách ứng dụng AI để nâng cao hiệu suất học tập và chuẩn hành trang nghề nghiệp.\n\nWorkshop góp phần giúp sinh viên tự tin định vị bản thân, sẵn sàng thích ứng và cạnh tranh trong môi trường làm việc hiện đại.",
-      img: "assets/images/activities/SK7.jpg",
+      img: "/assets/images/activities/SK7.jpg",
       alt: "Workshop Cao đẳng Bến Tre"
     },
     "WS-CD-DK": {
@@ -2923,7 +2930,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Đồng tổ chức • Sinh viên AI-ready",
       title: "Workshop Cao đẳng Đồng Khởi — Sinh viên AI-ready: Hành trang trước khi ra trường",
       desc: "GO4AI phối hợp cùng trường Cao Đẳng Đồng Khởi tổ chức workshop “Sinh viên AI-ready: Hành trang trước khi ra trường”, dành cho sinh viên sắp tốt nghiệp.\n\nChương trình tập trung trang bị cho sinh viên tư duy AI-ready, giúp hiểu đúng về vai trò của AI trong học tập và công việc.\n\nThông qua các chia sẻ thực tiễn, sinh viên được định hướng kỹ năng cần thiết trước khi ra trường, từ năng lực cá nhân đến khả năng ứng dụng công nghệ.\n\nGO4AI giới thiệu các giải pháp ứng dụng AI để học tập hiệu quả, nâng cao hiệu suất và chuẩn bị nghề nghiệp.\n\nWorkshop góp phần giúp sinh viên tự tin bước vào thị trường lao động, sẵn sàng thích ứng với yêu cầu của kỷ nguyên AI.",
-      img: "assets/images/activities/SK8.jpg",
+      img: "/assets/images/activities/SK8.jpg",
       alt: "Workshop Cao đẳng Đồng Khởi"
     },
     "WS-THPT-TK": {
@@ -2931,7 +2938,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Đồng hành • Chọn nghề thông minh thời AI",
       title: "Workshop THPT Tán Kế — Chọn nghề thông minh thời AI",
       desc: "GO4AI đồng hành cùng trường THPT Tán Kế tổ chức workshop “Chọn nghề thông minh thời AI”, dành cho học sinh đang trong giai đoạn định hướng tương lai.\n\nChương trình giúp học sinh hiểu rõ vai trò của AI trong học tập và định hướng nghề nghiệp, từ đó lựa chọn ngành nghề phù hợp với năng lực cá nhân.\n\nThông qua các chia sẻ gần gũi và thực tế, học sinh được khuyến khích chọn nghề theo thế mạnh, không chạy theo áp lực xu hướng.\n\nGO4AI đồng thời giới thiệu cách ứng dụng AI để khám phá bản thân, phát triển kỹ năng và chuẩn bị sớm cho tương lai.\n\nWorkshop góp phần giúp học sinh tự tin đưa ra quyết định nghề nghiệp trong bối cảnh công nghệ và thị trường lao động không ngừng thay đổi.",
-      img: "assets/images/activities/SK9.jpg",
+      img: "/assets/images/activities/SK9.jpg",
       alt: "Workshop THPT Tán Kế"
     },
     "WS-THPT-SNA": {
@@ -2939,7 +2946,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Đồng hành • Hiểu mình – Chọn nghề thông minh",
       title: "Workshop THPT Sư Nguyệt Anh — Hiểu mình, chọn nghề thông minh thời AI",
       desc: "GO4AI đồng hành THPT Sư Nguyệt Anh tổ chức workshop “Hiểu mình – Chọn nghề thông minh thời AI”, dành cho học sinh đang trong giai đoạn định hướng nghề nghiệp.\n\nChương trình giúp học sinh nhận diện điểm mạnh, năng lực cá nhân và hiểu rõ tác động của AI đến học tập cũng như thị trường lao động.\n\nThông qua các chia sẻ gần gũi và thực tế, học sinh được định hướng chọn ngành, chọn nghề phù hợp với bản thân, thay vì chạy theo áp lực xã hội.\n\nGO4AI đồng thời giới thiệu cách ứng dụng AI để khám phá bản thân, phát triển kỹ năng và chuẩn bị sớm cho tương lai.\n\nWorkshop góp phần giúp học sinh tự tin đưa ra quyết định nghề nghiệp, sẵn sàng thích ứng với bối cảnh công nghệ thay đổi nhanh chóng.",
-      img: "assets/images/activities/workshop-thpt-su-nguyet-anh.jpg",
+      img: "/assets/images/activities/workshop-thpt-su-nguyet-anh.jpg",
       alt: "Workshop THPT Sư Nguyệt Anh"
     },
     "WS-THPT-PNT": {
@@ -2947,7 +2954,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Đồng tổ chức • Bản đồ nghề nghiệp thời AI 4.0",
       title: "Workshop THPT Phan Ngọc Tòng — Bản đồ nghề nghiệp thời AI 4.0",
       desc: "GO4AI phối hợp cùng trường THPT Phan Ngọc Tòng tổ chức workshop “Bản đồ nghề nghiệp thời AI 4.0”, dành cho học sinh đang trong giai đoạn định hướng nghề nghiệp.\n\nChương trình giúp học sinh có cái nhìn tổng quan về sự thay đổi của các ngành nghề trong thời đại công nghệ và trí tuệ nhân tạo.\n\nThông qua các chia sẻ thực tế, học sinh được hướng dẫn xác định năng lực cá nhân, sở thích và xu hướng nghề nghiệp phù hợp.\n\nGO4AI chia sẻ cách ứng dụng AI để khám phá bản thân, định hướng học tập và chuẩn bị sớm cho tương lai.\n\nWorkshop góp phần giúp học sinh xây dựng bản đồ nghề nghiệp rõ ràng, tự tin lựa chọn con đường phù hợp trong thời đại 4.0.",
-      img: "assets/images/activities/SK11.jpg",
+      img: "/assets/images/activities/SK11.jpg",
       alt: "Workshop THPT Phan Ngọc Tòng"
     },
     "WS-THPT-PL": {
@@ -2955,7 +2962,7 @@ html.motion-scroll .ev-scroll.is--on {
       meta: "Đồng hành • Chọn ngành – chọn trường thông minh",
       title: "Workshop THPT Phan Liêm — Chọn ngành, chọn trường thông minh thời AI",
       desc: "GO4AI đồng hành THPT Phan Liêm tổ chức workshop “Chọn ngành – chọn trường thông minh thời AI”, dành cho học sinh đang chuẩn bị cho giai đoạn lựa chọn định hướng học tập.\n\nChương trình giúp học sinh hiểu rõ tác động của AI và công nghệ đến xu hướng ngành nghề và giáo dục.\n\nThông qua các chia sẻ thực tế, học sinh được định hướng chọn ngành, chọn trường phù hợp với năng lực, sở thích và mục tiêu cá nhân.\n\nGO4AI chia sẻ cách ứng dụng AI để tìm hiểu ngành học, đánh giá bản thân và xây dựng lộ trình học tập hiệu quả.\n\nWorkshop góp phần giúp học sinh đưa ra quyết định đúng đắn, giảm áp lực lựa chọn và tự tin bước vào chặng đường học tập tiếp theo.",
-      img: "assets/images/activities/SK12.jpg",
+      img: "/assets/images/activities/SK12.jpg",
       alt: "Workshop THPT Phan Liêm"
     }
   };
@@ -3067,6 +3074,8 @@ html.motion-scroll .ev-scroll.is--on {
     try { wide = window.matchMedia('(min-width: 992px)'); } catch (err) { wide = null; }
 
     var paused = false;
+    var touchPaused = false;
+    var touchResumeTimer = null;
     var dragging = false;
     var moved = false;
     var inView = true;
@@ -3079,7 +3088,7 @@ html.motion-scroll .ev-scroll.is--on {
     function canAuto() {
       if (reduceMotion || speed <= 0) return false;
       if (!autoMobile && wide && !wide.matches) return false;  /* desktop-only rail */
-      return !paused && !dragging && inView && tabOn;
+      return !paused && !touchPaused && !dragging && inView && tabOn;
     }
 
     function setAuto(on) {
@@ -3126,9 +3135,11 @@ html.motion-scroll .ev-scroll.is--on {
       else if (el.scrollLeft <= 0) { el.scrollLeft = 0; dir = 1; }
     }
 
-    /* --- drag / swipe --- */
+    /* --- mouse drag (desktop) vs native touch momentum (mobile/tablet) ---
+       Never call setPointerCapture / preventDefault on touch pointers: doing so
+       competes with native pan-x/pan-y scrolling and hijacks taps near the header. */
     el.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
       dragging = true;
       moved = false;
       startX = e.clientX;
@@ -3137,13 +3148,10 @@ html.motion-scroll .ev-scroll.is--on {
     });
 
     el.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
+      if (!dragging || e.pointerType !== 'mouse') return;
       var dx = e.clientX - startX;
       if (Math.abs(dx) <= 6) return;
       if (!moved) {
-        /* First real move: re-anchor. Suspending the drift re-enables
-           scroll-snap, which can nudge the rail right after pointerdown;
-           anchoring after that keeps the drag from jumping. */
         startX = e.clientX;
         startScroll = el.scrollLeft;
         moved = true;
@@ -3165,7 +3173,22 @@ html.motion-scroll .ev-scroll.is--on {
     el.addEventListener('pointerup', endDrag);
     el.addEventListener('pointercancel', endDrag);
 
-    /* --- click: swallow the click that ends a drag --- */
+    /* Pause slow drift during touch interaction so native swipe & snap stay smooth */
+    el.addEventListener('touchstart', function () {
+      if (touchResumeTimer) { window.clearTimeout(touchResumeTimer); touchResumeTimer = null; }
+      touchPaused = true;
+    }, { passive: true });
+    function resumeAfterTouch() {
+      if (touchResumeTimer) window.clearTimeout(touchResumeTimer);
+      touchResumeTimer = window.setTimeout(function () {
+        touchPaused = false;
+        touchResumeTimer = null;
+      }, 2200);
+    }
+    el.addEventListener('touchend', resumeAfterTouch, { passive: true });
+    el.addEventListener('touchcancel', resumeAfterTouch, { passive: true });
+
+    /* --- click: swallow the click that ends a mouse drag --- */
     el.addEventListener('click', function (e) {
       if (moved) {
         e.preventDefault();
@@ -3196,7 +3219,8 @@ html.motion-scroll .ev-scroll.is--on {
     });
 
     /* --- pause conditions --- */
-    var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var canHover = false;
+    try { canHover = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); } catch (err) {}
     el.addEventListener('mouseenter', function () { if (canHover) paused = true; });
     el.addEventListener('mouseleave', function () { if (canHover) paused = false; });
     el.addEventListener('focusin', function () { if (canHover) paused = true; });

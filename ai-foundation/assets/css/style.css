@@ -781,7 +781,8 @@ html.has-motion .deck.is-lit .sheet,html.has-motion .deck.is-lit .cover{will-cha
   .price-detail{grid-template-columns:1fr;gap:26px}
   .sess{min-height:640px}
   html.has-motion .sess.is-active .sess-body{max-height:560px}
-  .rsvp-card{grid-template-columns:1fr;grid-template-areas:"top" "rule" "body" "foot"}
+  .rsvp-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "rule" "body" "foot"}
+  .rsvp-card-top>div{min-width:0}
   .rsvp-card-foot{border-right:0;border-top:1px solid var(--rule);flex-direction:row;flex-wrap:wrap;gap:20px 36px;padding:32px 40px 38px}
   .rsvp-summary-art{display:none}
   .rsvp-card-body{padding:38px 40px 40px}
@@ -1004,6 +1005,13 @@ html.has-motion .deck.is-lit .sheet,html.has-motion .deck.is-lit .cover{will-cha
   .criteria-grid{grid-template-columns:1fr}
   .qflow{grid-template-columns:1fr}
   .qflow li:nth-child(even){padding-left:0;border-left:0}
+  .rsvp-card-top{padding:24px 16px 0;gap:12px}
+  .rsvp-card-title{font-size:clamp(24px,7.2vw,30px)}
+  .rsvp-stamp{flex:0 0 68px;width:68px;height:68px;padding:4px}
+  .rsvp-stamp span{font-size:9.5px;letter-spacing:0;line-height:1.45}
+  .rsvp-card-rule{margin:20px 16px 0}
+  .rsvp-card-body{padding:22px 16px 22px;min-width:0}
+  .rsvp-card-foot{padding:20px 16px 24px;min-width:0}
 }
 
 /* 17 · REDUCED MOTION ----------------------------------------------------- */

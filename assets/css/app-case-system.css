@@ -2131,7 +2131,7 @@ html.app-motion-fallback .acs-rail__item { opacity: 1 !important; visibility: vi
 @media (max-width: 479px) {
   .cs-stage__headmain { gap: 12px; }
   .cs-stage__num { font-size: 2rem; }
-  .cs-flowstep { font-size: 0.5625rem; padding: 6px 9px; letter-spacing: 0.1em; }
+  .cs-flowstep { font-size: 0.5625rem; padding: 6px 9px; letter-spacing: 0.1em; white-space: normal; max-width: 100%; }
   .jp-journey__desc { font-size: 0.9375rem; }
 }
 

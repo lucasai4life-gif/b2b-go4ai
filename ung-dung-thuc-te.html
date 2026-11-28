@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Khám phá các tình huống triển khai AI tại doanh nghiệp: đào tạo năng lực, bán hàng, tuyển dụng, tài chính và tự động hóa quy trình.">
 <meta name="twitter:image" content="https://b2b.go4ai.org/assets/images/cases/case-hr-recruitment.png">
 <meta name="theme-color" content="#06110e" data-page-node-id="yaImNWckpR8BNtNPagL3o2">
-<link rel="icon" href="assets/images/logos/logo-go4ai-life.png" type="image/png">
+<link rel="icon" href="/assets/images/logos/logo-go4ai-life.png" type="image/png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com" data-page-node-id="2dKb7PbzmDTtIgWX88HXhq">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-page-node-id="FcoSeEAEj1ReN0l5rCJUvO">
@@ -71,13 +71,22 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="assets/css/go4ai.css" data-page-node-id="cVq4NKWD0z0XDH8qXgBLaJ">
-<link rel="stylesheet" href="assets/css/consultation-modal.css">
+<link rel="stylesheet" href="/assets/css/go4ai.css?v=20261128" data-page-node-id="cVq4NKWD0z0XDH8qXgBLaJ">
+<link rel="stylesheet" href="/assets/css/consultation-modal.css?v=20261128">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
 /* ── Video Sticky Scroll & Layout Balance ──────────────────────────── */
+/* Only keep overflow: visible on desktop (>=992px) where .cs-case__media is sticky.
+   On mobile/tablet (<=991px), clip horizontal overflow so wide chips/diagrams
+   can never expand the mobile layoutViewport or create right-side white space. */
 .cs-case {
-  overflow: visible !important;
+  overflow-x: clip;
+}
+
+@media (min-width: 992px) {
+  .cs-case {
+    overflow: visible !important;
+  }
 }
 
 /* Base grid setup: prevent overflow blow-out */
@@ -223,8 +232,18 @@
   font-weight: 500 !important;
   color: var(--green-800) !important;
   white-space: nowrap !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
   letter-spacing: 0.01em !important;
   line-height: 1.3 !important;
+}
+
+@media (max-width: 767px) {
+  .cs-flow-chip {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
 }
 
 .cs-flow-chip--accent {
@@ -478,9 +497,9 @@
   }
 }
 </style>
-<link rel="stylesheet" href="assets/css/app-case-system.css" data-page-node-id="Yl2CAkFP57NQr4GX8PbW93">
-<script src="/assets/js/claude-promo.js"></script>
-<link rel="stylesheet" href="/assets/css/claude-promo.css">
+<link rel="stylesheet" href="/assets/css/app-case-system.css?v=20261128" data-page-node-id="Yl2CAkFP57NQr4GX8PbW93">
+<script src="/assets/js/claude-promo.js?v=20261128"></script>
+<link rel="stylesheet" href="/assets/css/claude-promo.css?v=20261128">
 </head>
 
 <body data-page-node-id="GnQIeUYqlI2VxgXjf3J61X">
@@ -501,7 +520,7 @@
     <div class="container site-header__inner" data-page-node-id="rpMG0sRBt12wIW4eU6YGT3">
 
       <a class="brand" href="/" aria-label="GO4AI LIFE — Trang chủ" data-page-node-id="5PKI7GURDkX7R56DqA17cy">
-        <img src="assets/images/logos/logo-go4ai-life.png" alt="GO4AI LIFE" class="brand__logo-img" width="36" height="48" data-page-node-id="7ofhWd8xWN6RjkhBGixmnZ">
+        <img src="/assets/images/logos/logo-go4ai-life.png" alt="GO4AI LIFE" class="brand__logo-img" width="36" height="48" data-page-node-id="7ofhWd8xWN6RjkhBGixmnZ">
       </a>
 
       <nav class="site-nav" aria-label="Điều hướng chính" data-page-node-id="VHoAiyjlioaesp1AD72MWd">
@@ -1602,7 +1621,7 @@
             <!-- MEDIA (Left 46.5%) -->
             <div class="cs-case__media" data-page-node-id="XpU1iuXfBOEaZCxqIdkKBv">
               <div class="case-image-card">
-                <img src="assets/images/cases/case-finance-fpa.png" 
+                <img src="/assets/images/cases/case-finance-fpa.png" 
                      alt="Finance AI Agent · FP&A &amp; Decision Intelligence — Mô phỏng đa kịch bản và tối ưu quyết định" 
                      class="case-image-card__img" 
                      width="1024" height="576" 
@@ -1727,7 +1746,7 @@
             <!-- MEDIA (Left 46.5%) -->
             <div class="cs-case__media">
               <div class="case-image-card">
-                <img src="assets/images/cases/case-notebook-ai.png"
+                <img src="/assets/images/cases/case-notebook-ai.png"
                      alt="Notebook AI Nội bộ · Knowledge Management System"
                      class="case-image-card__img"
                      width="1024" height="576"
@@ -2093,7 +2112,7 @@
             <!-- MEDIA (Left 46.5%) -->
             <div class="cs-case__media">
               <div class="case-image-card">
-                <img src="assets/images/cases/case-go4ai-os.png"
+                <img src="/assets/images/cases/case-go4ai-os.png"
                      alt="GO4AI-OS · Enterprise AI Operating System"
                      class="case-image-card__img"
                      width="1024" height="576"
@@ -2251,7 +2270,7 @@
       <!-- CỘT 1 — GO4AI -->
       <div class="go4ai-footer-col--brand" data-page-node-id="xzPeaAtYlGL2HGCHAl4Xqx">
         <a href="/" class="go4ai-footer-logo-link" aria-label="GO4AI LIFE — Trang chủ" data-page-node-id="DVWyqhv1sGRjVLHhT17qxC">
-          <img src="assets/images/logos/logo-go4ai-life.png" alt="GO4AI LIFE" class="go4ai-footer-logo-img" width="78" height="104" data-page-node-id="vSplCyqMwIrNSteNrkYZpM">
+          <img src="/assets/images/logos/logo-go4ai-life.png" alt="GO4AI LIFE" class="go4ai-footer-logo-img" width="78" height="104" data-page-node-id="vSplCyqMwIrNSteNrkYZpM">
         </a>
         <p class="go4ai-footer-tagline" data-page-node-id="Muq1u5ZrXIvMwMatPfnPS5">Tư vấn, triển khai và đào tạo AI<br data-page-node-id="jEgB1vbqtwKFt2FeA7nxN8">cho doanh nghiệp và tổ chức.</p>
         <ul class="go4ai-footer-social" aria-label="Mạng xã hội" data-page-node-id="RqlulpW2VvaEJ49G4IowlJ">
@@ -2357,11 +2376,11 @@
   </div>
 </footer>
 
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/js/proposal.js"></script>
-<script src="assets/js/app-case-system.js"></script>
-<script src="assets/js/consultation-modal.js?v=20260926-leads2"></script>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script src="/assets/js/proposal.js?v=20261128"></script>
+<script src="/assets/js/app-case-system.js?v=20261128"></script>
+<script src="/assets/js/consultation-modal.js?v=20261128"></script>
 
 <!-- Deep links from /doi-ngu-giang-vien land here (#chang-01/02/03).
      go4ai.css sets `html { scroll-behavior: smooth }`, so the browser's load-time
