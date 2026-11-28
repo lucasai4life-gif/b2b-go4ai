@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Salam Việt Nam (Salam OS) — Bản Trình Chiếu Chiến Lược | Nền Tảng Du Lịch &amp; Hệ Sinh Thái Halal Việt Nam</title>
-<meta name="description" content="Bản trình chiếu chiến lược 17 slide của Salam Việt Nam (Salam OS) — Nền tảng du lịch &amp; hệ sinh thái Halal trọn trình đầu tiên tại Việt Nam, kết nối tiêu chuẩn xác thực Halal, công nghệ AI và du lịch cao cấp.">
-<meta name="keywords" content="Salam Việt Nam, Salam OS, du lịch Halal Việt Nam, hệ sinh thái Halal, pitch deck, gọi vốn, Halal Đà Nẵng, GO4AI">
+<title>Salam Vietnam (Salam OS) — Executive Pitch Deck | Vietnam Halal Tourism &amp; Ecosystem Platform</title>
+<meta name="description" content="17-slide executive pitch deck for Salam Vietnam (Salam OS) — Vietnam's end-to-end Halal tourism and verified supply-chain ecosystem platform starting from Da Nang.">
+<meta name="keywords" content="Salam Vietnam, Salam OS, Vietnam Halal tourism, Halal ecosystem, pitch deck, Da Nang Halal, Muslim-friendly Vietnam, GO4AI">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0A0F14">
 <link rel="canonical" href="https://b2b.go4ai.org/salamvietnam/">
@@ -14,24 +14,24 @@
 <link rel="apple-touch-icon" href="assets/logo/SalamViet_bieu_tuong_app.png">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Salam Việt Nam · GO4AI">
-<meta property="og:locale" content="vi_VN">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Salam Việt Nam (Salam OS) — Bản Trình Chiếu Chiến Lược">
-<meta property="og:description" content="Nền tảng du lịch &amp; hệ sinh thái Halal trọn trình đầu tiên tại Việt Nam — Bản trình chiếu chiến lược 17 slide (VN / EN).">
+<meta property="og:site_name" content="Salam Vietnam · GO4AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:title" content="Salam Vietnam (Salam OS) — Executive Pitch Deck">
+<meta property="og:description" content="Vietnam's end-to-end Halal tourism &amp; verified supply-chain ecosystem — 17-slide strategic pitch deck (EN / VI).">
 <meta property="og:url" content="https://b2b.go4ai.org/salamvietnam/">
 <meta property="og:image" content="https://b2b.go4ai.org/salamvietnam/assets/img/01-danang-luxury.jpg">
 <meta property="og:image:secure_url" content="https://b2b.go4ai.org/salamvietnam/assets/img/01-danang-luxury.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1376">
 <meta property="og:image:height" content="768">
-<meta property="og:image:alt" content="Salam Việt Nam (Salam OS) — Nền tảng du lịch &amp; hệ sinh thái Halal cao cấp tại Việt Nam">
+<meta property="og:image:alt" content="Salam Vietnam (Salam OS) — Luxury Halal Tourism &amp; Ecosystem Platform in Vietnam">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Salam Việt Nam (Salam OS) — Bản Trình Chiếu Chiến Lược">
-<meta name="twitter:description" content="Nền tảng du lịch &amp; hệ sinh thái Halal trọn trình đầu tiên tại Việt Nam — Bản trình chiếu chiến lược 17 slide (VN / EN).">
+<meta name="twitter:title" content="Salam Vietnam (Salam OS) — Executive Pitch Deck">
+<meta name="twitter:description" content="Vietnam's end-to-end Halal tourism &amp; verified supply-chain ecosystem — 17-slide strategic pitch deck (EN / VI).">
 <meta name="twitter:image" content="https://b2b.go4ai.org/salamvietnam/assets/img/01-danang-luxury.jpg">
-<meta name="twitter:image:alt" content="Salam Việt Nam (Salam OS) — Nền tảng du lịch &amp; hệ sinh thái Halal cao cấp tại Việt Nam">
+<meta name="twitter:image:alt" content="Salam Vietnam (Salam OS) — Luxury Halal Tourism &amp; Ecosystem Platform in Vietnam">
 <style>
 @font-face{font-family:'Be Vietnam Pro';src:url('assets/fonts/BeVietnamPro-Regular.ttf') format('truetype');font-weight:400;font-style:normal}
 @font-face{font-family:'Be Vietnam Pro';src:url('assets/fonts/BeVietnamPro-Medium.ttf') format('truetype');font-weight:500;font-style:normal}
@@ -1136,11 +1136,41 @@ body.hide #hud{opacity:0;pointer-events:none}
 #stage{
   position:fixed;top:var(--header-h,80px);left:0;right:0;bottom:0;
   display:flex;align-items:center;justify-content:center;overflow:hidden;--s:1;
-  padding-bottom:62px;
+  padding-bottom:0;
 }
 :fullscreen #stage,:-webkit-full-screen #stage{top:0!important;padding-bottom:0!important}
 #qa-drawer{top:calc(var(--header-h,80px) + 14px)}
 #lightbox{z-index:1200}
+
+/* Auto-hide footer HUD: hidden by default, revealed when hovering bottom edge or tapping handle */
+#hud{
+  opacity:0;
+  transform:translate(-50%,16px);
+  pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;
+}
+body.hud-visible #hud,
+#hud:hover,
+#hud:focus-within{
+  opacity:1;
+  transform:translate(-50%,0);
+  pointer-events:auto;
+}
+#hud-handle{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:88;
+  width:140px;height:30px;display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));
+  background:transparent;border:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .2s ease;
+}
+#hud-handle::after{
+  content:"";width:44px;height:4px;border-radius:999px;
+  background:rgba(255,255,255,.28);
+  transition:background .2s ease,width .2s ease;
+}
+#hud-handle:hover::after{background:rgba(52,211,153,.75);width:60px}
+body.hud-visible #hud-handle{opacity:0;pointer-events:none}
 
 #hud .hud-pg{
   cursor:pointer;border-radius:999px;height:30px;display:inline-flex;align-items:center;
@@ -1260,10 +1290,10 @@ body.scroll-mode .slide{
   .site-header__inner{min-height:48px!important}
   .site-header .brand__logo-img{height:32px;max-height:32px}
   .nav-toggle{width:36px!important;height:36px!important}
-  #stage{top:var(--header-h,48px);bottom:0;padding-bottom:44px}
+  #stage{top:var(--header-h,48px);bottom:0;padding-bottom:0}
   #hud{
     bottom:calc(6px + env(safe-area-inset-bottom,0px));
-    padding:3px 7px;gap:4px;opacity:.9;
+    padding:3px 7px;gap:4px;
   }
   #hud button{height:28px;padding:0 8px;font-size:11px}
   #hud .hud-pg{height:28px;padding:0 7px;font-size:11px}
@@ -3597,6 +3627,9 @@ body.scroll-mode .slide{
   <div id="sp-list"></div>
 </div>
 
+<!-- SUBTLE BOTTOM TRIGGER HANDLE FOR AUTO-HIDE HUD -->
+<button id="hud-handle" type="button" aria-label="Show controls" onclick="showHud(true)"></button>
+
 <!-- PRESENTER HUD (BILINGUAL VI / EN) -->
 <div id="hud">
   <button id="btn-prev" onclick="prev()" title="Trang trước (←)">← Trước</button>
@@ -3995,8 +4028,8 @@ function fit(){
   const scrollS = Math.min(1, (vw - (vw <= 768 ? 16 : 32)) / 1280);
   document.documentElement.style.setProperty('--scroll-s', scrollS);
   if (document.body.classList.contains('scroll-mode')) return;
-  const padX = isFS ? 0 : (vw <= 768 ? 16 : 32);
-  const padBottom = isFS ? 0 : (vh <= 540 ? 48 : 66);
+  const padX = isFS ? 0 : (vw <= 768 ? 16 : 24);
+  const padBottom = isFS ? 0 : 12;
   const availH = Math.max(180, vh - headerH - padBottom - (isFS ? 0 : 12));
   const s = Math.min((vw - padX) / 1280, availH / 720);
   deck.style.transform = `scale(${s})`;
@@ -4105,6 +4138,75 @@ function bindSwipe(el){
 }
 bindSwipe(stage);
 
+const hudEl = document.getElementById('hud');
+let hudHideTimer = null;
+
+function isHudPinned(){
+  return qaDrawer.classList.contains('open') || slidePicker.classList.contains('open');
+}
+function showHud(autoHideOnTouch){
+  clearTimeout(hudHideTimer);
+  document.body.classList.add('hud-visible');
+  if (autoHideOnTouch && !isHudPinned()) {
+    hudHideTimer = setTimeout(() => {
+      if (!isHudPinned() && !hudEl.matches(':hover')) {
+        document.body.classList.remove('hud-visible');
+      }
+    }, 4500);
+  }
+}
+function scheduleHideHud(delay = 420){
+  clearTimeout(hudHideTimer);
+  if (isHudPinned()) return;
+  hudHideTimer = setTimeout(() => {
+    if (!isHudPinned() && !hudEl.matches(':hover')) {
+      document.body.classList.remove('hud-visible');
+    }
+  }, delay);
+}
+
+/* Reveal HUD when cursor moves near bottom of viewport */
+window.addEventListener('mousemove', e => {
+  const fromBottom = window.innerHeight - e.clientY;
+  if (fromBottom <= 92) {
+    showHud(false);
+  } else if (document.body.classList.contains('hud-visible') && fromBottom > 115 && !hudEl.matches(':hover')) {
+    scheduleHideHud(380);
+  }
+}, { passive: true });
+document.addEventListener('mouseleave', () => scheduleHideHud(250));
+hudEl.addEventListener('mouseenter', () => { clearTimeout(hudHideTimer); document.body.classList.add('hud-visible'); });
+hudEl.addEventListener('mouseleave', () => scheduleHideHud(450));
+
+/* Touch: tap bottom edge reveals HUD cleanly; tap elsewhere hides it */
+document.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) return;
+  const t = e.touches[0];
+  const insideUi = hudEl.contains(e.target) || qaDrawer.contains(e.target) || slidePicker.contains(e.target);
+  if (insideUi) {
+    clearTimeout(hudHideTimer);
+    document.body.classList.add('hud-visible');
+  } else if (window.innerHeight - t.clientY <= 68) {
+    showHud(true);
+  } else if (document.body.classList.contains('hud-visible') && !isHudPinned()) {
+    document.body.classList.remove('hud-visible');
+  }
+}, { passive: true });
+
+/* Keep HUD visible while picker or sources drawer is open */
+const _origToggleQA = toggleQA;
+toggleQA = function(){
+  _origToggleQA();
+  if (qaDrawer.classList.contains('open')) showHud(false);
+  else scheduleHideHud(400);
+};
+const _origTogglePicker = togglePicker;
+togglePicker = function(force){
+  _origTogglePicker(force);
+  if (slidePicker.classList.contains('open')) showHud(false);
+  else scheduleHideHud(400);
+};
+
 /* Close popovers when clicking outside */
 document.addEventListener('click', e => {
   if (slidePicker.classList.contains('open') && !slidePicker.contains(e.target) && e.target !== hudPg) {
@@ -4130,6 +4232,7 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'Escape') {
     qaDrawer.classList.remove('open');
     togglePicker(false);
+    document.body.classList.remove('hud-visible');
     if (mobileNav?.classList.contains('is--open')) {
       mobileNav.classList.remove('is--open');
       navToggle?.setAttribute('aria-expanded', 'false');
@@ -4138,7 +4241,7 @@ window.addEventListener('keydown', e => {
 });
 
 const urlLang = new URLSearchParams(window.location.search).get('lang');
-const initLang = (urlLang === 'en' || urlLang === 'vi') ? urlLang : (window.SALAM_DEFAULT_LANG === 'en' ? 'en' : 'vi');
+const initLang = (urlLang === 'vi' || urlLang === 'en') ? urlLang : 'en';
 if (initLang === 'en') setLang('en');
 else { applyUiLang('vi'); show(0); fit(); }
 if (isMobilePortrait()) setScrollMode(true);
