@@ -1141,40 +1141,18 @@ body.hide #hud{opacity:0;pointer-events:none}
 #stage{
   position:fixed;top:var(--header-h,80px);left:0;right:0;bottom:0;
   display:flex;align-items:center;justify-content:center;overflow:hidden;--s:1;
-  padding-bottom:0;
+  padding-bottom:66px;
 }
-:fullscreen #stage,:-webkit-full-screen #stage{top:0!important;padding-bottom:0!important}
+:fullscreen #stage,:-webkit-full-screen #stage{top:0!important;padding-bottom:58px!important}
 #qa-drawer{top:calc(var(--header-h,80px) + 14px)}
 #lightbox{z-index:1200}
 
-/* Auto-hide footer HUD: hidden by default, revealed when hovering bottom edge or tapping handle */
+/* Persistent bottom navigation HUD: always visible for easy slide switching */
 #hud{
-  opacity:0;
-  transform:translate(-50%,16px);
-  pointer-events:none;
-  transition:opacity .22s ease,transform .22s ease;
-}
-body.hud-visible #hud,
-#hud:hover{
   opacity:1;
   transform:translate(-50%,0);
   pointer-events:auto;
 }
-#hud-handle{
-  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:88;
-  width:140px;height:30px;display:flex;align-items:flex-end;justify-content:center;
-  padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));
-  background:transparent;border:none;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  transition:opacity .2s ease;
-}
-#hud-handle::after{
-  content:"";width:44px;height:4px;border-radius:999px;
-  background:rgba(255,255,255,.28);
-  transition:background .2s ease,width .2s ease;
-}
-#hud-handle:hover::after{background:rgba(52,211,153,.75);width:60px}
-body.hud-visible #hud-handle{opacity:0;pointer-events:none}
 
 #hud .hud-pg{
   cursor:pointer;border-radius:999px;height:30px;display:inline-flex;align-items:center;
@@ -1303,7 +1281,7 @@ body.scroll-mode .slide{
   .site-header__inner{min-height:48px!important}
   .site-header .brand__logo-img{height:32px;max-height:32px}
   .nav-toggle{width:36px!important;height:36px!important}
-  #stage{top:var(--header-h,48px);bottom:0;padding-bottom:0}
+  #stage{top:var(--header-h,48px);bottom:0;padding-bottom:46px}
   #hud{
     bottom:calc(6px + env(safe-area-inset-bottom,0px));
     padding:3px 7px;gap:4px;
@@ -3559,10 +3537,7 @@ body.scroll-mode .slide{
   <div id="sp-list"></div>
 </div>
 
-<!-- SUBTLE BOTTOM TRIGGER HANDLE FOR AUTO-HIDE HUD -->
-<button id="hud-handle" type="button" aria-label="Show controls" onclick="showHud(true)"></button>
-
-<!-- PRESENTER HUD (BILINGUAL VI / EN) -->
+<!-- PRESENTER HUD (BILINGUAL VI / EN — ALWAYS VISIBLE) -->
 <div id="hud">
   <button id="btn-prev" onclick="prev()" title="Previous slide (←)">← Prev</button>
   <span class="hud-pg mono" id="hud-pg" onclick="togglePicker()" title="Jump to slide">01 / 17</span>
@@ -4058,8 +4033,8 @@ function fit(){
   document.documentElement.style.setProperty('--scroll-s', scrollS);
   if (document.body.classList.contains('scroll-mode')) return;
   const padX = isFS ? 0 : (vw <= 768 ? 16 : 24);
-  const padBottom = isFS ? 0 : 12;
-  const availH = Math.max(180, vh - headerH - padBottom - (isFS ? 0 : 12));
+  const padBottom = isFS ? 58 : (vh <= 540 ? 46 : (vw <= 768 ? 64 : 68));
+  const availH = Math.max(180, vh - headerH - padBottom - (isFS ? 8 : 14));
   const s = Math.min((vw - padX) / 1280, availH / 720);
   deck.style.transform = `scale(${s})`;
   stage.style.setProperty('--s', s);
@@ -4172,75 +4147,6 @@ function bindSwipe(el){
 }
 bindSwipe(stage);
 
-const hudEl = document.getElementById('hud');
-let hudHideTimer = null;
-
-function isHudPinned(){
-  return qaDrawer.classList.contains('open') || slidePicker.classList.contains('open');
-}
-function showHud(autoHideOnTouch){
-  clearTimeout(hudHideTimer);
-  document.body.classList.add('hud-visible');
-  if (autoHideOnTouch && !isHudPinned()) {
-    hudHideTimer = setTimeout(() => {
-      if (!isHudPinned() && !hudEl.matches(':hover')) {
-        document.body.classList.remove('hud-visible');
-      }
-    }, 4500);
-  }
-}
-function scheduleHideHud(delay = 420){
-  clearTimeout(hudHideTimer);
-  if (isHudPinned()) return;
-  hudHideTimer = setTimeout(() => {
-    if (!isHudPinned() && !hudEl.matches(':hover')) {
-      document.body.classList.remove('hud-visible');
-    }
-  }, delay);
-}
-
-/* Reveal HUD when cursor moves near bottom of viewport */
-window.addEventListener('mousemove', e => {
-  const fromBottom = window.innerHeight - e.clientY;
-  if (fromBottom <= 92) {
-    showHud(false);
-  } else if (document.body.classList.contains('hud-visible') && fromBottom > 115 && !hudEl.matches(':hover')) {
-    scheduleHideHud(380);
-  }
-}, { passive: true });
-document.addEventListener('mouseleave', () => scheduleHideHud(250));
-hudEl.addEventListener('mouseenter', () => { clearTimeout(hudHideTimer); document.body.classList.add('hud-visible'); });
-hudEl.addEventListener('mouseleave', () => scheduleHideHud(450));
-
-/* Touch: tap bottom edge reveals HUD cleanly; tap elsewhere hides it */
-document.addEventListener('touchstart', e => {
-  if (e.touches.length !== 1) return;
-  const t = e.touches[0];
-  const insideUi = hudEl.contains(e.target) || qaDrawer.contains(e.target) || slidePicker.contains(e.target);
-  if (insideUi) {
-    clearTimeout(hudHideTimer);
-    document.body.classList.add('hud-visible');
-  } else if (window.innerHeight - t.clientY <= 68) {
-    showHud(true);
-  } else if (document.body.classList.contains('hud-visible') && !isHudPinned()) {
-    document.body.classList.remove('hud-visible');
-  }
-}, { passive: true });
-
-/* Keep HUD visible while picker or sources drawer is open */
-const _origToggleQA = toggleQA;
-toggleQA = function(){
-  _origToggleQA();
-  if (qaDrawer.classList.contains('open')) showHud(false);
-  else scheduleHideHud(400);
-};
-const _origTogglePicker = togglePicker;
-togglePicker = function(force){
-  _origTogglePicker(force);
-  if (slidePicker.classList.contains('open')) showHud(false);
-  else scheduleHideHud(400);
-};
-
 /* Close popovers when clicking outside */
 document.addEventListener('click', e => {
   if (slidePicker.classList.contains('open') && !slidePicker.contains(e.target) && e.target !== hudPg) {
@@ -4266,7 +4172,6 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'Escape') {
     qaDrawer.classList.remove('open');
     togglePicker(false);
-    document.body.classList.remove('hud-visible');
     if (mobileNav?.classList.contains('is--open')) {
       mobileNav.classList.remove('is--open');
       navToggle?.setAttribute('aria-expanded', 'false');
